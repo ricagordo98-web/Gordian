@@ -1,5 +1,5 @@
 {
-  "eb8939d7f18bd058": "Échec du démarrage de T3 Code",
+  "fd8c3353dbba770d": "Gordian failed to start",
   "eb7a98801da6a8d7": "Ce home T3 n’est pas disponible",
   "a296e790f9a214aa": ["Passer à ", ["requestedApp"], " ?"],
   "0ce4afa127b42905": [
@@ -17,7 +17,7 @@
     ["requestedApp"],
     " vous-même pour continuer."
   ],
-  "64e0499bb84f2dbc": "Saisissez l’URL racine d’un serveur de développement T3 Code actif sur cet appareil, votre réseau local ou votre tailnet.",
+  "be74b16be1645452": "Enter the root URL of a running Gordian development server on this device, your LAN or your tailnet.",
   "be9c862bf6362cf6": "Saisissez le chemin complet du dossier de compilation contenant index.html.",
   "2fcf62b16083c240": "Impossible d’enregistrer le choix de l’interface",
   "e65bbe9fcd576a10": "OK",
@@ -32,64 +32,64 @@
   "c94fd55a1205c79a": ["Téléchargement de ", ["version"], " (", ["percent"], " %)."],
   "542df728e6d87def": "Consultez la page des versions pour trouver une mise à jour.",
   "c53bda742e62e95f": "Ouvrir les versions",
-  "d9798df2bfdb7606": "La politique gérée de votre organisation a empêché T3 Code de démarrer. Envoyez les détails ci-dessous à votre administrateur informatique.",
-  "1b72f23fba113a64": "Cette version de T3 Code ne prend pas en charge l’historique des migrations de la base de données. Utilisez la version qui a écrit en dernier dans la base ou installez une mise à jour compatible.",
-  "c92718b6fe31d19d": "T3 Code n’a pas pu démarrer",
+  "e4d6c6f2ce37ff3e": "Your organization's managed policy stopped Gordian from starting. Send the details below to your IT administrator.",
   "2a1bb6d6e945a5e9": "Copier les détails",
   "36376190a4b2e0fa": "Quitter",
   "8ac85f6f6b935f15": "Le serveur n’a écrit aucune sortie.",
+  "b3b3c53be4a21146": "This version of Gordian does not support the database’s migration history. Use the build that last wrote to the database or install a compatible update.",
   "4b99117c06a10209": ["Version ", ["version"], ". Journaux : ", ["logDir"]],
-  "c7854618856ecd2f": [
+  "3738b357344d1878": [
     "Version ",
     ["version"],
-    ". T3 Code réessaie en arrière-plan. Journaux : ",
+    ". Gordian tries again in the background. Logs: ",
     ["logDir"]
   ],
+  "83bc2e989637e766": "Gordian could not start",
   "4f12f349194f1c68": "Le backend WSL est toujours indisponible",
-  "1f0546c43b56fda7": "T3 Code utilisera le backend Windows pour ce lancement et réessaiera WSL au prochain démarrage de l’app.",
+  "36c94b006e799ea8": "Gordian will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "Le backend WSL n’a pas pu démarrer",
-  "c3833e8fb4e7d79b": "Retour au backend Windows pour que T3 Code puisse s’ouvrir. Réactivez le backend WSL depuis Paramètres > Partage et accès une fois la distribution WSL réparée.",
-  "f2fcf18e12c0e62e": "Un autre serveur T3 Code, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `--base-dir` avec le home T3 du service à chaque commande. Rouvrez ensuite T3 Code. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution.",
-  "f0c0472d40ded9c8": [
-    "Un autre serveur T3 Code, comme le service en arrière-plan, utilise ce répertoire de données, ou un ancien service en arrière-plan est configuré pour lui. Arrêtez ce serveur ou essayez `t3 update`. Si l’ancien lanceur ne peut pas se mettre à jour, exécutez `t3 service uninstall` puis, si besoin, réinstallez avec `t3 service install` depuis une CLI à jour. Utilisez `npx t3@latest` si `t3` est absent ou obsolète, et passez `",
+  "68bcb519e2eb4b97": "Falling back to the Windows backend so Gordian can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
+  "5763243e38a3fe74": "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "6a85bd897f79eeb7": [
+    "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `",
     ["flag"],
-    "` à chaque commande. Rouvrez ensuite T3 Code. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "` to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "da633553704329ef": [
-    "Le service en arrière-plan de T3 Code utilise ce home T3 (PID ",
+  "e8cb27de7395ce8a": [
+    "The Gordian background service is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Arrêtez-le avec `",
+    "). Stop it with `",
     ["command"],
-    "`, puis rouvrez T3 Code. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "` and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "8d2a42527fff502b": [
-    "Le service en arrière-plan de T3 Code utilise ce home T3 (PID ",
+  "481687878fa3302e": [
+    "The Gordian background service is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Arrêtez-le avec `",
+    "). Stop it with `",
     ["command"],
-    "`, puis rouvrez T3 Code. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "` and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "57a607f86f2e172e": [
-    "Un autre serveur T3 Code (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
+  "43d3157b818fdde2": [
+    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
     ", version ",
     ["version"],
-    "). Si une app T3 Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez T3 Code. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). If a Gordian app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "ced465c680b76749": [
-    "Un autre serveur T3 Code (par exemple `t3 serve`, ou un serveur démarré via SSH) utilise ce home T3 (PID ",
+  "d316c5583e7e8235": [
+    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
     ["pid"],
     ", port ",
     ["port"],
-    "). Si une app T3 Code sur une autre machine l’a démarré via SSH, cette app le redémarre : supprimez ou déconnectez-y cet environnement SSH, ou quittez cette app. Arrêtez ensuite le serveur et rouvrez T3 Code. Vous pouvez aussi définir un T3CODE_HOME distinct et vous appairer avec le serveur en cours d’exécution."
+    "). If a Gordian app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
   "8d0e24a49eef1cd1": "Vérifiez le serveur de développement et réessayez.",
   "84da4a267b180590": "Compilez l’application web dans ce dossier. La fenêtre se recharge dès que index.html apparaît.",
@@ -108,9 +108,9 @@
   "b5c3a0e2519a5be0": [["origin"], " veut utiliser votre caméra et votre micro"],
   "b1ae3d5ae4066f18": [["origin"], " veut utiliser votre micro"],
   "fae6dfa023d0a4a4": [["origin"], " veut utiliser votre caméra"],
-  "30a8ef3bc97aaaae": "macOS a empêché T3 Code d’utiliser votre caméra et votre micro",
-  "124158efd50f261b": "macOS a empêché T3 Code d’utiliser votre micro",
-  "f000bce73720651f": "macOS a empêché T3 Code d’utiliser votre caméra",
+  "df326373bc4b566a": "macOS blocked Gordian from using your camera and microphone",
+  "3b35758761321bec": "macOS blocked Gordian from using your microphone",
+  "e7810b0caa7a662c": "macOS blocked Gordian from using your camera",
   "c345d00924a92be1": "Ouvrir",
   "744985ab3a0d1e4e": "Annuler",
   "7fbe6d61df6b59b8": ["Ouvrir ce lien ", ["protocol"], " ?"],
@@ -123,7 +123,7 @@
   "b6885e2f5a4dda1a": ["Empreinte : ", ["fingerprint"]],
   "adb80c5e0028772a": "Faites-lui confiance uniquement si vous savez que ce certificat appartient au site. Effacer les cookies de ce profil de navigateur l’oublie.",
   "08b5d738539b7463": ["Impossible de faire confiance au certificat de ", ["host"]],
-  "ee00a5e4bf95c9bf": "T3 Code n’a pas pu enregistrer cette approbation, la page reste donc bloquée. Vérifiez que le disque n’est pas plein et que son dossier de données est accessible en écriture, puis réessayez.",
+  "3bf516a8a5cd44d0": "Gordian could not save this approval, so the page stays blocked. Check that the disk is not full and its data folder is writable, then try again.",
   "68efd8afc5acda41": "Autoriser",
   "b99b41c2bbd45a69": "Bloquer",
   "50f30c68d9047924": [["origin"], " souhaite connaître votre position"],
@@ -131,7 +131,7 @@
     ["origin"],
     " veut voir le texte et les images copiés dans le presse-papiers"
   ],
-  "3e5d36d1fd7f2bf4": "Autorisez T3 Code dans Réglages Système › Confidentialité et sécurité, puis redémarrez T3 Code.",
+  "71a93f75fea152a7": "Allow Gordian in System Settings › Privacy & Security, then restart Gordian.",
   "3dc72d36f773ee32": "Quitter",
   "21da1557b49dac2b": "Rester",
   "91e43e48467582a4": "Quitter cette page ?",
@@ -144,20 +144,19 @@
   "936b24e87270b744": "Nightly",
   "e0b83984bb26f730": "Stable",
   "401d077e95c45668": "Vous êtes à jour !",
-  "8fad8b3d58041567": ["T3 Code ", ["version"], " est actuellement la version la plus récente."],
+  "9eb0d279646987cc": ["Gordian ", ["version"], " is currently the newest version available."],
   "bc180ba81f137d59": "Mise à jour disponible",
-  "a26766a65f6111e3": "Une nouvelle version de T3 Code est disponible.",
-  "e63b9fa18a099b0c": ["T3 Code ", ["version"], " est disponible."],
-  "ea99dc48faea2f7d": ["Vous utilisez T3 Code ", ["version"], "."],
+  "7496103fe7c0975b": "A new version of Gordian is available.",
+  "80c9ac638c58489f": ["You're running Gordian ", ["version"], "."],
   "716c7a6c7bba40ad": "Télécharger",
   "e821adbeb7085e2f": "Plus tard",
   "6b1b0f96f8c91702": "Téléchargement de la mise à jour",
-  "c9d7dc5db1cde9e3": "Une nouvelle version de T3 Code est déjà en cours de téléchargement.",
-  "5145d26d268fab9c": ["T3 Code ", ["version"], " est déjà en cours de téléchargement."],
+  "2738c9cc0857698d": "A new version of Gordian is already downloading.",
+  "35bbf83283960105": ["Gordian ", ["version"], " is already downloading."],
   "e53efea34895f488": "Mise à jour prête",
-  "5565c71b971fc3dd": "Une nouvelle version de T3 Code est prête à être installée.",
-  "302750b9666e25e9": ["T3 Code ", ["version"], " est prêt à être installé."],
-  "20e91b9d22c2f46f": "T3 Code va redémarrer pour l’installer. Les tâches en cours seront interrompues.",
+  "81f66706539e0d1b": "A new version of Gordian is ready to install.",
+  "4b48a410dbc29bc1": ["Gordian ", ["version"], " is ready to install."],
+  "b5a68184d605158b": "Gordian will restart to install it. Any running tasks will be interrupted.",
   "2a756fa33474e953": "Redémarrer",
   "ff98238d55935e08": "Échec de la recherche de mises à jour",
   "fd5639b545281ae6": "Impossible de rechercher des mises à jour.",
@@ -218,7 +217,7 @@
   "212f81a832f97856": "Tout ramener au premier plan",
   "b6cdad5a66a21f36": "Aide",
   "cfbdf75fdb0c8102": "Interface personnalisée",
-  "a2177e063575e325": "T3 Code chargera cette interface au démarrage. Revenez à l’originale via Affichage.",
+  "78c39021b52afea4": "Gordian will load this frontend at startup. Switch back anytime from View.",
   "8186594f19285dea": "URL du serveur de développement ou dossier de compilation",
   "d0e24bc088b596e9": "Parcourir…",
   "823f1de841139edb": "N’utilisez que du code de confiance.",
@@ -238,6 +237,7 @@
   "a99041bf11de0677": "Configuration du bureau",
   "4188ef53a7b02ef1": "Images",
   "c38ec1ad5100c82e": "Mise à jour manuelle requise",
+  "0c100d9b08f26cb7": ["Gordian ", ["version"], " is available."],
   "50423d47fe8e463f": "Cette copie ne peut pas installer les mises à jour. Lancez directement l’AppImage ou installez le paquet .deb sous Ubuntu ou Debian.",
   "9836bb67559ddebc": "Voir les téléchargements"
 }

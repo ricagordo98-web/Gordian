@@ -23,10 +23,10 @@
   "ece7c59acc26a52f": "Rozwiązywanie delt",
   "72ff7998c0bc5796": "Checkout plików",
   "f999afca00c8768e": "Utknął",
-  "1c0b60942485e277": [["organization"], " zarządza aktualizacjami T3 Code."],
-  "3790963245580be2": [
+  "7fa0e4c771c85206": [["organization"], " manages Gordian updates."],
+  "80f18e0841808181": [
     ["organization"],
-    " zarządza aktualizacjami T3 Code. Instalować można tylko wersje stabilne."
+    " manages Gordian updates. Only stable releases can be installed."
   ],
   "78f24f0bffc911e5": [["organization"], " ogranicza wątki do trybu Nadzorowany."],
   "3d01047596ba4f86": [
@@ -61,12 +61,12 @@
     ["organization"],
     " nie pozwala na polecenia układu worktree projektów."
   ],
-  "b13dfb8a465528df": [
-    "Przygotowuj kontekst, gdy agent pracuje z ",
+  "f23fc99248b593b1": [
+    "Prepare context while the agent works with ",
     ["providers"],
-    ". W przypadku ",
+    ". For ",
     ["openCode"],
-    " zmiany zaczną obowiązywać przy następnym uruchomieniu serwera przez T3 Code. W testach Codex przerwy skróciły się z 7–8 sekund do około 20 ms. Codex wymaga zdalnej kompakcji v2 i stosuje zmiany od następnej tury."
+    ", changes apply the next time Gordian starts the server. In Codex tests, pauses fell from 7–8 seconds to about 20 ms. Codex requires remote compaction v2 and applies changes on the next turn."
   ],
   "5d32a2f2dc3fa825": "Użyj domyślnej",
   "9166fb07e13f1ba7": "Gdy wrócisz",
@@ -75,7 +75,7 @@
   "173fdc5b4643db9d": "Nie zainstalowano na tym komputerze.",
   "844111bf06abda7b": "Potrzebuje dostępu do Pęku kluczy, aby odczytać swoje pliki cookie.",
   "5200d1e06ba2b6af": "Brak klucza szyfrowania w Twoim Pęku kluczy. Zaloguj się raz w tej przeglądarce, a następnie spróbuj ponownie.",
-  "5ca851d41763ed6e": "Nadaj T3 Code pełny dostęp do dysku w Ustawienia systemowe → Prywatność i ochrona, a następnie spróbuj ponownie.",
+  "54c81eaa65f35bed": "Give Gordian Full Disk Access in System Settings → Privacy & Security, then retry.",
   "0014fd338f658c7e": "Najpierw zamknij przeglądarkę, aby można było odczytać jej bazę plików cookie.",
   "a9c9b92f663fa340": "Import z tej przeglądarki nie jest możliwy na tej platformie.",
   "d8429a8868b599d8": "Nie udało się uzyskać dostępu do systemowego pęku kluczy. Upewnij się, że pęk kluczy pulpitu działa i jest odblokowany, a następnie spróbuj ponownie.",
@@ -237,12 +237,6 @@
   "883d489d2c10e9c0": ["Zaakceptowano dla ", ["machine"]],
   "9438f05ee269d191": "Odrzucono",
   "d507ee6caf81d7fd": "Zamknięto",
-  "127f416f5b8ac336": "macOS może wliczać pamięć lokalnych agentów i ich narzędzi do pamięci używanej przez T3 Code.",
-  "0720c6a62e83b5b4": [
-    "Lokalni agenci i ich narzędzia używają około ",
-    ["usage"],
-    ". macOS może wliczać tę pamięć do zużycia T3 Code."
-  ],
   "cd1f04ec5213bc69": ["zamknął to jako ", ["reason"]],
   "37e7b53aa3d58048": "zamknął to",
   "1dde5015333c008e": "ponownie otworzył to",
@@ -3387,23 +3381,23 @@
     ["host"],
     "."
   ],
-  "c74f5d4944999841": [
-    "Ten klient wymaga nowszego serwera. Zaktualizuj T3 Code na ",
+  "b9918848ffd1ae07": [
+    "This client requires a newer server. Update Gordian on ",
     ["host"],
-    ", aby się połączyć."
+    " to connect."
   ],
   "061db4286660c980": "To urządzenie jest offline",
   "7ada273df5553bca": "To urządzenie nadal ładuje logowanie T3 Connect",
   "bc1e9f13486ec3a5": [["host"], " czeka na zatwierdzenie tego urządzenia"],
-  "48914c27b7c236c1": [["host"], " ma starszą wersję T3 Code"],
+  "d925816b2dfe0a45": [["host"], " runs an older Gordian"],
   "1264a8595d7f54c0": "Zegar tego urządzenia jest źle ustawiony",
   "7f1fbbeca06af652": [["host"], " nie jest powiązany z Twoim kontem T3 Connect"],
   "a74cb03733de05dd": "T3 Connect zwróciło błąd",
   "9cb566bb725d2984": ["Tunel hosta ", ["host"], " jest jeszcze konfigurowany"],
   "57dea97fc7fb406f": ["T3 Connect nie jest włączone na ", ["host"]],
   "ec84381209552a7a": ["Tunel hosta ", ["host"], " jest offline"],
-  "ff7dd3aab2eb7853": ["Tunel działa, ale T3 Code na ", ["host"], " nie odpowiedział"],
-  "d5e292bd317ce0f5": ["T3 Code na ", ["host"], " wysłał nieoczekiwaną odpowiedź"],
+  "d74c39669946faf5": ["Tunnel works, but Gordian on ", ["host"], " did not answer"],
+  "1f0ce8356be3047d": ["Gordian on ", ["host"], " sent an unexpected answer"],
   "1eaee247ae41504e": ["Adres tunelu hosta ", ["host"], " nie mógł zostać rozpoznany"],
   "e10f24b8aaffb6cc": ["Bezpieczne połączenie z tunelem hosta ", ["host"], " nie powiodło się"],
   "89afd6fd3f7e1da0": ["Tunel hosta ", ["host"], " odmówił połączenia"],
@@ -3413,16 +3407,14 @@
   "c987a6d0235cc6c4": "To urządzenie nie może połączyć się z T3 Connect",
   "8f820ec6dbabefd2": ["To urządzenie nie może połączyć się z tunelem hosta ", ["host"]],
   "5ec39810fe974f5c": ["T3 Connect nie mogło połączyć się z tunelem hosta ", ["host"]],
-  "51ae508ed80acee6": ["T3 Code na ", ["host"], " nie zaakceptował tego urządzenia"],
-  "0bdc021cb93821d7": ["T3 Code na ", ["host"], " nie odpowiedział"],
   "bb54c41bcdcd711b": [
     "Na ",
     ["host"],
     " sprawdź Ustawienia > Udostępnianie i dostęp albo uruchom `t3 connect status`."
   ],
-  "b3fb340aca1c3cf1": "Połącz to urządzenie z internetem. T3 Code połączy się ponownie samodzielnie.",
-  "6c121f1343c70355": "Odczekaj chwilę. T3 Code spróbuje ponownie samodzielnie.",
-  "50aa3d832d08ed63": "Jeśli nadal czeka, odśwież lub uruchom ponownie T3 Code na tym urządzeniu.",
+  "033541f300d82f2d": "Connect this device to the internet. Gordian reconnects on its own.",
+  "55cb2d1849d4f1cf": "Wait a moment. Gordian retries on its own.",
+  "8d71dd31fe5b8582": "If it keeps waiting, reload or restart Gordian on this device.",
   "d8acbd125d2486c5": [
     "Na urządzeniu już połączonym z ",
     ["host"],
@@ -3442,7 +3434,7 @@
     ["host"],
     "."
   ],
-  "2cdb53a074eaf3e2": ["Zaktualizuj T3 Code na ", ["host"], "."],
+  "fff890eede1b7b8a": ["Update Gordian on ", ["host"], "."],
   "1bac9f2b328d0f1a": [
     "Włącz automatyczną datę i godzinę na tym urządzeniu oraz na ",
     ["host"],
@@ -3454,18 +3446,18 @@
     ["host"],
     " otwórz Ustawienia > Udostępnianie i dostęp i włącz T3 Connect."
   ],
-  "5aa542d96a0586e4": "Odczekaj minutę. T3 Code spróbuje ponownie samodzielnie.",
-  "da20a85d67fc4a71": "Odczekaj kilka minut. T3 Code spróbuje ponownie samodzielnie.",
+  "5581eb21075043f1": "Wait a minute. Gordian retries on its own.",
+  "6595d3eb7c0b8d79": "Wait a few minutes. Gordian retries on its own.",
   "e3f82d69d5f4af68": "Jeśli nadal się nie udaje, skopiuj diagnostykę i zgłoś to.",
-  "22c061bbf746d551": ["Upewnij się, że ", ["host"], " nie śpi i że działa na nim T3 Code."],
+  "358e86e23354c9a7": ["Make sure ", ["host"], " is awake and Gordian is running on it."],
   "39eb7a38b5f05efa": [
     "VPN lub węzeł wyjściowy Tailscale na ",
     ["host"],
     " może blokować tunel (port 7844). Wyłącz go lub zezwól na tunel."
   ],
-  "3819e28f9f4791d8": ["Otwórz lub uruchom ponownie T3 Code na ", ["host"], "."],
+  "dabc86e687387096": ["Open or restart Gordian on ", ["host"], "."],
   "9bf7e48e6694d2cf": ["Upewnij się, że ", ["host"], " nie śpi i jest online."],
-  "66be29976146fa46": "Uruchom ponownie T3 Code na tym urządzeniu.",
+  "00c95ad377c6320d": "Restart Gordian on this device.",
   "a06bdd94d9a766d7": [
     "Jeśli nadal się nie udaje, usuń ",
     ["host"],
@@ -3483,11 +3475,11 @@
     ["host"],
     "."
   ],
-  "af6e26f55b8534f4": ["Upewnij się, że na ", ["host"], " działa T3 Code."],
+  "a0017f47473be4fd": ["Make sure Gordian is running on ", ["host"], "."],
   "908211dc25baaa25": "Spróbuj ponownie. Jeśli nadal się nie udaje, skopiuj diagnostykę.",
   "d794ec1b0592d85a": "To urządzenie",
   "febd60fc49e52e52": ["Tunel ", ["host"]],
-  "77cf0dd437e97fc8": ["T3 Code na ", ["host"]],
+  "eca6a8668694a615": ["Gordian on ", ["host"]],
   "19525502f7f9d83d": "Przyczyna",
   "142615b813f083e3": "Status HTTP",
   "5097e97ca9105f0b": "Próby",
@@ -3501,12 +3493,12 @@
   "1a0b465bc6ae14a6": [["host"], " nie odpowiedział na żadnej zapisanej trasie."],
   "f5ab5f07f6647836": ["Profil połączenia ", ["connectionId"], " jest niedostępny."],
   "1b71a62f4551088c": ["Poświadczenie połączenia ", ["connectionId"], " jest niedostępne."],
-  "14c3786a3f156c23": [
-    "Ten adres prowadzi teraz do innej instalacji T3 Code (",
+  "bb9566eab42188d5": [
+    "This address now runs a different Gordian install (",
     ["actual"],
-    ", nie ",
+    ", not ",
     ["expected"],
-    "). Usuń to połączenie i dodaj je ponownie."
+    "). Remove this connection and add it again."
   ],
   "6a7eefcdebd51956": "Poświadczenie środowiska jest nieprawidłowe.",
   "0a923bdf389555ac": "Poświadczenie środowiska nie przyznaje wymaganego dostępu.",
@@ -3531,7 +3523,7 @@
     ],
     ")."
   ],
-  "c8b5aa11f271a13f": ["T3 Code na ", ["host"], " był zbyt zajęty, by odpowiedzieć."],
+  "8801de87418d717a": ["Gordian on ", ["host"], " was too busy to answer."],
   "8abbb805af80b2a5": "Dane parowania są nieprawidłowe.",
   "f0d1a3ad1f6a872f": [
     "Ten adres prowadzi do ",
@@ -3541,12 +3533,8 @@
   "9e0bfb0117e752dd": "Adres URL środowiska jest nieprawidłowy.",
   "78b74c9039fcde9a": "Edytować można tylko środowiska z zapisanym tokenem bearer.",
   "3aebd53b885b54da": "Zapisane poświadczenie bearer jest niedostępne.",
-  "b621c5f18bf15dbe": [
-    "Zaktualizuj T3 Code na ",
-    ["host"],
-    " ręcznie; nie może zaktualizować się samodzielnie."
-  ],
-  "eb5348123c451d7e": [["host"], " nie wrócił na zgodną wersję T3 Code."],
+  "fdb58cf86f42970c": ["Update Gordian on ", ["host"], " manually; it cannot update itself."],
+  "c51d50e5341fab93": [["host"], " did not come back on a compatible Gordian version."],
   "967e098b5f1cd486": "Dostępne",
   "7ca97056e5a14fad": "Offline",
   "e5178e2feb17b236": "Łączenie...",
@@ -3688,7 +3676,7 @@
   "95690dfe04bff138": ["Relay napotkało błąd wewnętrzny (", ["reason"], ")."],
   "451052f59781a678": "Relay przekroczyło limit czasu, zanim zakończyło żądanie (HTTP 504). Spróbuj ponownie za kilka minut. Jeśli nadal się nie udaje, skopiuj Trace ID podczas zgłaszania.",
   "cd1b7f7fe4209f60": ["Relay zwróciło nieoczekiwany HTTP ", ["status"], "."],
-  "9aaa21da01497d8d": "Było offline przez dłuższy czas, więc jego tunel T3 Connect został usunięty. Uruchom T3 Code na tym komputerze i zaktualizuj go do najnowszej wersji, aby połączyć się ponownie.",
+  "f95056176b618137": "Offline for a while, so its T3 Connect tunnel was removed. Start Gordian on that computer and update it to the latest version to reconnect.",
   "2047a3b7ca77f365": "Nie udało się załadować klucza dowodu DPoP relay.",
   "9516251633488486": "Wymiana tokena dostępu DPoP relay przekroczyła limit czasu.",
   "1860144bdea16f13": "Wyświetlanie listy środowisk relay przekroczyło limit czasu.",
@@ -3829,7 +3817,7 @@
   "805d4132c9755233": "Wersje nie zostały sprawdzone. Połącz hosta ponownie i sprawdź wersje.",
   "ee8f10f9673d9aa2": "Aktualizacja oczekuje. Wymagane narzędzia zainstalują się automatycznie przy następnym użyciu. Host musi mieć dostęp do sieci; starsza instalacja nie jest używana jako rozwiązanie zastępcze.",
   "97ecf466ac79272d": "Wymagane narzędzia instalują się automatycznie w razie potrzeby. Sprawdzanie wersji niczego nie instaluje ani nie uruchamia.",
-  "6f99299bcc321604": "Serwer T3 tego środowiska sam wybiera wersje narzędzi urządzenia dla siebie i swoich hostów SSH. Zaktualizuj ten serwer, aby otrzymać nowsze wersje narzędzi; aktualizacja samej przeglądarki lub aplikacji mobilnej nie aktualizuje zdalnego serwera.",
+  "ced6faf6d1f00aa7": "This environment's Gordian server chooses device tool versions for itself and its SSH hosts. Update that server to receive newer tool versions; updating only your browser or mobile app does not update a remote server.",
   "eb6ece736b73c30b": "Brak podpisującego DPoP do autoryzacji żądania środowiska.",
   "1cc3606699b32265": "Nie udało się utworzyć dowodu autoryzacji żądania środowiska.",
   "80f2e896f90df81a": "Środowisko nie jest połączone.",
@@ -4091,12 +4079,11 @@
   "94e485621988ab44": ["Ścieżka: ", ["path"]],
   "ff56417bdb195448": ["Środowisko: ", ["environment"]],
   "d4c2ae84e841347e": ["To usuwa ", ["count"], " zgrupowanych wpisów projektów."],
-  "883dcb0264d65bf1": "Te wątki i wszystkie zarchiwizowane wątki zostaną usunięte z T3 Code. Sesje dostawców są zachowywane.",
-  "f8991a490732b907": "Wszystkie zarchiwizowane wątki zostaną usunięte z T3 Code. Sesje dostawców są zachowywane.",
+  "bc5b3d43a70f1065": "Those threads and any archived threads are deleted from Gordian. Provider sessions are kept.",
+  "34b949e379142a7d": "Any archived threads are deleted from Gordian. Provider sessions are kept.",
   "bebcd316dae945d9": "To usuwa tylko wpisy projektów, nie pliki na dysku.",
   "35dbd4fa0d95b57e": "Inne wpisy w tym zgrupowanym projekcie pozostają nietknięte.",
   "0e54bead1984a4c7": "Tego działania nie można cofnąć.",
-  "fc2ffe5f298d89fa": "Ta sesja środowiska nie jest już ważna (invalid_credential). Odśwież stronę lub zamknij i otwórz ponownie T3 Code.",
   "f35ed412353e4761": "Środowisko nie odpowiedziało na żądanie PR.",
   "fbd8f6c6e68baa18": "Środowisko zostało usunięte.",
   "d08ccb18ce9f350f": "Połączenie HTTP ze środowiskiem nie jest gotowe.",
@@ -4158,7 +4145,7 @@
     "."
   ],
   "bea831d808c58a30": "Aktualizacja serwera nie powiodła się:",
-  "806f44c2bf6a1aa6": "Narzędzia T3 Code",
+  "f026eb23460418ba": "Gordian tools",
   "4794fd5ae2302a97": ["Zawsze dozwolone: ", ["count"]],
   "7d58eea9b7b3617b": "Nie udało się zsynchronizować danych środowiska.",
   "1f18ce565b54190e": [
@@ -4375,7 +4362,7 @@
   "86fd5e56fce46f08": "Skonfigurowany hook",
   "983f531acc51c3c2": "Dlaczego dostaję to pytanie?",
   "2f74dfe54d8347e3": "Pełny dostęp pomija zatwierdzenia, ale reguła pytania we własnych ustawieniach agenta pasuje do tej akcji, więc nadal pyta. Usuń lub zawęź tę regułę, aby te monity zniknęły.",
-  "ec72bcb7a2beb08b": "Pełny dostęp pomija zatwierdzenia, ale agent nadal zatrzymuje się na kilka własnych sprawdzeń bezpieczeństwa, których żadne ustawienie nie może pominąć, na przykład usunięcie, którego ścieżki nie może zweryfikować. T3 Code nie może ich wyłączyć, więc sprawdź żądanie i zatwierdź je, jeśli jest takie, jakiego się spodziewasz.",
+  "56c3e1161b97660c": "Full access skips approvals, but the agent still stops for a few safety checks of its own that no setting can skip, such as a delete whose path it can't verify. Gordian can't turn these off, so check the request and approve it if it's what you expect.",
   "1c7d050a23500052": [
     [
       "count",
@@ -5198,87 +5185,87 @@
       }
     ]
   ],
-  "f07ed192005ff2e7": [
+  "7f4a5de2dca97823": [
     [
       "status",
       "select",
       {
-        "completed": "Utworzono wątki T3",
-        "declined": "Odrzucono tworzenie wątków T3",
-        "failed": "Nie udało się utworzyć wątków T3",
-        "inProgress": "Tworzenie wątków T3",
-        "other": "Tworzenie wątków T3",
-        "stopped": "Zatrzymano tworzenie wątków T3"
+        "completed": "Created Gordian threads",
+        "declined": "Declined to create Gordian threads",
+        "failed": "Failed to create Gordian threads",
+        "inProgress": "Creating Gordian threads",
+        "other": "Creating Gordian threads",
+        "stopped": "Stopped creating Gordian threads"
       }
     ]
   ],
-  "8cba2374c6af2325": [
+  "b146e3a6aec47f4e": [
     [
       "status",
       "select",
       {
-        "completed": "Uruchomiono wątek T3",
-        "declined": "Odrzucono uruchomienie wątku T3",
-        "failed": "Nie udało się uruchomić wątku T3",
-        "inProgress": "Uruchamianie wątku T3",
-        "other": "Uruchamianie wątku T3",
-        "stopped": "Zatrzymano uruchamianie wątku T3"
+        "completed": "Started a Gordian thread",
+        "declined": "Declined to start a Gordian thread",
+        "failed": "Failed to start a Gordian thread",
+        "inProgress": "Starting a Gordian thread",
+        "other": "Starting a Gordian thread",
+        "stopped": "Stopped starting a Gordian thread"
       }
     ]
   ],
-  "7143e444132a8d5a": [
+  "e816a11abb178b1f": [
     [
       "status",
       "select",
       {
-        "completed": "Wyświetlono listę wątków T3",
-        "declined": "Odrzucono wyświetlanie listy wątków T3",
-        "failed": "Nie udało się wyświetlić listy wątków T3",
-        "inProgress": "Wyświetlanie listy wątków T3",
-        "other": "Wyświetlanie listy wątków T3",
-        "stopped": "Zatrzymano wyświetlanie listy wątków T3"
+        "completed": "Listed Gordian threads",
+        "declined": "Declined to list Gordian threads",
+        "failed": "Failed to list Gordian threads",
+        "inProgress": "Listing Gordian threads",
+        "other": "Listing Gordian threads",
+        "stopped": "Stopped listing Gordian threads"
       }
     ]
   ],
-  "9361a5a94ab1a281": [
+  "c0e16bdd05ae858c": [
     [
       "status",
       "select",
       {
-        "completed": "Przeczytano wątek T3",
-        "declined": "Odrzucono czytanie wątku T3",
-        "failed": "Nie udało się przeczytać wątku T3",
-        "inProgress": "Czytanie wątku T3",
-        "other": "Czytanie wątku T3",
-        "stopped": "Zatrzymano czytanie wątku T3"
+        "completed": "Read a Gordian thread",
+        "declined": "Declined to read a Gordian thread",
+        "failed": "Failed to read a Gordian thread",
+        "inProgress": "Reading a Gordian thread",
+        "other": "Reading a Gordian thread",
+        "stopped": "Stopped reading a Gordian thread"
       }
     ]
   ],
-  "6a0a61799496d235": [
+  "9088774ff5a21c34": [
     [
       "status",
       "select",
       {
-        "completed": "Wysłano do wątku T3",
-        "declined": "Odrzucono wysyłanie do wątku T3",
-        "failed": "Nie udało się wysłać do wątku T3",
-        "inProgress": "Wysyłanie do wątku T3",
-        "other": "Wysyłanie do wątku T3",
-        "stopped": "Zatrzymano wysyłanie do wątku T3"
+        "completed": "Sent to a Gordian thread",
+        "declined": "Declined to send to a Gordian thread",
+        "failed": "Failed to send to a Gordian thread",
+        "inProgress": "Sending to a Gordian thread",
+        "other": "Sending to a Gordian thread",
+        "stopped": "Stopped sending to a Gordian thread"
       }
     ]
   ],
-  "3632732db1ce1416": [
+  "4920d5e579567079": [
     [
       "status",
       "select",
       {
-        "completed": "Oczekiwano na wątek T3",
-        "declined": "Odrzucono oczekiwanie na wątek T3",
-        "failed": "Nie udało się doczekać na wątek T3",
-        "inProgress": "Oczekiwanie na wątek T3",
-        "other": "Oczekiwanie na wątek T3",
-        "stopped": "Zatrzymano oczekiwanie na wątek T3"
+        "completed": "Waited for a Gordian thread",
+        "declined": "Declined to wait for a Gordian thread",
+        "failed": "Failed to wait for a Gordian thread",
+        "inProgress": "Waiting for a Gordian thread",
+        "other": "Waiting for a Gordian thread",
+        "stopped": "Stopped waiting for a Gordian thread"
       }
     ]
   ],
@@ -5310,17 +5297,17 @@
       }
     ]
   ],
-  "0f51af35ebc9e0b0": [
+  "a9d4fe05308adc5e": [
     [
       "status",
       "select",
       {
-        "completed": "Zażądano przerwania wątku T3",
-        "declined": "Odrzucono przerywanie wątku T3",
-        "failed": "Nie udało się przerwać wątku T3",
-        "inProgress": "Przerywanie wątku T3",
-        "other": "Przerywanie wątku T3",
-        "stopped": "Zatrzymano przerywanie wątku T3"
+        "completed": "Requested an interrupt of a Gordian thread",
+        "declined": "Declined to interrupt a Gordian thread",
+        "failed": "Failed to interrupt a Gordian thread",
+        "inProgress": "Interrupting a Gordian thread",
+        "other": "Interrupting a Gordian thread",
+        "stopped": "Stopped interrupting a Gordian thread"
       }
     ]
   ],
@@ -5968,17 +5955,17 @@
       }
     ]
   ],
-  "8b317df13b514c87": [
+  "22e43f4acf500abf": [
     [
       "status",
       "select",
       {
-        "completed": "Zaktualizowano metadane wątku T3",
-        "declined": "Odrzucono aktualizowanie metadanych wątku T3",
-        "failed": "Nie udało się zaktualizować metadanych wątku T3",
-        "inProgress": "Aktualizowanie metadanych wątku T3",
-        "other": "Aktualizowanie metadanych wątku T3",
-        "stopped": "Zatrzymano aktualizowanie metadanych wątku T3"
+        "completed": "Updated Gordian thread metadata",
+        "declined": "Declined to update Gordian thread metadata",
+        "failed": "Failed to update Gordian thread metadata",
+        "inProgress": "Updating Gordian thread metadata",
+        "other": "Updating Gordian thread metadata",
+        "stopped": "Stopped updating Gordian thread metadata"
       }
     ]
   ],
@@ -6473,15 +6460,15 @@
   "b6696b946a92478c": [["name"], " (konfiguracja, po zakończeniu)"],
   "28876a1af0f91aaf": [["name"], " (konfiguracja)"],
   "88cabe9d3d76aa3c": [["name"], " (po zakończeniu)"],
-  "1d532ae8b2574e59": [
-    "Ten prompt jest dłuższy niż ",
+  "a85221ecfcc427f6": [
+    "This prompt is longer than ",
     ["maxLength"],
-    " znaków, więc T3 Code go nie otworzył."
+    " characters, so Gordian did not open it."
   ],
-  "6c259b0d84925fb1": "Ten prompt zawierał tylko ukryte znaki, więc może być złośliwy. T3 Code go nie otworzył.",
-  "5ce2e1997e265e92": "Ten link wskazuje pull request, którego T3 Code nie może odczytać.",
+  "2b89d86f126edd89": "This prompt had only hidden characters, so it may be malicious. Gordian did not open it.",
+  "081d79896934015f": "This link names a pull request Gordian cannot read.",
   "7e2a2a42f64ae9aa": "Ten link nie ma promptu.",
-  "a1c2c8fb58478ef7": "Ten link wskazuje repozytorium, którego T3 Code nie może odczytać.",
+  "5362cc444b5188f6": "This link names a repository Gordian cannot read.",
   "f6dd82054d2c8b75": [
     "Po zatrzymaniu ",
     ["environment"],
@@ -6530,15 +6517,15 @@
   "40c8e225eed10ca7": "Zaktualizuj zaplanowane zadanie",
   "0e50139ae52e8574": "Usuń zaplanowane zadanie",
   "426e688beafeafb5": "Poproś o sekret",
-  "65c6ae1b8c479bd9": "Utwórz wątki T3",
-  "0bf893cf81f4d690": "Uruchom wątek T3",
-  "991645bf3b64de7e": "Wyświetl listę wątków T3",
-  "fd3ad10da61be23e": "Przeczytaj wątek T3",
-  "a4ec28193a956093": "Wyślij do wątku T3",
-  "aff5dac41c1f2c66": "Zaczekaj na wątek T3",
+  "56a73b28f0b9ded3": "Create Gordian threads",
+  "355b11d08bd13b1e": "Start a Gordian thread",
+  "a1521fad68b66595": "List Gordian threads",
+  "415b7bb65919a9b3": "Read a Gordian thread",
+  "256600a3f329b516": "Send to a Gordian thread",
+  "eae069ce3ced9c48": "Wait for a Gordian thread",
   "6c0f36e93d8e8707": "Zatrzymaj przepływ pracy",
   "ad9eee7524568002": "Zaktualizuj oczekiwania w tle",
-  "19b48fcc52328f1a": "Przerwij wątek T3",
+  "f2a55831927f7d22": "Interrupt a Gordian thread",
   "c2df5bdda884d8bc": "Przekaż wątek do worktree git",
   "d27ed5407327d529": "Pobierz stan worktree wątku",
   "fc504215ae399b8d": "Pobierz stan przeglądarki podglądu",
@@ -6585,7 +6572,7 @@
   "b8f026420851a65e": "Przeszukaj treść wątku",
   "5f92fd5ae0997594": "Przeczytaj transfery wątków",
   "51dba0dc3fafe4af": "Zorganizuj wątek",
-  "aabc7679b1936396": "Zaktualizuj metadane wątku T3",
+  "357d234d3ddc50eb": "Update Gordian thread metadata",
   "bfe15d7f26aa7012": "Wyświetl listę gałęzi workspace",
   "509b376752a0aaac": "Wyświetl listę kart podglądu",
   "289a225a6b746ff3": "Zamknij kartę podglądu",
@@ -6971,7 +6958,7 @@
   "6d29eb163aa86dc7": ["Wygasa za ", ["duration"]],
   "33097b99f6ffff3b": "Plik jest niedostępny na tym komputerze.",
   "5e082ee6394012c0": "Nie można przeciągnąć pliku",
-  "e053282fe38fdc95": "Niezgodność wersji. Zsynchronizuj klienta i serwer do tej samej wersji T3 Code.",
+  "bb879f7440ba2940": "Version mismatch. Try syncing the client and server to the same Gordian version.",
   "5a9071da109c45cb": "Ten plik motywu nie jest prawidłowym formatem JSON.",
   "891e0ec4c7b45484": "Motyw VS Code",
   "a7bcc4ed3e4e3383": "Ten motyw VS Code nie ma koloru \"editor.background\", więc nie ma z czego zbudować palety.",
@@ -7046,8 +7033,8 @@
   "71ef516a6e88d519": "Nie udało się wczytać klucza dowodu DPoP.",
   "3f9563182b529c14": "Nie udało się podpisać dowodu DPoP.",
   "ff1dd4ea3170126c": "Nie udało się sprawdzić dostępności klienta relay.",
-  "a70625f38285bc8f": [
-    "T3 Code nie może automatycznie zainstalować klienta relay na ",
+  "da8bfd0603c207f6": [
+    "Gordian cannot install the relay client automatically on ",
     ["platform"],
     "-",
     ["arch"],
@@ -7372,7 +7359,7 @@
   "a3bf0c85c10be78d": "Czaty boczne nie mogą uruchamiać czatów bocznych.",
   "809d0e3585ae77f9": "Wątki subagentów nie mogą uruchamiać czatów bocznych.",
   "2bf8fbd744403f7e": "Czaty boczne nie są jeszcze gotowe. Spróbuj ponownie za chwilę.",
-  "d8eefaa63f4e7c6d": "Zaktualizuj serwer T3 Code tego środowiska, aby korzystać z czatów bocznych.",
+  "130ebc09bd05da42": "Update this environment's Gordian server to use side chats.",
   "7ce4baaec52762dd": "Wróć do głównego okna, aby uruchomić czat boczny.",
   "04c97ae61f290b83": "Czaty boczne uruchamiają się po pierwszej wiadomości.",
   "48b6684ebd5e0190": "Dostępne po skonfigurowaniu worktree wątku.",
@@ -7441,7 +7428,7 @@
   "7ad1ff3a368cfe88": "Nowy wątek w...",
   "571ffaa4bc0b1432": "Nowy wątek bez projektu",
   "9a9813c9ac981d18": "Klasyfikuj zgłoszenie",
-  "e11e974339bb75ad": "Agent bada problem z T3 Code i pomaga utworzyć zgłoszenie",
+  "55e2f413253353dd": "An agent investigates a Gordian problem and helps file an issue",
   "f6386ab1adfc0f0a": "Znajdź w bieżącym wątku",
   "0a11016604287688": "Znajdź na stronie w przeglądarce",
   "1e4799a24780496c": "Skopiuj link do promptu",
@@ -7458,7 +7445,7 @@
   "5e80a98bcdfca4b7": "Otwórz folder WSL",
   "62b66356b58cb841": "Otwórz pull requesty",
   "6e63446be265174c": "Otwórz zgłoszenia",
-  "c239ef746faef305": "Użyj T3 Code w innej aplikacji (MCP)",
+  "4c1293508877d56f": "Use Gordian in another app (MCP)",
   "c4a57796810f295b": "Otwórz przepływy pracy",
   "cb786d50180baabf": "Otwórz użycie",
   "43bf8f748f083289": "Przejdź do następnego obszaru workspace",
@@ -7786,7 +7773,7 @@
   "2c7dd1701c1e4878": "Dostawca nagrał zawartość pliku bez diff.",
   "7af7238975f15a8f": "Wczytywanie kodu...",
   "0b9f7b7a24d4faf3": ["Komputer, ", ["label"]],
-  "6d1ddb14a32cd331": "Środowisko T3 Code",
+  "6d81a71cae4d1e21": "Gordian environment",
   "6f06b922ea9c03e7": "Komputer nie jest w tej aplikacji",
   "ad68fc61081a248e": "VM w chmurze",
   "4d1054ac404cc03d": "Linux/WSL",
@@ -8130,7 +8117,7 @@
   "ae659281075cedc6": "Brak podłączonego komputera",
   "3ad17519c118edf8": "Włącz go ponownie lub podłącz inny komputer.",
   "1fa714c0c7855545": "Twoi agenci działają na Twoim komputerze.",
-  "5ba39b13f1bfe4f5": "Twoi agenci działają na Twoim komputerze. Najpierw uruchom T3 Code tam.",
+  "f93cab232c334d9c": "Your agents run on your computer. Start Gordian there first.",
   "0e2f68b7c6915c72": "Otwórz Środowiska",
   "6b4bbecf3df324fa": "Ponów logowanie",
   "83be7aade7ff6360": "Zalogowano",
@@ -8497,7 +8484,7 @@
   "d71dae2d1974f886": ["Naciśnij ", ["shortcut"], " ponownie, aby wyjść"],
   "95edd468c7119d8f": "Nie udało się ponownie otworzyć widoku",
   "158a785cabe10dda": "Panel obszaru roboczego",
-  "bd64f274f3a7c225": "Przeglądarka podglądu jest dostępna tylko w aplikacji desktopowej T3 Code.",
+  "f53ba455d61e2659": "Browser previews are only available in the Gordian desktop app.",
   "0391227db64b87f9": "Terminale są dostępne tylko z wątku projektu.",
   "102c7f0fb471514a": "Pliki są dostępne tylko wtedy, gdy projekt jest otwarty.",
   "f50dec606ae09c8d": "Diff jest dostępny tylko dla wątków serwera w repozytoriach Git.",
@@ -8614,10 +8601,10 @@
   "a44c52a5872e5f6a": "Nie udało się skopiować polecenia aktualizacji do schowka.",
   "d301890d58e8e79d": "Clipboard API jest niedostępne podczas kopiowania polecenia ponownego uruchomienia.",
   "2bf4d5fc40e2f0fa": "Nie udało się skopiować polecenia ponownego uruchomienia do schowka.",
-  "5212684812814585": [
-    "Zaktualizować aplikacje desktopowe T3 Code na ",
+  "94fa5b91995df245": [
+    "Update the Gordian desktop apps on ",
     ["servers"],
-    "? Zostaną zamknięte i ponownie uruchomione na tych komputerach."
+    "? They will close and relaunch on those machines."
   ],
   "4b615738deb70c94": "Zaktualizuj wszystkie",
   "fcd997c4fbc229c5": "Polecenie aktualizacji skopiowane",
@@ -8637,10 +8624,10 @@
     "` używając tego samego podpolecenia i opcji. To nie aktualizuje zainstalowanego polecenia t3."
   ],
   "bb3c0629dd10fa7b": "Nie udało się skopiować polecenia aktualizacji",
-  "1b9a7ec8537ef018": [
-    "Zaktualizować aplikację desktopową T3 Code, która uruchamia ",
+  "d4214435efeda837": [
+    "Update the Gordian desktop app that runs the ",
     ["serverLabel"],
-    "? Zostanie zamknięta i ponownie uruchomiona na tym komputerze."
+    "? It will close and relaunch on that machine."
   ],
   "791034d8f578b489": "Skopiuj polecenie aktualizacji",
   "e57d9acafee56822": "Skopiuj polecenie ponownego uruchomienia",
@@ -9298,7 +9285,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesty", "mr": "merge requesty", "other": "pull requesty" }
+            {
+              "cr": "change requesty",
+              "mr": "merge requesty",
+              "other": "pull requesty"
+            }
           ]
         ],
         "many": [
@@ -9307,7 +9298,11 @@
           [
             "term",
             "select",
-            { "cr": "change requestów", "mr": "merge requestów", "other": "pull requestów" }
+            {
+              "cr": "change requestów",
+              "mr": "merge requestów",
+              "other": "pull requestów"
+            }
           ]
         ],
         "one": [
@@ -9316,7 +9311,11 @@
           [
             "term",
             "select",
-            { "cr": "change request", "mr": "merge request", "other": "pull request" }
+            {
+              "cr": "change request",
+              "mr": "merge request",
+              "other": "pull request"
+            }
           ]
         ],
         "other": [
@@ -9325,7 +9324,11 @@
           [
             "term",
             "select",
-            { "cr": "change requesta", "mr": "merge requesta", "other": "pull requesta" }
+            {
+              "cr": "change requesta",
+              "mr": "merge requesta",
+              "other": "pull requesta"
+            }
           ]
         ]
       }
@@ -9471,9 +9474,9 @@
   "d8b012879dd4aea8": ["Załącznik obrazu, ", ["name"], ", ", ["size"]],
   "c8cd74c7315ff2e9": ["Niedostępny kontekst, ", ["label"]],
   "37f1cbba3275d771": "Ta instalacja używa poprawnej architektury.",
-  "0a9ab095e055f9f1": "Ten Mac ma Apple Silicon, ale T3 Code nadal uruchamia wersję Intel pod Rosettą. Pobierz dostępną aktualizację, aby przełączyć się na natywną wersję Apple Silicon.",
-  "f7fa423b8e364a86": "Ten Mac ma Apple Silicon, ale T3 Code nadal uruchamia wersję Intel pod Rosettą. Uruchom ponownie, aby zainstalować pobraną wersję Apple Silicon.",
-  "8f474b265b1c1c18": "Ten Mac ma Apple Silicon, ale T3 Code nadal uruchamia wersję Intel pod Rosettą. Następna aktualizacja aplikacji zastąpi ją natywną wersją Apple Silicon.",
+  "cc00dd7e2080b110": "This Mac has Apple Silicon, but Gordian is still running the Intel build under Rosetta. Download the available update to switch to the native Apple Silicon build.",
+  "0c1be4588172d7d4": "This Mac has Apple Silicon, but Gordian is still running the Intel build under Rosetta. Restart to install the downloaded Apple Silicon build.",
+  "a0448e25794100c8": "This Mac has Apple Silicon, but Gordian is still running the Intel build under Rosetta. The next app update will replace it with the native Apple Silicon build.",
   "58403ab5a809153d": [
     "Aktualizacja ",
     ["version"],
@@ -9502,12 +9505,12 @@
   "da7dbb06eb0521bc": "Aktualne",
   "1d45e88138b4a837": "Aktualizacja gotowa do pobrania",
   "f44a122983fb1952": "Aktualizacja gotowa do instalacji",
-  "3ac5c5f3a546423a": [
-    "Zainstalować aktualizację ",
+  "c844113a648acb33": [
+    "Install update ",
     ["version"],
-    " i ponownie uruchomić T3 Code?\n\nWszelkie uruchomione zadania zostaną przerwane. Upewnij się, że jesteś gotowy, zanim kontynuujesz."
+    " and restart Gordian?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing."
   ],
-  "3675d866837f3ca0": "Zainstalować aktualizację i ponownie uruchomić T3 Code?\n\nWszelkie uruchomione zadania zostaną przerwane. Upewnij się, że jesteś gotowy, zanim kontynuujesz.",
+  "3383f5d46fcf9752": "Install update and restart Gordian?\n\nAny running tasks will be interrupted. Make sure you're ready before continuing.",
   "592fa6b64e637926": "Automatyczne aktualizacje nie są dostępne w tej wersji.",
   "21f3082feec7a4a3": "Aktualizacje niedostępne",
   "785d723afe13e35d": "Sprawdź aktualizacje",
@@ -9646,17 +9649,17 @@
     ["label"],
     ", innego komputera. Dodaj go zamiast tego jako osobne środowisko."
   ],
-  "5931f5f876e1383d": [
+  "900dd70bf42baafa": [
     ["label"],
-    " uruchamia T3 Code ",
+    " runs Gordian ",
     ["serverVersion"],
-    ", ale ten desktop to ",
+    ", but this desktop is ",
     ["appVersion"],
-    " i tamten serwer nie mógł przyjąć parowania. Uruchom ponownie serwer T3 na ",
+    ", and that server could not accept its pairing. Restart the T3 server on ",
     ["label"],
-    ", aby działał w wersji ",
+    " so it runs ",
     ["appVersion"],
-    ", a następnie ponów."
+    ", then retry."
   ],
   "c491de1edb2de01a": "Zaloguj się do T3 Connect, aby połączyć to środowisko.",
   "1ffd2114f5398807": "Sesja T3 Connect jest niedostępna.",
@@ -9851,7 +9854,7 @@
     ["error"],
     " Pojawi się na pasku bocznym, gdy ten klient nadrobi opóźnienie."
   ],
-  "d2c9a067a5175e4c": "T3 Code nie mógł dodać projektu.",
+  "d31422fdf423d0b2": "Gordian could not add the project.",
   "fb68ae7ea4686b5e": "Połącz wybrane środowisko i spróbuj ponownie.",
   "12c17fc60b42a941": ["Połącz ", ["environment"], " i spróbuj ponownie."],
   "03a98c96b3759e56": [["title"], " na bieżącym środowisku"],
@@ -9889,7 +9892,7 @@
     ["command"],
     " w terminalu na tym komputerze."
   ],
-  "540d71acaee1e158": "T3 Code nie mógł otworzyć nowego wątku.",
+  "a97b3cddf37ce56f": "Gordian could not open a new thread.",
   "6e01e12de3f3f856": "Ten komputer nie może rozpoczynać wątków bez projektu.",
   "2154e532c4f5d9e7": "Rozpoczynanie triażu…",
   "73a5d7d37a9886ae": "Działania na wątkach niedostępne",
@@ -10128,7 +10131,7 @@
     " aby zmienić jego ustawienia."
   ],
   "886648d451e3a22e": "Podgląd tylko na desktopie",
-  "5941315e5a7107f4": "Otwórz T3 Code w aplikacji desktopowej, aby korzystać z podglądu w aplikacji.",
+  "e53840f6947b60d6": "Open Gordian in the desktop app to use the in-app preview.",
   "ea57f4b5a0a6b25f": [
     [
       "mode",
@@ -10303,15 +10306,15 @@
   ],
   "c54cc9c75db9dc58": "Zatwierdzaj tylko logowanie, które właśnie rozpocząłeś.",
   "e9f4b93c4ec30453": "Kod logowania",
-  "33194f3e1b80f838": [
-    "Uzyskaj go w opcji Użyj T3 Code w innej aplikacji (MCP), w Ustawienia → Udostępnianie i dostęp albo po wykonaniu",
+  "2e011f11135c1f85": [
+    "Get one from Use Gordian in another app (MCP), Settings → Sharing & access, or",
     " ",
     {
       "t": "code",
       "i": 1,
       "c": "t3 auth pairing create"
     },
-    " na tym komputerze."
+    " on this machine."
   ],
   "49e3cf16b3ac3e5f": "Dostęp",
   "9699d255b374e215": "Co może robić",
@@ -11090,16 +11093,16 @@
     },
     " "
   ],
+  "cacdb306c03e9fbe": ["Turn off ", ["server"], " for agents in Gordian"],
   "247271111f0b1553": ["Zaloguj się do ", ["server"]],
   "44217ed844aab32e": ["Nie pytaj ponownie o logowanie do ", ["server"]],
   "7833bb766b06f6d4": "Nie pytaj ponownie",
-  "6a8ce5846e51d3bd": ["Wyłącz ", ["server"], " dla agentów w T3 Code"],
   "34866ffe6c166212": "Wyłącz",
   "f43fa890850a3e27": "Wyłączony",
-  "2354a8fa6832f30f": ["Włącz ponownie ", ["server"], " dla agentów w T3 Code"],
   "6e033e6754f40bdd": "Włącz",
+  "9fa6c80a64a82daa": "Servers from your agents' own configs. Adding one copies it to Gordian without changing their files.",
   "03266c0790a8be16": ["Zalogowano do ", ["server"]],
-  "f52e87345a345e4a": [["server"], " wymaga zalogowania w T3 Code"],
+  "3139483f090c9d82": [["server"], " needs a sign-in in Gordian"],
   "40444c5493b45927": "Agent potrzebuje tego logowania, aby korzystać z serwera. Dokończysz je w przeglądarce.",
   "8aecbd38f1facf71": "Zatwierdź dostęp w przeglądarce. Następnie otworzy się strona, która może się nie wczytać: skopiuj adres tej strony i wklej go tutaj.",
   "2281dc87b05d4a4c": "Rozpoczynanie logowania…",
@@ -11408,13 +11411,13 @@
   "0a390286be34ef82": "Zapisywanie",
   "aa48b4d278b7fae5": "Edytowanie w kompozytorze",
   "49414ffb9aed57ab": "Usuń z kolejki",
-  "de5c52c3f47ff209": "Wysłane przez T3 Code",
+  "4278de3097e02b87": "Sent by Gordian",
   "ded43a280aed9f20": "Otwórz wątek",
   "7635dd64bbbe10ec": "Otwórz automatyzację",
   "6f0e108a57a89d78": "Pull requesty niedostępne",
-  "41a63028636d3638": "Zaktualizuj serwer T3 Code tego środowiska, aby przeglądać pull requesty.",
+  "a2893135bb40ee00": "Update this environment's Gordian server to browse pull requests.",
   "9d4dd7d1d3c2c1bf": "Zgłoszenia niedostępne",
-  "c9036646186708d6": "Zaktualizuj serwer T3 Code tego środowiska, aby przeglądać zgłoszenia.",
+  "95344f40a33092c1": "Update this environment's Gordian server to browse issues.",
   "d11234c744676a1e": ["Pokaż ", ["label"]],
   "fe7cbb7c366db384": "Cały klucz pojawi się w wersji roboczej, a po wysłaniu również w historii czatu.",
   "993dcd04611f9571": "Zapisz bezpiecznie",
@@ -12161,7 +12164,7 @@
   "75cdbffdefbbae3a": "Tryb ultraszybki włączony",
   "79c3a186139f8c86": "Tryb szybki włączony",
   "a772b49a38a3db40": "Co poszło nie tak?",
-  "0cb5a221e9e13a4e": "Agent czyta tutaj logi i kod T3 Code i pyta, zanim zastosuje poprawkę albo coś opublikuje.",
+  "2d1b3991b45d3d59": "The agent reads Gordian's logs and source here, and asks before it applies a fix or posts anything.",
   "b29e1856c4aab31f": "Ten komputer",
   "275a97b4af3c6482": "Skopiuj polecenie, do terminala",
   "e7588632064e0364": "Skopiowano",
@@ -12776,7 +12779,7 @@
   "491887c4084c9d9a": "Nie udało się rozłączyć serwera",
   "edf6969e56e3b571": "Nie udało się rozłączyć.",
   "bc57fdef2cf44507": ["serwer ", ["environment"]],
-  "b83f5703f97a76a1": "serwer",
+  "ffeda20833cddcd0": "server",
   "d64269d2c1506700": "Ukryj wątki tego serwera. Włącz go ponownie w Środowiskach.",
   "b06850d51cab5711": [["environment"], " czeka na zatwierdzenie tego urządzenia"],
   "a6528cf818473317": [["environment"], " ponownie się łączy"],
@@ -13008,20 +13011,20 @@
   "cc1b93a186ef9ecd": "Walidowanie pliku wykonywalnego",
   "3d8d39f959fa89d0": "Aktywowanie instalacji",
   "3b60fb128c3c1e17": "Zainstalować klienta relay?",
-  "cf6558acffa20924": "T3 Code przygotowuje to środowisko do bezpiecznego dostępu przez T3 Connect.",
-  "c9916e8ceda11dc2": "T3 Code potrzebuje klienta relay, aby udostępnić to środowisko przez T3 Connect.",
+  "4320376ef77c17a2": "Gordian is preparing this environment for secure access through T3 Connect.",
+  "a29962fb8adb9264": "Gordian needs the relay client to make this environment available through T3 Connect.",
   "6ea64dac7a097177": [["step"], " z ", ["total"]],
   "8ad71d41ce8a808e": "Postęp instalacji klienta relay",
-  "2eadb8e0944eeee6": "Trzymaj T3 Code otwarte podczas instalacji klienta relay.",
+  "d81e2c3fbda2629f": "Keep Gordian open while the relay client is installed.",
   "0932e0330e2f409d": "Zarządzany klient relay",
-  "09e245b0d699fee4": [
-    "T3 Code pobierze i zainstaluje wersję",
+  "5f0e6a5371a21398": [
+    "Gordian will download and install version",
     " ",
     {
       "i": 1,
       "v": "v"
     },
-    " lokalnie."
+    " locally."
   ],
   "f042fc0f38af7e57": "Pobierz i zainstaluj",
   "07aba5247a9f1d38": [
@@ -13067,8 +13070,8 @@
   "be40f211fbbc30c2": "Monit weryfikacji SSH nie powiódł się.",
   "525b4957642458df": "Ten monit weryfikacji SSH wygasł. Spróbuj połączyć się ponownie.",
   "f76ea65218a25f9f": "Wymagana weryfikacja SSH",
-  "cfbb06329c48922a": [
-    "Wpisz hasło lub kod weryfikacyjny wymagany przez",
+  "7346e3fbbbf0029c": [
+    "Enter the password or verification code required by",
     " ",
     {
       "t": "code",
@@ -13078,7 +13081,7 @@
         "v": "v"
       }
     },
-    ". T3 Code przekazuje Twoją odpowiedź do lokalnego procesu SSH i trzyma ją w pamięci, aby ponownie użyć dla tego hosta. T3 Code nie zapisuje jej na dysk."
+    ". Gordian passes your response to the local SSH process and keeps it in memory to reuse for this host. Gordian does not write it to disk."
   ],
   "1c26f62937f27d39": "Klucze SSH mogą zastąpić hasło, ale Twój serwer może nadal wymagać kodu weryfikacyjnego.",
   "542ef10ed251b050": "Polecenie składania przekroczyło czas oczekiwania.",
@@ -14054,7 +14057,7 @@
     " ten adres. Każda aplikacja nadal wymaga Twojej zgody."
   ],
   "0433d09e488ada99": ["Najpierw połącz się z ", ["environment"], "."],
-  "dfeb121b3d5b58c6": ["Zaktualizuj T3 Code w ", ["environment"]],
+  "fd5028b7f4fa801e": ["Update Gordian on ", ["environment"]],
   "77270e69fabec88c": ["To urządzenie wymaga uprawnienia Podgląd relay w ", ["environment"], "."],
   "a9698336bd4db2c3": ["Poprawka: ", ["fix"]],
   "36416b5a3acb3ea3": ["Włącz T3 Connect dla ", ["environment"]],
@@ -14092,8 +14095,8 @@
   "9ec433045537acfc": "Sprawdź ponownie",
   "88f60e3d23ebcdd8": "Sprawdzanie T3 Connect…",
   "5492129175e04f8d": "Konto T3 Connect wykorzystało już wszystkie tunele.",
-  "303d2bfe3f92dfd1": [
-    "Zrestartuj T3 Code w ",
+  "dabb4eeffbf3602c": [
+    "Restart Gordian on ",
     {
       "i": 1,
       "v": "v"
@@ -14187,7 +14190,7 @@
   "4c55f95d7bf70897": "Nie udało się odczytać ustawień",
   "a88b5d1676f9a308": "Nadal trwa łączenie",
   "a57764994115b134": "Nie udało się wczytać zapisanych ustawień.",
-  "ea18b97c64846a15": "T3 Code nie mógł potwierdzić tego obszaru roboczego.",
+  "71a3245195a57efe": "Gordian could not confirm this workspace.",
   "cc423ba542c74378": "Przeładuj",
   "148cf2b3cf1dc68a": "Interfejs API schowka jest niedostępny podczas kopiowania kodu logowania.",
   "462408c0af7ee994": "Nie udało się skopiować kodu logowania do schowka.",
@@ -14353,7 +14356,7 @@
   ],
   "7f07dbeb56cf7789": ["Nie udało się ponownie sprawdzić projektów. ", ["error"]],
   "37594e7aadec2c39": "Telefon",
-  "a561dea696a57dbd": "Aplikacja T3 Code na iPhone'a i Androida",
+  "0d7e720106858f82": "Gordian app for iPhone and Android",
   "d555ef79e7e50037": "Sprawdź T3 Connect",
   "13cf23e550bff7c3": "T3 Connect jest włączone, ale aplikacja nie może uzyskać dostępu do tego komputera.",
   "2a87380f9cfca8b4": "Zalogowano. Udostępnij ten komputer, aby aplikacja miała do niego dostęp.",
@@ -14427,17 +14430,17 @@
   ],
   "e91952ce5869d80c": "teraz",
   "216ab7514aea1d61": "Rozpocznij bez agenta",
-  "3ea437f214bc0c1d": "Wstecz",
-  "b089e0792d542bed": [
-    "T3 Code zbiera pseudonimowe dane o użytkowaniu produktu, aby ulepszać aplikację. Jak z tego zrezygnować, opisuje",
+  "439be4be625c9fa5": [
+    "Gordian collects pseudonymous product usage data to improve the app. To opt out, see the",
     " ",
     {
       "t": "a",
       "i": 1,
-      "c": "polityka prywatności"
+      "c": "privacy policy"
     },
     "."
   ],
+  "3ea437f214bc0c1d": "Wstecz",
   "b33f35083757b42c": [
     "Zobacz",
     " ",
@@ -14461,13 +14464,13 @@
   "41c978af6006ea19": "Więcej agentów w rejestrze ACP",
   "2e2db5059c528f47": "Przeglądaj",
   "53d6f3510e1d2505": "Zaimportuj swoje projekty",
-  "01c6bbc1f4d6794d": [
-    "T3 Code może odczytać historię sesji ",
+  "5a08cb6c6028ad6d": [
+    "Gordian can read your ",
     {
       "i": 1,
       "v": "v"
     },
-    ", aby znaleźć foldery, w których pracowano, oraz ich zdalne repozytoria git."
+    " session history to find the folders you worked in, and their git remotes."
   ],
   "f38cfff76578bff1": "Znajdź moje projekty",
   "1c90379ba4454864": "Pokaż też moje statystyki użycia z tych agentów, co może odczytać ich dane logowania w celu sprawdzenia limitów",
@@ -14487,7 +14490,7 @@
     },
     " "
   ],
-  "0070a15f6b693068": "Korzystaj z T3 Code na telefonie",
+  "731e4b900eaccee2": "Use Gordian on your phone",
   "37c66042ce1906da": "Zeskanuj telefonem, aby pobrać aplikację.",
   "1b4364ef89b07f35": "Nie udało się sprawdzić T3 Connect.",
   "7b10d40dd15938e5": "Twój telefon ma dostęp do tego komputera. Zaloguj się do aplikacji tym samym kontem.",
@@ -14591,7 +14594,7 @@
   ],
   "ea8745cfdf25286d": "Wyczyść pliki cookie",
   "2f7b5572591cd41e": "Wyczyść pamięć podręczną",
-  "08f60905277199d4": "Podgląd jest dostępny tylko w aplikacji komputerowej T3 Code.",
+  "08adff8d54c58087": "Preview is only available in the Gordian desktop app.",
   "4c3c081c81a78125": "Sparuj tego klienta ponownie z dostępem do podglądu, aby sterować podglądami przeglądarki.",
   "62b5ae473fdf126c": ["Usuń ", ["url"], " z historii"],
   "88520f583bd9918c": "Ukryj szczegóły",
@@ -14660,7 +14663,7 @@
   "b0a1af4e89b4e8f3": "Nie udało się przechwycić wybranego elementu",
   "41ac21fdaa637d6d": "Adnotacja została zachowana bez zrzutu ekranu.",
   "9549a160004549ab": "Strona się nie wczytała. Wybieranie jest niedostępne do czasu wyrenderowania strony",
-  "770d6036de8dbcb7": "Ta karta jest otwarta w aplikacji komputerowej T3 Code.",
+  "a971d10dc44c174c": "This tab is open in the Gordian desktop app.",
   "f106196e1bc1a00a": "Nie udało się odpiąć podglądu",
   "0e3e43dd1a4b9723": "Pływający podgląd przeglądarki",
   "8e68e7854bab1b9f": "Zamknij odpięty podgląd",
@@ -14691,27 +14694,25 @@
   "38227f5b6b4c543f": "Otwórz ten prompt",
   "167cf684e9d85641": "Otwiera się jako wersja robocza. Nic nie zostanie uruchomione, dopóki nie naciśniesz Wyślij.",
   "7c0f0bd5e505a698": "Otwórz ten wątek",
-  "f66c1ed8d17e4dd5": "Otwiera się w T3 Code, jeśli jesteś połączony z komputerem, na którym działa.",
+  "9708747edf912340": "It opens in Gordian if you're connected to the machine it runs on.",
   "cbc73ea0c2e9b6cb": "Otwiera jeden z Twoich wątków.",
   "368639f5fb5b6e49": ["Pull request ", ["pullRequest"]],
   "b70691c3397cbb6f": ["Repozytorium ", ["repository"]],
   "cd186c9e57ca07aa": ["Model ", ["model"]],
-  "69ece49dd9a80d0f": [
+  "49f1989386dce82f": [
     [
       "count",
       "plural",
       {
-        "few": ["T3 Code usunęło ", ["count"], " ukryte znaki. Przeczytaj prompt przed wysłaniem."],
-        "many": [
-          "T3 Code usunęło ",
+        "one": [
+          "Gordian removed ",
           ["count"],
-          " ukrytych znaków. Przeczytaj prompt przed wysłaniem."
+          " hidden character. Read the prompt before you send it."
         ],
-        "one": ["T3 Code usunęło ", ["count"], " ukryty znak. Przeczytaj prompt przed wysłaniem."],
         "other": [
-          "T3 Code usunęło ",
+          "Gordian removed ",
           ["count"],
-          " ukrytych znaków. Przeczytaj prompt przed wysłaniem."
+          " hidden characters. Read the prompt before you send it."
         ]
       }
     ]
@@ -14720,7 +14721,7 @@
   "60abb7032bfcfda5": "Otwórz w aplikacji komputerowej",
   "74da45ffb53c3ab1": "Ten prompt zawierał ukryte znaki, może być złośliwy",
   "2053d7c11214c657": "Kontynuuj tutaj",
-  "5765f408ae142259": "Pobierz T3 Code",
+  "c0f1c2d5120435be": "Get Gordian",
   "d2e48075c05360e5": "Zapamiętaj mój wybór",
   "f3498c9e655a4498": [
     "Ten link prosi o ",
@@ -14735,7 +14736,7 @@
     " tutaj nie oferuje, więc użyto jego domyślnego modelu."
   ],
   "4b20f4873b1cf837": "Żaden z Twoich komputerów nie może teraz rozpocząć wątku bez projektu.",
-  "fb8af8e37b486a3b": "Ten komputer nie może klonować z linku. Zaktualizuj na nim T3 Code lub sklonuj repozytorium z palety poleceń.",
+  "c5ea8494194106b8": "This machine cannot clone from a link. Update Gordian on it, or clone the repository from the command palette.",
   "d15324f768b3e25e": "Klonowanie rozpoczęło się, ale projekt się nie pojawił.",
   "59be9c259fa76f57": ["Klonowanie ", ["repository"]],
   "1fe57bd1a1dcff23": "Otwórz ten link ponownie po zakończeniu klonowania.",
@@ -14771,7 +14772,17 @@
   "ec4bf0bce12d6b9c": "Podlinkowywanie...",
   "3e42814d5a07cf27": "Podlinkuj",
   "2fa87a620c5db1e0": "Podlinkuj pull requesta",
-  "d623762e04508b76": [{ "i": 1, "v": "v" }, " chce scalić do ", { "i": 2, "v": "v" }],
+  "d623762e04508b76": [
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " chce scalić do ",
+    {
+      "i": 2,
+      "v": "v"
+    }
+  ],
   "0c29d9cc83d6b7a4": "Nie udało się zapisać dostępu opiekuna",
   "0132728080519974": [
     "Nie udało się skopiować linku do ",
@@ -16609,7 +16620,7 @@
   "a29603c0eaad2794": "Szukaj pull requestów albo label:bug",
   "15ee8bc75c1646fe": "Najpierw wybierz pull request",
   "73b5306b70c02abc": "Wczytywanie pull requestów…",
-  "7b70b87449bbc2ac": "Zaktualizuj swoje serwery T3 Code, aby przeglądać pull requesty.",
+  "a17bf900fe204898": "Update your Gordian servers to browse pull requests.",
   "afacf4f25b6a2a2a": [["error"], " Pokazuję ostatnio wczytane pull requesty."],
   "0dbb6316a2cd3f42": "Aktualizowanie pull requestów",
   "46980a32845968e2": "Wczytywanie kolejnych",
@@ -16624,7 +16635,14 @@
   "90084d8fffa782d8": "Powiązane przez Ciebie",
   "d7ed527e069220cf": "Utworzone z tego wątku",
   "8f6d43742110dd63": "Powiązane przez agenta",
-  "a3d03da7c8b9912e": ["powiązano", " ", { "i": 1, "v": "v" }],
+  "a3d03da7c8b9912e": [
+    "powiązano",
+    " ",
+    {
+      "i": 1,
+      "v": "v"
+    }
+  ],
   "3b86a20ad2f01d95": "Znalezione w stacku",
   "edd5611a96a67013": "Odrzucone",
   "3d6039f3e56f6448": "Oczekiwanie na stan hosta",
@@ -17403,7 +17421,12 @@
     [
       "count",
       "plural",
-      { "few": "sekundy", "many": "sekund", "one": "sekunda", "other": "sekundy" }
+      {
+        "few": "sekundy",
+        "many": "sekund",
+        "one": "sekunda",
+        "other": "sekundy"
+      }
     ]
   ],
   "ec045fc4902f8611": "Interwał sprawdzania stanu dostawcy",
@@ -17451,8 +17474,8 @@
     ["browser"],
     " na potrzeby tego importu."
   ],
-  "77251d338cdf52b3": "Dostęp jest nadal wymagany. Zamknij i otwórz ponownie T3 Code, jeśli właśnie na to zezwoliłeś, a następnie ponów import.",
-  "21e392c4f60f319d": "Jeśli dostęp nie zaktualizuje się po zezwoleniu, zamknij i otwórz ponownie T3 Code, a następnie ponów import.",
+  "63a97036d03f01de": "Access is still required. Quit and reopen Gordian if you just allowed it, then retry the import.",
+  "b88c0284dc47f4a7": "If access doesn't update after you allow it, quit and reopen Gordian, then retry the import.",
   "e4955b221bd7c8ed": "Osiągnięto limit profili. Wybierz istniejący profil, do którego chcesz zaimportować.",
   "85ad4f28189b521f": "Z",
   "d61bde17529b8cf1": "Do",
@@ -17551,21 +17574,21 @@
     " jest otwarta, więc jej pliki cookie nie mogą być jeszcze odczytane. Zamknij ją, a następnie kontynuuj."
   ],
   "33e46d95a6e43975": "Zamknąłem ją",
-  "9623c035979e93f8": [
-    "Pozwól T3 Code odczytać pliki cookie ",
+  "b80ffaa53742c349": [
+    "Let Gordian read ",
     {
       "i": 1,
       "v": "v"
     },
-    ""
+    "’s cookies"
   ],
-  "a3129436abe86cbd": [
-    "Aby zaimportować pliki cookie z ",
+  "6f088f6297c1840d": [
+    "To import cookies from ",
     {
       "i": 1,
       "v": "v"
     },
-    ", T3 Code potrzebuje pełnego dostępu do dysku. Włącz go w ustawieniach systemowych, a potem wróć, aby dokończyć import. Możesz cofnąć dostęp po zakończeniu importu."
+    ", Gordian needs Full Disk Access. Turn it on in System Settings, then come back to finish the import. You can revoke it again once the import is done."
   ],
   "defcbc970d66a405": [
     "Importuj z ",
@@ -17616,7 +17639,7 @@
   "23c1cb8450787fa4": "Przygotowywanie zmian…",
   "e5303c69b96c06dc": "Przejrzyj zmiany",
   "c2ab637b0bf64772": "Łączenie z Twoim pulpitem…",
-  "a0b6b4d806b5ec1a": "Uruchom ponownie T3 Code, aby dokończyć podłączanie skrótu.",
+  "5d6f7687cb80fc87": "Restart Gordian to finish connecting your shortcut.",
   "85474a0da7454f91": "Użyj pliku ustawień skrótów Twojego pulpitu. Niestandardowy parametr --config albo NIRI_CONFIG może zmienić jego położenie.",
   "b62fb1454a000d47": "Użyj pliku ustawień skrótów Twojego pulpitu. W Omarchy użyj własnego pliku powiązań, nie jego domyślnych.",
   "1fea9b88e86bfcea": ["Kopia zapasowa: ", ["path"]],
@@ -17630,10 +17653,10 @@
   "256a718904049152": "Skrót",
   "8e69f303e7e62311": "Naciśnij swój skrót. Esc anuluje.",
   "8ab8ef3dc5c9ccbe": "Tylko te zmiany zostaną zapisane. Zachowamy kopię zapasową.",
-  "95e47bf4ef6fd9ca": "Pozwól T3 Code odczytać ustawienia Twojego pulpitu. Przejrzysz tutaj wszystkie zmiany przed zapisaniem.",
+  "d5d21a5de3338111": "Allow Gordian to read your desktop settings. You'll review any changes here before saving.",
   "0f3ce8b38a3b806f": "Rozwiązywanie problemów",
   "b472a7b2482b54bf": "Plik ustawień",
-  "09015c1f17899798": "T3 Code odczytuje też wszystkie pliki dołączone przez ten plik.",
+  "d8568a43a9f2b3bd": "Gordian also reads any files included by this file.",
   "527020f2ae8b43af": [
     "Powiązane z ",
     {
@@ -17646,14 +17669,14 @@
   "e1fcc4b74faaae02": "Usuń skrót…",
   "efa55bbb1d3aa45e": "Przejrzyj zmiany",
   "3e02b74615e20d82": "Konfiguracja ręczna",
-  "5d5c589966c37d41": [
-    "Wyłącz przechwytywanie w T3 Code, aby to zatrzymać. Usuń skrót z ",
+  "d205bebff9ba68b0": [
+    "Turn capture off in Gordian to stop it. Remove the shortcut from ",
     {
       "i": 1,
       "v": "v"
     },
     " ",
-    "aby zwolnić klawisze."
+    "to free up the keys."
   ],
   "4bf700ad94c0c486": "Dodałem skrót",
   "cfbbe439fd61d6dd": "Konto ChatGPT do połączenia",
@@ -17663,7 +17686,7 @@
   "647aa17e2ff223b1": "Usuń połączenie",
   "182883a609f139c2": "Kontynuuj z ChatGPT",
   "6b9b6ebc5d641bc1": "Twój plan ChatGPT jest połączony",
-  "8eadb8b01f860f30": "Kwalifikujące się użycie w T3 Code korzysta z Twojego planu ChatGPT. Zarządzaj współdzielnym użyciem i ustawieniami kredytów w ChatGPT.",
+  "42407d6f2f2e5505": "Eligible usage in Gordian uses your ChatGPT plan. Manage your shared usage and any credit settings in ChatGPT.",
   "9fab133b45263f32": [
     {
       "i": 1,
@@ -17678,16 +17701,12 @@
   "e2965944edd98775": "Nie udało się zainstalować t3",
   "53d25c6a8148e181": "Nie udało się usunąć t3",
   "c5e4d388ae5d901d": "Nie udało się dodać t3 do PATH",
-  "c194e14b8355cfd1": [
-    "Inne t3 w ",
+  "a52123806c32c39c": [
+    "Another t3 at ",
     ["path"],
-    " uruchamia się pierwsze w nowym terminalu. Usuń je, aby korzystać z wersji T3 Code."
+    " runs first in a new terminal. Remove it to use Gordian's."
   ],
-  "fa6555b0b7d0ae5c": [
-    "Uruchamiaj CLI T3 Code jako `t3` z dowolnego terminala w WSL (",
-    ["distro"],
-    ")."
-  ],
+  "38279f8dfa513f92": ["Run Gordian's CLI as `t3` from any terminal in WSL (", ["distro"], ")."],
   "985671631c3dd1db": [
     "Zainstalowano w WSL (",
     ["distro"],
@@ -17702,7 +17721,7 @@
     ["path"],
     ", ale ten katalog nie jest jeszcze w Twoim PATH. Dodaj jego folder do PATH, aby uruchamiać `t3`."
   ],
-  "003d296d65c98d09": "Uruchamiaj CLI T3 Code jako `t3` z dowolnego terminala.",
+  "bfc852d12899c5d6": "Run Gordian's CLI as `t3` from any terminal.",
   "497204e7b2dfae2d": [
     "Zainstalowano w ",
     ["path"],
@@ -17819,10 +17838,10 @@
   "73e395d4cb08ad28": "Instalowanie Codex.",
   "2d911c334e9f2a0d": "Sprawdzanie Codex.",
   "cbbe7293960a5d6f": ["Twój zainstalowany Codex · v", ["version"], "."],
-  "8ab39dcbb580141d": ["Zarządzany przez T3 Code · v", ["version"], "."],
+  "1ee90632087732cf": ["Managed by Gordian · v", ["version"], "."],
   "ce84e0c74d921247": "Używa zainstalowanego przez Ciebie Codex.",
-  "971ac9e4c3a1fbad": "Zarządzany przez T3 Code.",
-  "76b43259ce12e1d7": "T3 Code pobiera Codex i zarządza nim za Ciebie.",
+  "06364882a069dba8": "Managed by Gordian.",
+  "15509630c459493f": "Gordian downloads and manages Codex for you.",
   "66f98835467ce801": "Kończenie logowania...",
   "222f13f4adfb81ed": ["Kontynuuj jako ", ["email"], " na OpenAI."],
   "ba40572040ee5f0f": "Dokończ logowanie w przeglądarce.",
@@ -17843,7 +17862,7 @@
   "06356117a40f80ea": "Połącz konto ponownie",
   "564d9e9e3de4ea8d": "Nie udało się odczytać stanu konfiguracji Codex. Połącz ponownie i spróbuj jeszcze raz.",
   "9a12ec418f919ea5": "Ścieżka pliku binarnego",
-  "1e1898a41b16669f": "Wybrany przez T3 Code.",
+  "646a0b1b2dce5c99": "Selected by Gordian.",
   "5154ad8f04662671": "Ścieżka pliku binarnego Codex",
   "3dade534f028d632": "Nie udało się odczytać ścieżki środowiska uruchomieniowego",
   "9fe8ab688d5a67b8": "Ścieżka CODEX_HOME",
@@ -17865,11 +17884,11 @@
     },
     "."
   ],
-  "631ca7968ee42f73": "Jeśli logowanie nie wraca do T3 Code, wklej adres URL z końcowej strony localhost.",
+  "179e5feaefda06c9": "If sign-in doesn't return to Gordian, paste the URL from the final localhost page.",
   "90f46dbf8782cfde": "Połącz",
   "2c2103f711ffceb5": "Wypróbuj logowanie w przeglądarce",
   "f2400365e53495c3": "Inne sposoby połączenia",
-  "90ad13e5c4703e22": "Użyj T3 na komputerze do automatycznego powrotu",
+  "702043d09fdd77bd": "Use Gordian desktop for automatic return",
   "ee07cdc25d1562d0": "Zaktualizuj Codex",
   "c4e68ca143d1cb28": "Zmień konto",
   "d356add77d113720": "Rozłącz",
@@ -18013,7 +18032,7 @@
   "4b3ae2362abf9fda": "Backend WSL",
   "40054beb65cb31c5": "(domyślnie)",
   "d239ed7c6e542da6": "Tylko WSL",
-  "b9afdfa7a2a0bdc8": "Uruchamia tylko backend WSL. T3 Code uruchamia się ponownie po zmianie.",
+  "1719db18e07eb286": "Run only the WSL backend. Gordian restarts when this changes.",
   "ba3bf51fa2a6ae22": "Uruchamiaj tylko WSL",
   "6a8d63ab52d247dd": "Użyj Tailscale Serve, aby udostępnić ten backend przez adres URL HTTPS MagicDNS.",
   "98d6a6eacdf5ff2b": "Włącz Tailscale HTTPS",
@@ -18040,8 +18059,8 @@
   "a353886ba6693ab7": "Autoryzowani klienci",
   "320abbac2c297ca3": "Włączyć dostęp do sieci?",
   "e3f8e8aa11137a18": "Wyłączyć dostęp do sieci?",
-  "3b8f7de77090e308": "Pozwól swoim innym urządzeniom łączyć się z T3 Code przez sieć. Sparuj urządzenia, aby nadać im dostęp. T3 Code uruchomi się ponownie.",
-  "c54e82dfb776c756": "Urządzenia połączone przez sieć lokalną zostaną rozłączone. Istniejące tunele, takie jak T3 Connect czy Tailscale HTTPS, będą nadal działać. T3 Code uruchomi się ponownie.",
+  "af6b4775be8b1ca7": "Let your other devices connect to Gordian over the network. Pair devices to give them access. Gordian will restart.",
+  "a62a8114ed02ef8b": "Devices connected over your local network will disconnect. Existing tunnels, such as T3 Connect or Tailscale HTTPS, keep working. Gordian will restart.",
   "cbe80eca0e698d0a": "Uruchom ponownie i włącz",
   "2628614d596fcd69": "Uruchom ponownie i wyłącz",
   "a2d5eb6f5a1d67ea": "Wyłączyć WSL i przełączyć z powrotem na Windows?",
@@ -18050,12 +18069,12 @@
   "25514bc3306419ab": "Uruchom backend WSL",
   "05274816cd0b8669": "Uruchamiać tylko backend WSL?",
   "c3e67c8230a47a12": "Włączyć ponownie backend Windows?",
-  "3cc29418bc44d000": "T3 Code uruchomi się ponownie na backendzie Windows. Wątki i projekty otwarte na WSL pozostają bezpieczne w dystrybucji i będą znów dostępne po ponownym włączeniu WSL.",
-  "fe18ba9e7509e759": "Backend WSL zatrzyma się. Wątki i projekty otwarte na WSL pozostają bezpieczne w dystrybucji, ale będą niedostępne w T3 Code do czasu ponownego włączenia WSL.",
-  "fbf7274fe7a1fbfe": "T3 Code uruchomi ponownie backend WSL na nowej dystrybucji. Sesje działające na obecnej dystrybucji zostaną przerwane.",
+  "ffb42b02cd3cffd0": "Gordian will restart on the Windows backend. Threads and projects opened against WSL stay safe inside the distro and become available again when you re-enable WSL.",
+  "0f8fab9aa87b92eb": "The WSL backend will stop. Threads and projects opened against WSL stay safe inside the distro, but they'll be unavailable in Gordian until you re-enable WSL.",
+  "237d99804255e35e": "Gordian will restart the WSL backend on the new distro. Sessions still running on the current distro will be interrupted.",
   "bf5ef5a44a36a059": "Uruchomić backend WSL obok Windows, czy zatrzymać backend Windows i używać tylko WSL? Możesz to później zmienić w Ustawieniach.",
-  "0255a98cce960cf6": "T3 Code uruchomi się ponownie i wystartuje tylko backend WSL. Twoje projekty po stronie Windows będą niedostępne, dopóki tego nie wyłączysz.",
-  "1014abcc6eb046f1": "T3 Code uruchomi się ponownie i przywróci backend Windows obok WSL.",
+  "03c394494ed8da27": "Gordian will restart and start only the WSL backend. Your Windows-side projects won't be accessible until you turn this off again.",
+  "45f8a56c8744b5b7": "Gordian will restart and bring the Windows backend back up alongside WSL.",
   "033c5775e5fb5b00": "Używaj tylko WSL",
   "c920939b5c6dd8af": "Uruchom oba backendy",
   "81c78109f4ae0e38": "Przełącz na Windows",
@@ -18085,10 +18104,10 @@
   "5efa21c55ba2ac54": "To połączenie może tworzyć linki dostępu, ale nie może wyświetlać autoryzowanych klientów.",
   "40335d08877bc746": "Zastosowywanie…",
   "84fc63fcbcce915e": "Wyłączyć Tailscale HTTPS?",
-  "ffc4349140138783": "T3 Code uruchomi ponownie lokalny backend bez Tailscale Serve.",
+  "0c3c231a51d62c81": "Gordian will restart the local backend without Tailscale Serve.",
   "336b538d6e55ed78": "Ponowne uruchamianie…",
   "cd7ad8d91a063d09": "Skonfigurować Tailscale HTTPS?",
-  "fba4061567111460": "T3 Code uruchomi ponownie lokalny backend z włączonym Tailscale Serve i poprosi Tailscale o proxyfikację ruchu HTTPS do tego backendu.",
+  "d5aafb06c9add038": "Gordian will restart the local backend with Tailscale Serve enabled and ask Tailscale to proxy HTTPS traffic to this backend.",
   "2a0148ea9068a814": "Port HTTPS",
   "7f4f2ba57d3d1c76": "Podaj port z zakresu od 1 do 65535.",
   "82af9c66caf2f40c": "Punkt końcowy HTTPS",
@@ -18120,10 +18139,10 @@
   "60edca873aeab5aa": "Te bazy danych wciąż zajmują przestrzeń zwolnioną przez czyszczenie historii. Uruchom polecenie na każdym komputerze, aby ją odzyskać. To uruchamia ponownie usługę w tle. Najpierw zamknij aplikację na komputerze, jeśli hostuje to środowisko.",
   "63e94f9165c2d8be": [["amount"], " w ", ["environment"]],
   "5e566004b35a229c": ["Odzyskiwanie ", ["amount"], " w ", ["environment"]],
-  "b1212aaa86cd9e37": ["T3 Code tam restartuje i wraca za około ", ["minutes"], " min."],
+  "654dd5bd2dda147e": ["Gordian there restarts and is back in about ", ["minutes"], " min."],
   "891e6a0042a5823d": ["Nie udało się odzyskać przestrzeni w ", ["environment"]],
-  "ef19ce3a31623053": [
-    "Uruchamia T3 Code tam ponownie. Będzie offline przez około ",
+  "3813c7b6a9fc6a36": [
+    "Restarts Gordian there. It will be offline for about ",
     ["minutes"],
     " min."
   ],
@@ -18143,18 +18162,18 @@
     },
     "?"
   ],
-  "40864ced7f2450e1": [
-    "T3 Code na ",
+  "4763928d137bf97e": [
+    "Gordian on ",
     {
       "i": 1,
       "v": "v"
     },
-    " zatrzymuje się, przebudowuje swoją bazę danych i startuje ponownie. Będzie offline przez około ",
+    " stops, rebuilds its database, and starts again. It will be offline for about ",
     {
       "i": 2,
       "v": "v"
     },
-    " min. Działające agenty zatrzymują się przy restarcie."
+    " min. Running agents stop when it restarts."
   ],
   "c56b618d212bf018": "Uruchom ponownie i odzyskaj",
   "2f712bd044f73b7d": "Sprawdzanie środowisk…",
@@ -18263,7 +18282,7 @@
   "e2ac02a6e1c73828": ["Nie udało się wysłać ", ["signal"], "."],
   "ce6972cd8f367f64": ["Nie udało się wysłać ", ["signal"]],
   "ffdd21efa04271ce": "Proces już zakończył działanie",
-  "9dc8e988e685158a": "Ten proces nie jest procesem potomnym T3 Server. Mógł już zakończyć działanie.",
+  "9427df79b7ab55e5": "The process is not a child of the Gordian Server. It might already have exited.",
   "ed33043f6024489c": "Połącz środowisko, aby zobaczyć diagnostykę.",
   "09dcfad3da6317c4": "Sprawdzanie dostępu do diagnostyki…",
   "3eb589386105b027": "Aktywne procesy",
@@ -18278,7 +18297,7 @@
   "d489f6ab9a0ef0cd": "Historia zasobów",
   "2f19f17367b3ab23": "Odśwież historię zasobów",
   "cb4cf9fd738f6d4d": "Czas CPU",
-  "4721d7f4ca1f7953": "Przybliżony aktywny czas CPU głównego procesu serwera T3 i jego procesów potomnych w wybranym oknie. Rośnie tylko wtedy, gdy próbkowane procesy używają CPU, a starsze próbki wychodzą wraz z przesuwaniem okna.",
+  "3ba7cb0738b26650": "Approximate active CPU time for the Gordian server root process and its descendants during the selected window. It grows only while sampled processes use CPU and older samples leave as the window moves.",
   "683c45c1912cd9de": "Próbki",
   "c3b9d0afcb711282": "Próbki procesów trzymane w pamięci przez serwer. Serwer zbiera próbki tylko podczas otwartej diagnostyki, a dane resetują się po ponownym uruchomieniu serwera.",
   "6fc1033f8bf7f4ed": "Interwał",
@@ -18782,9 +18801,9 @@
   "82af8a0e0d14fc69": "Niestandardowy adres URL wyszukiwania",
   "31d7676b713825e4": "Użyj %s tam, gdzie mają trafić szukane hasła.",
   "a34a786b38317a5a": "Podaj adres http lub https zawierający %s. Do tego czasu wyszukiwania używają DuckDuckGo.",
-  "990d57f287b68a18": "Kliknięcie linku pull request otwiera go w T3 Code. Wyłącz, aby otwierać linki pull request jak każdy inny, na Twoim hoście gita.",
-  "7db68e9926f245ec": "Resetuj otwieranie pull requestów w T3 Code do wartości domyślnej",
-  "90aa1603550454ad": "Otwieraj pull requesty w T3 Code",
+  "63ba9690bfe0c9c4": "Clicking a pull request link opens it in Gordian. Turn off to open pull request links like any other link, on your git host.",
+  "25736bb79edc7705": "Reset open pull requests in Gordian to default",
+  "0b9d4450d3670b89": "Open pull requests in Gordian",
   "62017ef7b25bf4cd": "Ustawienia urządzenia niezapisane na wszystkich środowiskach",
   "1fa14cc049b3d8bc": ["Nie udało się zaktualizować ", ["environments"], "."],
   "b54d5742ca89d371": "Aktualizuj",
@@ -19011,7 +19030,7 @@
   "0d1271defa812dae": "Otwórz keybindings.json",
   "ba861fd9cbf4595e": "Połącz środowisko, aby zmieniać skróty klawiszowe.",
   "d2579ef5c9a5da83": "To połączenie może wyświetlać skróty klawiszowe, ale nie może ich zmieniać.",
-  "64b7e0256ef5677d": "T3 Code nie rozpoznaje jeszcze tego warunku. Da się go zapisać, ale może nie pasować, dopóki nie zapewni go środowisko uruchomieniowe.",
+  "3956f2e81fa2821a": "Gordian does not recognize this condition yet. It can still be saved, but it may not match unless the runtime provides it.",
   "be1f3ea0fa490562": "Gdy oba warunki mogą wystąpić, wygrywa najnowszy pasujący skrót.",
   "bc73d7a0c9ccc021": "Popraw powyższe wyrażenie, aby dalej edytować wizualnie.",
   "7189314b73d9fe61": "Nieprzypisany",
@@ -19023,8 +19042,8 @@
   "67b629d0f2dcabdb": "Kiedy o to poproszę",
   "7649181bd2173f19": "Automatyczne",
   "a0027242afc82925": "Agenci nie wysyłają zespołowi T3 żadnych informacji zwrotnych.",
-  "a5660eb857f3a3e2": "Gdy o to poprosisz, agenci pokazują Ci krótki raport o T3 Code i wysyłają go zespołowi T3, jeśli wyrazisz zgodę.",
-  "f3bab99c3035d8e4": "Agenci zgłaszają też samodzielnie napotkane problemy z T3 Code, na przykład narzędzie T3, które zawiodło.",
+  "8211f62858a3cdb0": "When you ask, agents show you a short report about Gordian and send it to the T3 team if you approve.",
+  "446212ffe9fbcd76": "Agents also report Gordian problems they hit on their own, such as a T3 tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Grupuj wątki panelu bocznego w foldery projektów. Przypięte wątki zostają na górze, a Uśpione i Dokończone pod folderami.",
   "36cb362e5532a52c": "Wyłącz nieciekawy panel boczny",
@@ -19050,7 +19069,7 @@
   "8c876bf61f962449": "Pokazuj przewidywaną następną wiadomość w pustym composerze po turze, u dostawców, którzy to obsługują. W przeglądarce i na komputerze wpisuje ją Tab, na telefonie spacja. Każda to dodatkowe zapisane żądanie w ramach Twojego planu. Otwarte wątki mogą wymagać restartu, by uwzględnić zmianę.",
   "ab8c13ed56c1c28b": "Proponuj następny prompt",
   "bfe8496c33b2169d": "Kompaktowanie w tle",
-  "4674823505f89562": "Agenci łączą się z serwerami HTTP MCP przez T3 Code, który się na nich loguje i trzyma logowanie poza konfiguracją agenta. Serwery zalogowane gdzie indziej logują się tu ponownie. Otwarte wątki przełączają się po ponownym uruchomieniu agenta.",
+  "39358a23baa0f42f": "Agents reach HTTP MCP servers through Gordian, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "Brama MCP",
   "a9a30551ce8c448f": "Hosty urządzeń Simlock",
   "852caba091be79ab": "Na Macu nowe worktree są klonowane z checkoutu przechowywanego w folderze katalogu domowego T3, zamiast zapisywać każdy plik po kolei. Gdy nie jest to możliwe, używany jest zwykły checkout gita. Wyłączenie usuwa ten cache.",
@@ -19067,8 +19086,8 @@
     },
     ". Wyłączenie kończy wszystkie linki gości."
   ],
-  "ce6a3933a976ac7e": [
-    "Pozwól panelowi urządzeń dzierżawić symulatory i emulatory z Twojej własnej",
+  "47bb173cfedf3346": [
+    "Let the Device panel lease simulators and emulators from your own",
     " ",
     {
       "t": "a",
@@ -19076,14 +19095,14 @@
       "c": "Simlock"
     },
     " ",
-    "puli, dodanej w",
+    "pool, added in",
     " ",
     {
       "t": "Link",
       "i": 2,
-      "c": "Urządzenia"
+      "c": "Devices"
     },
-    ". Wersja alfa, która może się zmienić lub zepsuć. T3 Code nigdy nie instaluje Simlock."
+    ". An alpha that may change or break. Gordian never installs Simlock."
   ],
   "3836976622328d61": "Co agenci tutaj mogą robić tam",
   "b20c269e7ad96f42": "Agent nigdy nie uzyska tam więcej dostępu niż wynika z jego trybu tutaj. Poniżej pełnego dostępu może zmieniać tylko wątki rozpoczęte przez to powiązanie, a nie własne wątki, projekty ani ustawienia tamtego komputera.",
@@ -19181,7 +19200,7 @@
   "03860d65c4052ab5": "Sprawdzanie, które komputery są już powiązane…",
   "6ae265d3fb660da8": "Nie udało się wczytać powiązanych środowisk",
   "0b6c86f601844b68": "Brak powiązanych środowisk",
-  "d50466100b38d76a": "Powiąż inny komputer z uruchomionym T3 Code, np. VPS, aby agenci tutaj mogli tam uruchamiać wątki i sterować nimi.",
+  "5e53f2b7c5c8855f": "Link another machine running Gordian, such as a VPS, so agents here can launch and drive threads there.",
   "193ef0f7d070bed2": [["via"], " nie udało się pobrać kodu parowania z ", ["target"]],
   "bd3cdefd7c725f7f": "Zamiast tego podaj jego adres i kod parowania z niego.",
   "0e731b3862330fb5": "Nie udało się powiązać środowiska",
@@ -19212,10 +19231,10 @@
     " również się zakończy, jeśli odpowiada."
   ],
   "0c2beb684fd0c722": [["label"], " nie odpowiedział"],
-  "17acf807aa38a29a": [
-    "Odwołaj \"T3 Code · …\" w Udostępnianiu i dostępie ",
+  "9ab55fa820969fda": [
+    "Revoke \"Gordian · …\" in ",
     ["label"],
-    "'s, aby tam też zakończyć sesję."
+    "'s Sharing & access to end the session there too."
   ],
   "135dc50eb50cd920": "Nie udało się zapomnieć powiązania",
   "130e51beb6cf5aad": "Powiąż środowisko",
@@ -19233,25 +19252,25 @@
   "0437f14dc850d81d": ["Preferencje obciążenia: ", ["environment"]],
   "a49a651079f9664d": "Nowe wątki we współdzielonych projektach uruchamiają się na komputerze z największą ilością wolnego CPU i pamięci, ważonym zgodnie z preferencjami każdego komputera.",
   "eee9cceb562f819c": "Nie udało się zmienić tego ustawienia.",
-  "d05c902c7595fac6": "Uruchamiaj agentów na tym komputerze. Wyłącz, aby używać T3 Code tylko ze zdalnymi środowiskami.",
+  "f11f3f896fda94a1": "Run agents on this computer. Turn off to use Gordian only with remote environments.",
   "6dae9abc78e31699": "Wyłączono. Agenci uruchamiają się tylko w zdalnych środowiskach.",
   "c876a52d35e9bda6": "Środowisko lokalne",
   "98f22d2462790e6b": "Wyłączyć środowisko lokalne?",
   "b0923967c1b81c03": "Włączyć środowisko lokalne?",
-  "7df5338e0ff40aa1": "T3 Code uruchomi się ponownie bez serwera na tym komputerze. Wszyscy agenci i terminale działające tutaj się zatrzymają, a inne urządzenia nie będą już mogły łączyć się z tym komputerem. Twoje projekty, historia i zdalne środowiska pozostają bez zmian.",
-  "e23483a27292247a": "T3 Code uruchomi się ponownie i zacznie znowu prowadzić serwer na tym komputerze.",
+  "74ee7810e47801e6": "Gordian will restart without running a server on this computer. Any agents and terminals running here will stop, and other devices will no longer be able to connect to this computer. Your projects, history, and remote environments are unaffected.",
+  "ad7cc9b5b4d3274d": "Gordian will restart and start running a server on this computer again.",
   "ad4c0dc7cb149010": "Uruchom ponownie i wyłącz",
   "6cf55bab5d92fa90": "Uruchom ponownie i włącz",
   "46d479d1b152442f": ["Zapisano ", ["server"]],
   "d4a54e392cc7b9aa": ["Dodano ", ["server"]],
   "f59c4eab59b5c8dd": "Dodaj serwer MCP",
   "d3262164682ff1f5": ["Edytuj ", ["server"]],
-  "66436082d2f0231b": ["Dodaj ", ["server"], " do T3 Code"],
-  "8c7e8e15a62e2dea": "Jak T3 Code się z nim łączy",
+  "2826ab76107ec37e": ["Add ", ["server"], " to Gordian"],
+  "6c09d452374ba696": "How Gordian reaches it",
   "b9c4c7d3dfe7987e": "Rejestracja klienta",
   "e97d4e7821636f8b": "Zapisano. Wpisz, aby zastąpić.",
   "29dd981bf838aad1": "Tylko jeśli klient go ma",
-  "a09e9567c6f08d66": ["T3 Code nie zachowuje tych ustawień: ", ["settings"], "."],
+  "073effbde0fea618": ["Gordian doesn't keep these settings: ", ["settings"], "."],
   "be21b2f58d2e4c60": "Nazwa nagłówka",
   "1894118c5ac15892": "Nazwa zmiennej",
   "3bcdb4aa83c99ebf": "Wartość",
@@ -19259,7 +19278,7 @@
   "9d81377ebcc1ad8c": ["Wartość ", ["name"]],
   "305dbd9eab931373": "Usuń nagłówek",
   "a8f1086a51ee475d": "Usuń zmienną",
-  "6c0859dc1af3b156": "Każdy agent dostaje go od T3 Code. Własna konfiguracja agenta pozostaje bez zmian.",
+  "1119d58254e0b572": "Every agent gets it from Gordian. The agent's own config stays as it is.",
   "c6441dec648218e1": "Każdy agent w tym środowisku go dostaje.",
   "dc634d8a4725cea7": "URL",
   "4b38d6d240fa28ea": "Argumenty, jeden na wiersz",
@@ -19279,15 +19298,15 @@
   "8bc4b2121710b2ea": "Rejestracja klienta",
   "5f35cdb6701a255d": "Automatyczna",
   "503855211a14e0ae": "Ręczna",
-  "f119b08bc6441449": "Użyj klienta zarejestrowanego na serwerze, dla serwerów takich jak Google, które nie pozwalają T3 Code zarejestrować własnego.",
-  "86e96d05466345ab": "T3 Code sam rejestruje klienta, gdy serwer loguje przez OAuth i na to pozwala.",
+  "c6f820d0a73e67e4": "Use a client you registered with the server, for servers such as Google's that don't let Gordian register one.",
+  "131e60b49f091ed7": "Gordian registers a client itself when the server signs in with OAuth and allows it.",
   "43c1f0f9ff920a00": "ID klienta",
   "c684ff9c409fc8c0": "Sekret klienta",
   "2645be659a9140fb": "Wystawca, jeśli inny niż serwer",
   "7cdd2d273988c65d": "Endpoint tokenów, jeśli nie pod adresem wystawcy",
   "ef9d2fa913e924e7": "Ten serwer MCP już nie istnieje.",
   "27b44316eab62b46": "Dodaj serwer",
-  "47ad995f980033f7": "T3 Code ma już serwer o tej nazwie.",
+  "3ac9c9a8b4b20abc": "Gordian already has a server with this name.",
   "d5ae1220fef464ca": "Użyj małych liter, cyfr, - i _, zaczynając od litery.",
   "b8f689eb90bde889": "Wpisz polecenie, które uruchamia serwer.",
   "5997d8db800cf069": "Wpisz URL serwera.",
@@ -19324,21 +19343,6 @@
   "9c44d877725e13a7": "Połącz się ze swoim serwerem z telefonu lub tabletu.",
   "a70037f5ab490816": ["Link ", ["store"]],
   "cdcdc54a444a3636": "Zeskanuj aparatem telefonu.",
-  "3f2d35c74165d3fb": [
-    "Nie zalecamy zarządzania wieloma kontami ",
-    {
-      "i": 1,
-      "v": "v"
-    },
-    " w aplikacji T3 Code.",
-    " ",
-    {
-      "t": "a",
-      "i": 2,
-      "c": "Więcej informacji"
-    }
-  ],
-  "b98758fde5f1896b": "Alerty systemowe, gdy wątek się zakończy, zakończy się niepowodzeniem albo wymaga danych lub zatwierdzenia. Dotyczy tego urządzenia, gdy T3 Code jest otwarty.",
   "8f3543ce0f2efc8f": "Powiadomienia wymagają obsługiwanej przeglądarki przez HTTPS lub aplikacji pulpitowej. Sam dźwięk nadal jest dostępny.",
   "ef17f1556922239b": "Powiadomienia są niedostępne w tej przeglądarce. Sam dźwięk nadal jest dostępny.",
   "9ee6f063bf6f5ed6": "Zezwól na powiadomienia w ustawieniach przeglądarki lub systemu, a potem wybierz tę opcję ponownie. Sam dźwięk nadal jest dostępny.",
@@ -19796,7 +19800,7 @@
   "49c842ce00271970": "Ścieżka do pliku binarnego Kiro CLI.",
   "8c50f508a32ef536": "Ścieżka do pliku binarnego Muse Code na tym środowisku. Zaloguj się przez muse login na tym hoście.",
   "55c5e772a15a272b": "Ścieżka do pliku binarnego OpenCode.",
-  "a52641d13d0ce376": "Zostaw puste, aby T3 Code uruchamiało serwer w razie potrzeby.",
+  "30a1fb7112728b1d": "Leave blank to let Gordian spawn the server when needed.",
   "85ed7d87f9d82e97": "Przechowywane osobno na hoście.",
   "05100e67460b0231": "Ścieżka do pliku binarnego agenta kodującego Pi.",
   "0cd1d572e8d4d0de": "Dodatkowe argumenty CLI przekazywane do pi --mode rpc przy starcie sesji.",
@@ -19845,8 +19849,7 @@
   "e466d65f3252de93": ["Nie udało się zaktualizować ", ["provider"]],
   "f3d22b20bb1626fd": "Nie udało się uruchomić polecenia aktualizacji dostawcy.",
   "bf8dc75bfb03ff52": "Nie udało się zaktualizować instancji dostawcy",
-  "16cd2351d95d9dbc": "To ustawienie nie istnieje już w wersji T3 Code działającej w tym środowisku.",
-  "1e152e52e1854268": "To środowisko nie obsługuje tego ustawienia. Zaktualizuj na nim T3 Code.",
+  "a8592424e353af62": "This environment does not support this setting. Update Gordian on it.",
   "169deb753849aaea": ["Usunąć instancję dostawcy ", ["provider"], "?"],
   "c7cbf68c5346e288": "Nie udało się usunąć instancji dostawcy",
   "e2b388715f77b641": "Dostawca usunięty, ale zarządzane pliki pozostały",
@@ -19914,6 +19917,7 @@
   "5970e844f127f37f": "Usuń pobrane środowisko uruchomieniowe",
   "b539d9ac22f1d10e": "Ponów sprawdzanie statusu konfiguracji",
   "47707c446d5d4f6b": "Pomiń na razie",
+  "83c843057678dbf1": "Welcome to Gordian",
   "b745d481a18e6108": "Wył.",
   "66767f7dc1521327": "Odczyt pull requestów",
   "37db37a785bc7fb1": "Odczyt i działanie",
@@ -19923,7 +19927,7 @@
   "e91d7f236678f00d": ["Routing pull requestów ", ["environment"]],
   "ae4761ddc038b102": "Komputery, którym tu ufasz, mogą odczytywać dane pull requestów przez dostęp do kontroli wersji innych komputerów. Włącz oba komputery. Odczyt i działanie może korzystać z szerszych uprawnień niż komputer, do którego należą. Dotyczy tylko tego urządzenia.",
   "add9fe899cdbb545": "Połącz się z tym środowiskiem, aby zmienić jego nazwę.",
-  "b628f596e7e9e45d": "Zaktualizuj T3 Code w tym środowisku, aby zmienić jego nazwę.",
+  "519fd4833e26f663": "Update Gordian on this environment to rename it.",
   "d9b307729a2ddeaf": "Nazwa komputera",
   "7a5b4572ef7aeae7": "Zmień nazwę środowiska",
   "5316e9d9a5da0eb9": [["value"], "s"],
@@ -19950,7 +19954,7 @@
   "400a0f9306c4cf67": "Renderer",
   "c087e1da0dc9378b": "Electron utility",
   "3cbac41eddac50a5": "Monitor",
-  "82d18b1120d49c38": "Proces T3",
+  "4a22243350c8b12c": "Gordian process",
   "addc78bb457301d6": "Bajty pamięci masowej",
   "dbcb24b060cb8669": "Bajty logiczne",
   "002cdca641ce0cb6": "Wszystkie bajty we/wy",
@@ -20092,7 +20096,7 @@
   "cd6fd6913adfa373": "Liczba",
   "4d05417a58dd4fc2": "Nie zarejestrowano jeszcze żadnego instrumentowanego we/wy aplikacji.",
   "ca04162de1fbce83": "Odśwież migawkę telemetrii",
-  "2b067fba95e3312b": "Ślad systemu T3",
+  "fca9af5f4e4cb0aa": "Gordian system footprint",
   "68adbf70a881158a": "Dynamiczne natywne liczniki dla serwera, dostawców, terminali, procesów aplikacji komputerowej i samego monitora.",
   "d8aa38c63052c605": "Ponów monitor",
   "1486685f8451aff4": "Stan hosta",
@@ -20178,7 +20182,7 @@
   "62af7bbbac72b205": "T3 Connect jest włączone. Dostępność nie została jeszcze sprawdzona.",
   "fecead165d17a845": "T3 Connect jest poza synchronizacją. To środowisko jest powiązane tylko w celu publikowania aktywności agenta, więc inne urządzenia nie mogą się połączyć. Włącz T3 Connect, aby to naprawić.",
   "96c9afd98d0a44c0": "To środowisko zostało usunięte z T3 Connect. Uruchom `t3 connect link` na hoście, aby powiązać je ponownie.",
-  "a34cfac991ecd766": "Uruchom `t3 connect link` na hoście, a następnie uruchom tam ponownie T3 Code.",
+  "b6923574d5d200e5": "Run `t3 connect link` on the host, then restart Gordian there.",
   "6e2e0ba1e1976ebf": "Zaloguj się, aby wysyłać aktywność do powiadomień mobilnych i Live Activities.",
   "ca17332d83eb1bd3": "Wysyła aktywność do powiadomień mobilnych i Live Activities bez T3 Connect.",
   "d7034d415686736e": "Publikuj aktywność agenta do klientów mobilnych",
@@ -20308,7 +20312,7 @@
   "4f24fa4f183c947d": "Nieprawidłowy interwał",
   "20ff7cde5d7004c3": "Podaj interwał wynoszący co najmniej minutę.",
   "5e234c337a1af33b": "Jednorazowo nie jest tutaj dostępne",
-  "5c0fceefa6b12b2c": "To środowisko uruchamia starszy T3 Code. Zaktualizuj go, aby zaplanować zadanie jednorazowe, lub wybierz inny harmonogram.",
+  "fcf21c83d692ccf3": "This environment runs an older Gordian. Update it to schedule a one-time task, or pick another schedule.",
   "99799e968e7056d2": "Ścieżka checkoutu jest wymagana",
   "cab08d42617e77cc": "Podaj ścieżkę checkoutu, w którym uruchamiać.",
   "e9cb2528597b7ea5": "Nie udało się zapisać zaplanowanego zadania",
@@ -20455,13 +20459,13 @@
   "64f4418aeb64d5dc": "Dodaj konto 1Password, a następnie wybierz je jako źródło zmiennej dostawcy.",
   "89f807b5e63060fe": "Przełącz widoczność konta",
   "c65abbd37077ac5b": ["Nieobsługiwany dostawca (", ["kind"], ")"],
-  "4894cdf29cd39a41": [
-    "Zaktualizuj T3 Code na ",
+  "ca1c3466841ae943": [
+    "Update Gordian on ",
     {
       "i": 1,
       "v": "v"
     },
-    " i zarządzaj jego dostawcami sekretów."
+    " to manage its secret providers."
   ],
   "13d4f258e93f1dc1": "Połącz środowisko, aby zarządzać dostawcami sekretów, które odczytują jego zmienne dostawcy.",
   "88466f5a03be2419": "Ustawienie dla całego środowiska. Wybierz środowisko, aby je zmienić.",
@@ -20798,9 +20802,9 @@
   ],
   "f21837892a7c1322": "Zobacz swoje agenty, zaimportuj projekty i skonfiguruj telefon.",
   "4caaafb5bd6e5556": "Informacje prawne",
-  "3f03f3e80b3c8c28": "Jak postępujemy z Twoimi danymi, w tym z pseudonimowymi danymi o użytkowaniu produktu, które zbiera T3 Code.",
+  "8a410693c1aa03ff": "How we handle your data, including the pseudonymous product usage data Gordian collects.",
   "839480a750be0623": ["Jak przetwarzamy Twoje dane. ", ["telemetryOff"]],
-  "54519fa37a8ba2b2": "Uwagi o zależnościach, zasobach i opcjonalnych narzędziach używanych przez T3 Code.",
+  "b0424a27654e4a5f": "Notices for dependencies, assets, and optional tools used by Gordian.",
   "e39a57514be028e9": "Przegląd",
   "7c0512387c3a42ea": "Stable",
   "3476687eaa175b32": "Nightly",
@@ -21164,7 +21168,7 @@
   "7c4ba57761477cff": "Nie udało się zezwolić na przechwytywanie tekstu aplikacji",
   "f39eb68f8fe1edc6": "Nie udało się sprawdzić tego skrótu.",
   "33de3826e1268c6a": "Naciśnij swój skrót. Esc anuluje.",
-  "fe5dae7423558ddf": ["T3 Code używa już tego dla \"", ["command"], "\"."],
+  "64ea7b9d0a79a3cf": ["Gordian already uses this for \"", ["command"], "\"."],
   "eb34ce091b425e55": "Sprawdzanie skrótu…",
   "8babdbdd84de9c84": "Gotowe do zapisania.",
   "3f6cbae9912730a2": "Wypróbuj skrót, np. Ctrl+Shift+2.",
@@ -21203,7 +21207,7 @@
   "2d192f49e02b8859": "Dostęp",
   "17c269657b2c23a1": "Skrót",
   "1815b62081d354ef": "Zainstaluj rozszerzenie",
-  "61012ca3fada17ac": "Rozszerzenie GNOME T3 Code pozwala przechwytywać inne okna i przenosić je do Twojego szkicu. Wyloguj się raz po instalacji.",
+  "4e754d9205f149d7": "The Gordian GNOME extension lets you capture other windows and bring them into your draft. Sign out once after installing.",
   "08a52827eb121ee5": "Rozszerzenie zainstalowane",
   "82803d4b15897dd5": "Zapisz swoją pracę, a następnie wyloguj się i zaloguj ponownie. Twoja konfiguracja poczeka tutaj.",
   "7fa9827113b721e0": "Zaktualizuj rozszerzenie",
@@ -21211,13 +21215,13 @@
   "c0b46f14d6e28750": "Zezwalaj na rozszerzenia GNOME",
   "18d968335ebca0e2": "Otwórz GNOME Extensions i włącz rozszerzenia, a następnie sprawdź ponownie.",
   "9f3f07294dea7d56": "Włącz rozszerzenie",
-  "d68983a388835743": "Włącz T3 Code SnapShots, aby zacząć przechwytywać okna.",
+  "b708df644da4a292": "Enable Gordian SnapShots to start capturing windows.",
   "a89203266254bb69": "Przechwytywanie jest gotowe",
   "f9e09253d998c3a3": "Następnie wybierz swój skrót.",
   "76a265aaea458a65": "Automatyczne przechwytywanie jest niedostępne",
   "a34017c7bb90d72b": "Użyj opcji Zrób snapshot z palety poleceń, aby wybrać okno.",
   "9368ba432b822921": "Nie udało się skonfigurować rozszerzenia",
-  "b699ae86604091ff": "Sprawdź T3 Code SnapShots w GNOME Extensions, a następnie spróbuj ponownie.",
+  "881377dd4231d6b9": "Check Gordian SnapShots in GNOME Extensions, then try again.",
   "b330a212b79494e3": "Spróbujmy ponownie",
   "b2ade4e31e35e148": "Nie udało się sprawdzić snapshotów. Spróbuj ponownie, aby kontynuować.",
   "40ad1b4baf743921": "Sprawdź dostęp przechwytywania",
@@ -21226,7 +21230,7 @@
   "0cc7fef8947a1735": "Spróbuj przeinstalować pomocnika przechwytywania, a następnie sprawdź ponownie.",
   "09b4a36d585552d2": "Zaktualizuj pomocnika przechwytywania",
   "b360e6afc4560223": "Zezwalaj na snapshoty",
-  "be40edef8eae1849": "Pomocnik przechwytywania T3 Code pozwala przechwytywać inne aplikacje i wracać do Twojego szkicu. Jest dołączony do T3 Code.",
+  "5b5e6f2f1ed54067": "Gordian's capture helper lets you capture other apps and return to your draft. It's included with Gordian.",
   "1c17416799e52ded": "Wybieraj okno za każdym razem",
   "83c414f0c86928ae": "Twój pulpit nie obsługuje automatycznego przechwytywania. Zamiast tego będziesz wybierać okno do przechwycenia.",
   "f23678ed61f02362": "Twój pulpit może poprosić o uprawnienie przy pierwszym przechwyceniu.",
@@ -21257,7 +21261,7 @@
   "065d4e8c98bf7fd1": "Przeinstaluj pomocnika",
   "96f626130ea0ccc5": "Przechwytywanie wymaga uwagi. Wróć, aby sprawdzić dostęp.",
   "435b1ca4e061c17d": "Nie udało się ukończyć tego kroku. Spróbuj ponownie albo zajrzyj do sekcji Zaawansowane po pomoc.",
-  "cb2d986e3d65b30a": "Dołączone do T3 Code. Bez pobierania.",
+  "acdda100311db561": "Included with Gordian. No download needed.",
   "e67452f247cc5272": "Wyłącz rozszerzenie",
   "199401965e68b97b": "Usuń pomocnika przechwytywania",
   "1da20f6040c60f86": [
@@ -21450,7 +21454,6 @@
   "2cc1ee6977e4b43a": "Zatwierdź aplikację na GitHubie, aby dokończyć logowanie.",
   "7979a498bb621ce5": "Znacznie wyższy limit zapytań API GitHuba niż token osobisty lub login gh.",
   "f3884f4e29e50718": "Zaloguj się przez GitHub",
-  "edf393ff951b533a": "Witamy w T3 Code",
   "f932a5c20cca3fa7": "Zaloguj się poniżej, aby w pełni korzystać z aplikacji",
   "4ce0ed431793c08c": "Zaloguj się przez Google",
   "ac1c9d60f51adb0b": "Zaloguj się przez e-mail",
@@ -22130,7 +22133,7 @@
   "2d5c2ae988aab0e2": "Ten plik motywu jest nieprawidłowy.",
   "e0dba26c06830eb7": "Wybierz pliki",
   "7a0519cb192a9918": "Czytanie…",
-  "d9faaa2e9a656592": "Upuść pliki .json T3 Code lub VS Code",
+  "2eef328fdcf4078c": "Drop Gordian or VS Code .json files",
   "d9b33fc9ec6e71e5": "Dodaj motyw",
   "bd980445dcea2bc1": "albo zaimportuj plik",
   "00980f2deaad3a4c": "JSON motywu",
@@ -22280,8 +22283,10 @@
   "7f29049c25857579": ["Wylogowano z ", ["server"]],
   "50c4ca8304c74866": ["Nie udało się usunąć ", ["server"]],
   "e63d54d19bfab6c5": ["Usunięto ", ["server"]],
+  "202690e2542f3133": ["Remove ", ["server"], " from Gordian"],
   "3945df5ce3096fc9": ["Wyloguj z ", ["server"]],
   "ca1bdac0c5379462": ["Sprawdź ponownie ", ["server"]],
+  "58b26513819aa7b6": ["Turn ", ["server"], " back on for agents in Gordian"],
   "68175de4e6df4d1d": ["Usunąć ", ["server"], "?"],
   "88159ef0732ea254": [
     [
@@ -22297,18 +22302,16 @@
   ],
   "7acaee18e3a7470e": ["Wymagane logowanie w ", ["provider"]],
   "30a9a76e5bc07697": ["Nie udało się uruchomić w ", ["provider"]],
-  "961326a902d7b9df": ["Usuń ", ["server"], " z T3 Code"],
-  "84f36e855a325b37": "Agenci w T3 Code przestaną wczytywać ten serwer. Oryginalna konfiguracja pozostanie bez zmian. Możesz go ponownie włączyć w sekcji „Znalezione u Twoich agentów”.",
   "ed16b7112186fcee": "Znalezione u Twoich agentów",
   "ac0e43322ffe0fa7": "Pokaż serwery z",
-  "79a8700babd53540": "Już w T3 Code.",
-  "4d1ac47e59ac5c68": "Używa SSE, którego T3 Code nie obsługuje.",
+  "8188d3e940502064": "Already in Gordian.",
+  "f20ba1fb4fe9ec7d": "Uses SSE, which Gordian doesn't support.",
   "62f675cebd956a18": "Wyłączony",
-  "e2ee6e4a9f2bcaaa": "Wyłączony w ustawieniach. T3 Code nadal przechowuje logowanie.",
+  "4ca0d67ba3910abe": "Turned off in settings. Gordian still holds its sign-in.",
   "0462bb0803bc46c8": "Lokalny",
-  "cc1a9b02fe13c9a9": "Działa na tym komputerze. T3 Code nadal przechowuje logowanie.",
+  "0074aec81be96f85": "Runs on this machine. Gordian still holds its sign-in.",
   "4fb23f60717d69d3": "Zwykłe HTTP",
-  "507dc2d8e54de112": "Nieszyfrowane HTTP do innego komputera; T3 Code nie wyśle tam logowania. T3 Code nadal przechowuje logowanie.",
+  "b74dd357a5b0aaec": "Plain HTTP to another machine; Gordian won't send it a sign-in. Gordian still holds its sign-in.",
   "eb18941d08cbd941": "Nieosiągalny",
   "56f2dbd498ad43c7": "Nie udało się z nim połączyć, aby sprawdzić logowanie.",
   "6e26e63dc5feafca": "Używa nagłówków",
@@ -22318,7 +22321,7 @@
   "9eac33b5dfe37339": "Nie wymaga logowania. Każdy agent go dostaje.",
   "c81395b5770debd2": "Nie wymaga logowania. Każdy agent w tym projekcie go dostaje.",
   "df44fd2648fe2216": "Działa na tym komputerze; agenci uruchamiają go sami.",
-  "9707bea3eb79cb1a": "Nieszyfrowane HTTP do innego komputera; T3 Code nie wyśle tam logowania.",
+  "81e71b0cb4a1c302": "Plain HTTP to another machine; Gordian won't send it a sign-in.",
   "87f474254f5564fe": "Wyłączony w ustawieniach.",
   "d7bf7c4fdd617190": "Sprawdzanie serwerów MCP…",
   "0b5843cf39b250c2": "Nie udało się sprawdzić serwerów MCP",
@@ -22334,10 +22337,10 @@
   "1513719fec2eab1c": "Zalogowane",
   "09699211838572a5": "Wymagają logowania",
   "4cfc9c05b5b568d7": "Inne serwery",
+  "9afae87ab1e34787": "Agents in Gordian will stop loading this server. The original config stays in place. You can turn it back on under Found in your agents.",
+  "4f5df0de30642fa0": "Gordian signs out unless another configuration uses this sign-in.",
+  "58aaef307cfb211e": "Agents stop getting it from Gordian.",
   "ce3e67b64d87bb9c": "Wylogowywanie…",
-  "1982fcdabf3508e7": "T3 Code wyloguje Cię, chyba że inna konfiguracja korzysta z tego logowania.",
-  "e1c877654d08f0ac": "Agenci przestają go dostawać od T3 Code.",
-  "871c4d2ef9412bb1": "Serwery z własnych konfiguracji Twoich agentów. Dodanie kopiuje serwer do T3 Code bez zmieniania ich plików.",
   "7d15dc75ec276b91": "Odczytywanie konfiguracji agentów…",
   "14f96c8b70800339": "Nie udało się odczytać konfiguracji agentów",
   "afa0931235ed3081": "Nie znaleziono serwerów MCP",
@@ -22345,9 +22348,9 @@
   "3a47c1420ef44a91": "Wszyscy agenci",
   "e9f4c03a60bb16e0": "Źródło",
   "1c5d25b5c3efcf91": "Transport SSE",
-  "21e94917129d1ec8": "Dodano",
+  "ec56eec0d536804c": "Added",
   "3b7f35692d960ae2": "Nieobsługiwany",
-  "954a6cf2ca4a8afd": "Dodaj",
+  "44040e5e2ab59038": "Add",
   "885c3f0f158e54e3": "Systemowy monospace",
   "fcb3d30a4941a9ff": "Zresetuj czcionkę interfejsu do domyślnej",
   "cd06083d34011f56": "Wszystko poza blokami kodu i terminalem.",
@@ -22390,7 +22393,7 @@
   ],
   "203b0c7de6b8a59b": ["Przełączyć na ", ["label"], "?"],
   "b12bea69716ccd10": "Aktualizacje tej aplikacji są tu wyłączone, więc przeinstaluj ją sam, aby przełączyć.",
-  "b5e89aa812a44aa8": "Jeśli T3 Code nie otworzy się ponownie po restarcie, otwórz go jeszcze raz.",
+  "4833ee4fb80cfeb8": "If Gordian does not reopen after it restarts, open it again.",
   "af1ffbe630449b72": ["Przełącz na ", ["label"]],
   "3f2a49a89d19f97d": [
     "Przełącz na ",
@@ -22577,6 +22580,21 @@
   "111dbc8f88feacff": "Brak pasujących języków.",
   "003aa9115365f752": "Sortuj według",
   "736406a96ddadcd8": "Tylko pobrane",
+  "7bf53f9978c4b37f": [
+    "We do not recommend managing multiple ",
+    {
+      "i": 1,
+      "v": "v"
+    },
+    " accounts in Gordian.",
+    " ",
+    {
+      "t": "a",
+      "i": 2,
+      "c": "More info"
+    }
+  ],
+  "49d6cd85eee1a207": "System alerts when a thread finishes, fails, or needs input or approval. Applies to this device while Gordian is open.",
   "0b5ab0399461fdbd": "Użyj istniejącego",
   "790951b4fc82052f": "Przetestuj model",
   "a3eda37e8d337ebb": "Powiedz zdanie. Czyszczenie jest pomijane, więc widzisz dokładnie to, co usłyszał model.",
@@ -22665,7 +22683,7 @@
   "d0e96f3fe761fab8": "Niestandardowy punkt końcowy API",
   "8666717172688da8": "Sprawdzanie statusu dostawcy",
   "e855a298a345f695": "Oczekiwanie, aż serwer zgłosi szczegóły instalacji i uwierzytelnienia.",
-  "c0e943a50a58a9bf": "Ten dostawca jest zainstalowany, ale wyłączony dla nowych sesji w T3 Code.",
+  "67e9319563fe2409": "This provider is installed but disabled for new sessions in Gordian.",
   "0e32cc7d63961210": "Nie znaleziono",
   "f07b905ec4f8c3cb": "Nie wykryto CLI w PATH.",
   "08edaeb8f59af541": ["Brak uwierzytelnienia · ", ["method"]],
@@ -22718,6 +22736,7 @@
   "12036a935185b94f": "Połącz środowisko, aby zapisać to ustawienie.",
   "a13bf104e9658b64": "Połącz wybrane checkouty albo zaktualizuj ich środowiska, aby zresetować to nadpisanie.",
   "ccbf9b85953438d9": "Połącz środowiska, aby zresetować te nadpisania.",
+  "d9902435d8a19087": "This setting no longer exists in the Gordian version this environment runs.",
   "bb07d11abf370eed": "Szczegóły zasad w tle",
   "0a8e9faa011e7f80": ["Zresetuj ", ["title"], " do domyślnego"],
   "c0b6755ebd063022": "Zresetuj nadpisanie do domyślnego",
@@ -23044,7 +23063,7 @@
   "5d79960ab601b701": "Wybierz skrót",
   "2fbd421139ce3c29": "Wstecz",
   "c4828c33d09ed09c": "Do przodu",
-  "18600b36873c0a35": "Strona główna T3 Code",
+  "b57fe1bb8a7a07e2": "Gordian home",
   "aba2fe3ecdb4e1ed": [
     [
       "count",
@@ -23064,7 +23083,7 @@
   "559c03ba240f117f": "Serwer tego komputera nie jest jeszcze połączony",
   "4f9941ad8ed5c541": "Spróbuj ponownie, kiedy się połączy.",
   "9a31dcf7a4717ebd": ["Nie udało się dodać „", ["name"], "”"],
-  "b77bc7ec08065beb": "T3 Code nie mógł odczytać ścieżki folderu.",
+  "50a2d5e1bb374370": "Gordian could not read the folder's path.",
   "975137f883225ea8": "Tylko foldery można dodawać jako projekty",
   "b1334089f58d4000": "Upuść pliki na wątek, aby je załączyć.",
   "ba96aa0a018ba351": "Upuść foldery, aby dodać projekty",
@@ -23126,13 +23145,18 @@
   "20de429f218cecde": [["name"], " jest przeciążona"],
   "cc68f10e6c5a1150": "Agenci ciągle czekają, aż system zwolni pamięć, więc mogą przestać odpowiadać. Zatrzymanie największego agenta pomoże pozostałym.",
   "86bfd4007360f1b2": "Gdy dysk się zapełni, agenci przestaną działać. Usuń niepotrzebne worktree.",
-  "54088d2b7b56b87b": [
-    "Zostało ",
+  "f37baa4104b16954": [
     ["free"],
-    " tam, gdzie T3 Code trzyma dane i worktree. Gdy miejsce się skończy, agenci przestaną działać. Usuń niepotrzebne worktree."
+    " left where Gordian keeps its data and worktrees. Agents fail once it is full. Remove worktrees you no longer need."
   ],
   "a2ef71d438eccb33": "Niektóre zadania czekają na wolny procesor.",
   "17fa2f20e4ca5c3f": "Niektóre zadania czekają na odczyt lub zapis danych na dysku.",
+  "ec671bbd6b019370": "macOS can include local agents and their tools in Gordian’s memory total.",
+  "824d821584769a26": [
+    "Local agents and their tools use about ",
+    ["usage"],
+    ". macOS can include this in Gordian’s memory total."
+  ],
   "3bcac46e6636e88c": [
     [
       "count",
@@ -23328,6 +23352,7 @@
   "f2b9f0ec0a0cdd88": "Nie udało się rozpocząć pobierania aktualizacji",
   "090e7070ddac5217": "Sprawdzanie aktualizacji…",
   "8c7ca771b5379228": "Nie udało się zaktualizować wszystkiego",
+  "28821d8fc8409d95": ["Update Gordian to ", ["version"], " manually on this machine."],
   "59872434619c8cae": [["tooltip"], ": ", ["detail"]],
   "27800417c1db21cd": "Informacje o wydaniu aktualizacji",
   "9dd53d8800e2c835": "Wersja Intel na Apple Silicon",
@@ -23366,6 +23391,7 @@
       "v": "v"
     }
   ],
+  "821971868f879a60": "update Gordian on that machine",
   "bd552766bcbbe3b3": "Aplikacja desktopowa",
   "d34613bf880c6c24": "Nic do zaktualizowania",
   "9f1635a2f4fa4dad": [
@@ -23469,7 +23495,6 @@
   "3d9a2f6b9c114039": "Dostawcy",
   "f4baf8deafbb227d": "Pominięte",
   "f938bb483eb3d189": "uruchamia się ponownie jako ostatni",
-  "c7a96a282279387e": "zaktualizuj T3 Code na tym komputerze",
   "4a537961b4c9ed6d": "niepołączony",
   "b65827a0bb2842d9": "wymaga ręcznej aktualizacji",
   "034c3b83bc55849a": ["na kanale ", ["channel"]],
@@ -23776,12 +23801,12 @@
   "ef55990f7990c126": [["machine"], ": ", ["failure"]],
   "a7be9c004ebea0fa": ["Nie wróciła po ", ["minutes"], " minutach"],
   "2d7f09fb99b5c4a9": "Aktualizacja nie została zastosowana",
-  "03deefc7f37055c1": [
-    "T3 Code jest nadal na ",
+  "f4450bb133e42b59": [
+    "Gordian is still on ",
     ["current"],
-    ". Zainstaluj ",
+    ". Install ",
     ["version"],
-    " ponownie z przycisku aktualizacji."
+    " again from the update button."
   ],
   "9e415f0ae5ad30e1": "Aktualizacja dostawcy przerwana",
   "aed147971ae54e39": "Nie udało się skopiować",
@@ -23809,13 +23834,13 @@
   "e7bc1ae8c3cc7ad1": [["step"], ", krok ", ["number"], ", ", ["summary"]],
   "714f828e9d55616b": [["step"], ", krok ", ["number"]],
   "8d802467f2a7f93b": "Pokazać użycie agentów?",
-  "7722abfa18e471c0": "T3 Code odczytuje te dane z każdego agenta w całym systemie. Wybierz, którym agentom na to pozwolić.",
+  "d46a84cc27fc540f": "Gordian reads these from each agent, system-wide. Pick which agents to allow.",
   "d0eb90f0a42166b7": "Nie zezwalaj",
   "c23c1f8ee3808edb": "Zezwól",
   "bdce0ad68690fdc1": "Odczytuje historię sesji oraz dane logowania, aby przypisać limity do Twojego konta i zapytać Anthropic o Twoje kredyty resetu.",
   "693a46777fff9c2c": "Odczytuje bazę danych użycia oraz klucz Go, aby zapytać OpenCode o Twoje limity Go.",
   "642b2fc0473884a4": "Odczytuje historię konwersacji oraz dane logowania, aby zapytać Google o Twoje limity.",
-  "c28218a21b0c1bc4": "Pyta Grok Build o użycie Twojego konta przy użyciu klucza API podanego w T3 Code.",
+  "e494787e32aab36a": "Asks Grok Build for your account's usage, using the API key you gave Gordian.",
   "dd05e52097323d6a": "Odczytuje historię sesji.",
   "7c9ec5cf59c9dbda": "Przed tempem: zużywanie szybciej niż mija okno",
   "5c8b7faca2aff2b3": "W tempie okna",
@@ -23886,8 +23911,8 @@
       "v": "v"
     }
   ],
+  "88b885e0265ccc29": "Gordian cannot show limits for ChatGPT connections. View your usage in ChatGPT, or use a Codex CLI subscription login to see limits here.",
   "8bd6f07136317c8f": "Żaden dostawca w wybranych środowiskach nie raportuje limitów subskrypcji.",
-  "2bebb2c9c65ced7b": "T3 Code nie może pokazać limitów dla połączeń ChatGPT. Sprawdź użycie w ChatGPT albo użyj logowania subskrypcją Codex CLI, aby zobaczyć limity tutaj.",
   "d57eef71f53204b9": "Koszt",
   "794c799ae95f95cd": "Bez ceny",
   "f22f04439026c7a9": "Tokeny",
@@ -24535,7 +24560,7 @@
   "16f1a3f1b6ae2035": "Ten wątek już tam nie ma.",
   "4963c6955bddfb92": "Wczytywanie wątku…",
   "11dd359b78813cb2": "Okruszek workflowów",
-  "6dee991a67aeabcf": "Środowisko",
+  "5e34d408cee1d096": "Environment",
   "1cc2901cea59419c": "Sposób wyświetlania workflowów",
   "5a91caa9e89d9378": "Definicje",
   "97c2f81dfd3f97c7": "Workflowy są wyłączone",
@@ -24750,8 +24775,8 @@
   "8b883c038d6b98a6": "Nie udało się odrzucić komputera",
   "d87189f4efe88d9a": "Spróbuj ponownie za chwilę.",
   "cd54512f1e4f9f95": "Komputery czekające na dołączenie",
-  "d0f0ffdbc8828415": [
-    "Zgłoszone: ",
+  "3262bdd29fba0103": [
+    "Reported: ",
     {
       "i": 1,
       "v": "v"
@@ -24761,7 +24786,8 @@
       "i": 2,
       "v": "v"
     },
-    ", T3 Code ",
+    ", Gordian",
+    " ",
     {
       "i": 3,
       "v": "v"
@@ -24800,10 +24826,12 @@
   "b71568956ab7ff02": ["Przypnij ", ["label"]],
   "4b3c32488aeb6888": ["Sesja tego urządzenia na ", ["host"], " wygasła"],
   "4f999b756625e3c9": ["Dostęp tego urządzenia do ", ["host"], " został odwołany"],
-  "2c0262f6931c8c4d": ["T3 Code na ", ["host"], " nie otrzymał logowania tego urządzenia"],
+  "6eedf1c70401dd40": ["Gordian on ", ["host"], " did not receive this device's sign-in"],
   "96b19540d3b0d48b": "T3 Connect odrzuciło dowód logowania tego urządzenia",
-  "133b5b6c6db541b9": ["T3 Code na ", ["host"], " odrzucił dowód logowania tego urządzenia"],
+  "f20e4713bf4447e0": ["Gordian on ", ["host"], " rejected this device's sign-in proof"],
   "99764ff16fb386f2": ["To urządzenie nie ma uprawnień do dostępu do ", ["host"]],
+  "8e80c7cf61a89ee1": ["Gordian on ", ["host"], " did not accept this device"],
+  "dac5215f30dafc63": ["Gordian on ", ["host"], " did not answer"],
   "f121312ffb55e385": [
     "Sesja tego urządzenia na ",
     ["host"],
@@ -24855,16 +24883,17 @@
     ["host"],
     ", który przyznaje potrzebne uprawnienia."
   ],
-  "a424fe10a4cfed9d": [
-    "T3 Code na ",
+  "0e9dbca1b4772d12": [
+    "Gordian on ",
     ["host"],
-    " nie zaakceptował logowania tego urządzenia. Spróbuj ponownie albo wyloguj się z T3 Connect i zaloguj się ponownie."
+    " did not accept this device's sign-in. Retry, or sign out of T3 Connect and sign in again."
   ],
   "57b997ea239b01eb": "Środowisko nie otrzymało poświadczeń dla tego żądania.",
   "4e35f20768655e8d": "Sesja środowiska wygasła.",
   "3db2fe8775c0c11c": "Sesja środowiska została odwołana.",
   "dfed99393c514126": "Ta sesja środowiska wygasła. Odśwież stronę lub sparuj to urządzenie ponownie.",
   "e86e515f1ecc08b7": "Ta sesja środowiska została odwołana. Sparuj to urządzenie ponownie, aby przywrócić dostęp.",
+  "55b55b4223f2b6e7": "This environment session is no longer valid (invalid_credential). Refresh the page or quit and reopen Gordian.",
   "34bb5bc6948a02bf": [
     "Nie udało się wczytać aktywności ",
     [
@@ -25016,7 +25045,7 @@
   "a7ed9f047a895afc": "Pomijaj bloki kodu podczas czytania",
   "c4bc14284dfb850e": "Podgląd",
   "327315889483ee44": "Odtwórz krótką próbkę z użyciem wybranego dostawcy mowy.",
-  "184c28e16922152d": "To jest T3 Code. Odpowiedź Twojego agenta jest gotowa do przeczytania na głos.",
+  "1a715aa53df92d9e": "This is Gordian. Your agent’s response is ready to read aloud.",
   "95be9183d2878d55": "Zatrzymaj podgląd",
   "92d17671e6a4dff8": "Odtwórz podgląd",
   "3b7e02db063aee0c": [
@@ -25048,13 +25077,13 @@
   "8aa9ad39cfb09049": "Relay ogranicza aktualizacje aktywności agenta z tego środowiska.",
   "a00650204a67f954": "Bezpośrednio można sparować tylko adres znaleziony przez T3 Connect.",
   "3706b4712aa54731": "Połącz się z tym środowiskiem przed bezpośrednim parowaniem.",
-  "19ec7f443ee94399": "Zaktualizuj T3 Code w tym środowisku, aby sparować bezpośrednio.",
   "2f27f3ecb9bf8c15": ["Środowisko nie mogło wydać kodu parowania: ", ["cause"]],
   "fdf05ae83a79abfe": "To środowisko nie jest już zapisane.",
   "515cd49a93147b17": "To urządzenie nie mogło podpisać żądania parowania.",
   "1ed563e1ec14a8ef": "Sparuj ten adres, aby działał także bez T3 Connect. Host pokaże to urządzenie w sekcji Udostępnianie i dostęp.",
   "621b9cb6cfa5b290": "Sparuj bezpośrednio",
   "4d46008614db6682": "Połącz się z tym środowiskiem przez T3 Connect przed bezpośrednim parowaniem.",
+  "47c46d99cb19aaab": "Update Gordian on this environment to pair directly.",
   "392aee0f679754d8": "Wylogowano z T3 Connect podczas parowania.",
   "7277ba8fdbec9bf4": "sparowano bezpośrednio",
   "cae9a2562d292fb2": "Usuwane po wylogowaniu z T3 Connect lub zmianie konta.",
@@ -25181,8 +25210,8 @@
   "36f90da0385c22bf": ["Łączenie z ", ["target"], "…"],
   "a225a064cdcfc41a": ["Urządzenie nie zostało jeszcze zatwierdzone na ", ["target"], "."],
   "9a0dec0467a9d35e": ["Nie udało się połączyć z ", ["target"], "."],
-  "308d0f4d21435be5": [["target"], " nie jest online w T3 Code."],
-  "8b02d3cdb4d6ac64": "Uruchom tam T3 Code, a następnie połącz się ponownie, aby połączyć bez kodu parowania.",
+  "3f63eb5fa3c6cfac": [["target"], " is not online in Gordian."],
+  "ea6e74cde02178bd": "Start Gordian there, then reconnect to link without a pairing code.",
   "fa895ba7c209a3e5": [
     "Twoja sesja na ",
     {
@@ -25246,11 +25275,6 @@
   "50423d47fe8e463f": "Ta kopia nie może instalować aktualizacji. Uruchom plik AppImage bezpośrednio lub zainstaluj pakiet .deb w Ubuntu lub Debianie.",
   "c38ec1ad5100c82e": "Wymagana ręczna aktualizacja",
   "bfd4ecb7c3b3287e": "Otwórz stronę pobierania",
-  "f463760dbdf1e4fa": [
-    "Zaktualizuj ręcznie T3 Code do wersji ",
-    ["version"],
-    " na tym komputerze."
-  ],
   "280f5129804c69ed": [["label"], " (opcjonalnie)"],
   "025dcc42eb22e58a": "Otwieraj wątki od ostatniej wiadomości",
   "3b2d9ef9d4799c03": "Otwieranie wątków",
@@ -25423,12 +25447,25 @@
     ]
   ],
   "c9dfe145a351c5d0": "Widżet ekranu głównego",
-  "f50e3d0a2b067ba7": "Widżety ekranu głównego nie są obsługiwane na tej platformie. Następna wersja aplikacji T3 Code na telefon pozwoli dodać ten widżet.",
+  "37095b212c82f1ff": "Home Screen widgets aren't supported on this platform. The next version of the Gordian phone app can add this widget.",
   "a0a40e4f3b7652dd": [["label"], ": wpisy"],
   "6bfbb7478e35f0f6": "słownik",
   "08af79b31299d04c": [
-    { "i": 1, "v": "v" },
-    { "t": "span", "i": 2, "c": [" przez ", { "i": 3, "v": "v" }] }
+    {
+      "i": 1,
+      "v": "v"
+    },
+    {
+      "t": "span",
+      "i": 2,
+      "c": [
+        " przez ",
+        {
+          "i": 3,
+          "v": "v"
+        }
+      ]
+    }
   ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "c626556267b04869": "Nie wysłano podyktowanej wiadomości. Zabezpiecz lub usuń klucze w pierwotnej wersji roboczej i wyślij ponownie.",
@@ -25452,11 +25489,21 @@
     " w ustawieniach Kontroli wersji."
   ],
   "a21254b9f28477f8": ["Konto ", ["label"], " dla ", ["repository"]],
-  "ee6b90e6f14ca6b5": ["Domyślne (", { "t": "RedactedLogin", "i": 1 }, ")"],
+  "ee6b90e6f14ca6b5": [
+    "Domyślne (",
+    {
+      "t": "RedactedLogin",
+      "i": 1
+    },
+    ")"
+  ],
   "affaa9baf4210546": "Domyślne",
   "9074ac3bf0bf490a": [
     "Ten login nie jest już zalogowany, więc ",
-    { "i": 1, "v": "v" },
+    {
+      "i": 1,
+      "v": "v"
+    },
     " używa konta domyślnego."
   ],
   "4e1b110c75783939": "Usuń nadpisanie",

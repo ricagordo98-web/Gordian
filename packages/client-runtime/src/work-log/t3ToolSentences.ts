@@ -604,29 +604,29 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Creating T3 threads",
-            completed: "Created T3 threads",
-            failed: "Failed to create T3 threads",
-            declined: "Declined to create T3 threads",
-            stopped: "Stopped creating T3 threads",
-            other: "Creating T3 threads",
+            inProgress: "Creating Gordian threads",
+            completed: "Created Gordian threads",
+            failed: "Failed to create Gordian threads",
+            declined: "Declined to create Gordian threads",
+            stopped: "Stopped creating Gordian threads",
+            other: "Creating Gordian threads",
           },
         )}`,
     },
   ],
   [
-    "Start\nStarting\nStarted\na T3 thread",
+    "Start\nStarting\nStarted\na Gordian thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Starting a T3 thread",
-            completed: "Started a T3 thread",
-            failed: "Failed to start a T3 thread",
-            declined: "Declined to start a T3 thread",
-            stopped: "Stopped starting a T3 thread",
-            other: "Starting a T3 thread",
+            inProgress: "Starting a Gordian thread",
+            completed: "Started a Gordian thread",
+            failed: "Failed to start a Gordian thread",
+            declined: "Declined to start a Gordian thread",
+            stopped: "Stopped starting a Gordian thread",
+            other: "Starting a Gordian thread",
           },
         )}`,
     },
@@ -638,63 +638,63 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Listing T3 threads",
-            completed: "Listed T3 threads",
-            failed: "Failed to list T3 threads",
-            declined: "Declined to list T3 threads",
-            stopped: "Stopped listing T3 threads",
-            other: "Listing T3 threads",
+            inProgress: "Listing Gordian threads",
+            completed: "Listed Gordian threads",
+            failed: "Failed to list Gordian threads",
+            declined: "Declined to list Gordian threads",
+            stopped: "Stopped listing Gordian threads",
+            other: "Listing Gordian threads",
           },
         )}`,
     },
   ],
   [
-    "Read\nReading\nRead\na T3 thread",
+    "Read\nReading\nRead\na Gordian thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Reading a T3 thread",
-            completed: "Read a T3 thread",
-            failed: "Failed to read a T3 thread",
-            declined: "Declined to read a T3 thread",
-            stopped: "Stopped reading a T3 thread",
-            other: "Reading a T3 thread",
+            inProgress: "Reading a Gordian thread",
+            completed: "Read a Gordian thread",
+            failed: "Failed to read a Gordian thread",
+            declined: "Declined to read a Gordian thread",
+            stopped: "Stopped reading a Gordian thread",
+            other: "Reading a Gordian thread",
           },
         )}`,
     },
   ],
   [
-    "Send\nSending\nSent\nto a T3 thread",
+    "Send\nSending\nSent\nto a Gordian thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Sending to a T3 thread",
-            completed: "Sent to a T3 thread",
-            failed: "Failed to send to a T3 thread",
-            declined: "Declined to send to a T3 thread",
-            stopped: "Stopped sending to a T3 thread",
-            other: "Sending to a T3 thread",
+            inProgress: "Sending to a Gordian thread",
+            completed: "Sent to a Gordian thread",
+            failed: "Failed to send to a Gordian thread",
+            declined: "Declined to send to a Gordian thread",
+            stopped: "Stopped sending to a Gordian thread",
+            other: "Sending to a Gordian thread",
           },
         )}`,
     },
   ],
   [
-    "Wait\nWaiting\nWaited\nfor a T3 thread",
+    "Wait\nWaiting\nWaited\nfor a Gordian thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Waiting for a T3 thread",
-            completed: "Waited for a T3 thread",
-            failed: "Failed to wait for a T3 thread",
-            declined: "Declined to wait for a T3 thread",
-            stopped: "Stopped waiting for a T3 thread",
-            other: "Waiting for a T3 thread",
+            inProgress: "Waiting for a Gordian thread",
+            completed: "Waited for a Gordian thread",
+            failed: "Failed to wait for a Gordian thread",
+            declined: "Declined to wait for a Gordian thread",
+            stopped: "Stopped waiting for a Gordian thread",
+            other: "Waiting for a Gordian thread",
           },
         )}`,
     },
@@ -734,18 +734,18 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
     },
   ],
   [
-    "Interrupt\nInterrupting\nRequested an interrupt of\na T3 thread",
+    "Interrupt\nInterrupting\nRequested an interrupt of\na Gordian thread",
     {
       detail: ({ status }: { status: string }) =>
         msg`${select(
           { status },
           {
-            inProgress: "Interrupting a T3 thread",
-            completed: "Requested an interrupt of a T3 thread",
-            failed: "Failed to interrupt a T3 thread",
-            declined: "Declined to interrupt a T3 thread",
-            stopped: "Stopped interrupting a T3 thread",
-            other: "Interrupting a T3 thread",
+            inProgress: "Interrupting a Gordian thread",
+            completed: "Requested an interrupt of a Gordian thread",
+            failed: "Failed to interrupt a Gordian thread",
+            declined: "Declined to interrupt a Gordian thread",
+            stopped: "Stopped interrupting a Gordian thread",
+            other: "Interrupting a Gordian thread",
           },
         )}`,
     },
@@ -1539,12 +1539,12 @@ const T3_TOOL_SENTENCES: ReadonlyMap<string, T3ToolSentence> = new Map<string, T
         msg`${select(
           { status },
           {
-            inProgress: "Updating T3 thread metadata",
-            completed: "Updated T3 thread metadata",
-            failed: "Failed to update T3 thread metadata",
-            declined: "Declined to update T3 thread metadata",
-            stopped: "Stopped updating T3 thread metadata",
-            other: "Updating T3 thread metadata",
+            inProgress: "Updating Gordian thread metadata",
+            completed: "Updated Gordian thread metadata",
+            failed: "Failed to update Gordian thread metadata",
+            declined: "Declined to update Gordian thread metadata",
+            stopped: "Stopped updating Gordian thread metadata",
+            other: "Updating Gordian thread metadata",
           },
         )}`,
     },
