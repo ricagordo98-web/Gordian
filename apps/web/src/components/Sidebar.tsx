@@ -296,6 +296,8 @@ import {
   SidebarProjectFolderHeader,
   sidebarFolderRowId,
 } from "./sidebar/SidebarProjectFolderHeader";
+import { SidebarWorkStateHeader } from "./sidebar/SidebarWorkState";
+import { groupThreadsByWorkState } from "./sidebar/threadWorkState";
 import {
   SidebarDragBoundary,
   SidebarSectionHeader,
@@ -4249,13 +4251,23 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       if (projectFolders !== null && item.marker === "active-placeholder") {
                         for (const folder of projectFolders) {
                           const folderRow = sidebarFolderRowId(folder.group.projectKey);
-                          const showMore = !folder.collapsed && folder.hiddenThreads.length > 0;
+                          // An open folder lists every thread, grouped by state, so none hides behind a cap.
+                          const workStateGroups = groupThreadsByWorkState(
+                            folder.collapsed
+                              ? folder.threads
+                              : [...folder.threads, ...folder.hiddenThreads],
+                          );
+                          const showMore = false;
                           items.push(
                             <SidebarProjectFolderHeader
                               key={`project-folder:${folder.group.projectKey}`}
                               group={folder.group}
                               collapsed={folder.collapsed}
                               hiddenThreads={folder.hiddenThreads}
+                              workStateCounts={workStateGroups.map((workState) => ({
+                                state: workState.state,
+                                count: workState.threads.length,
+                              }))}
                               onDragProject={manualProjectOrder ? setDraggedProjectKey : undefined}
                               draggedProject={draggedProject}
                               onDropProject={dropProject}
@@ -4264,8 +4276,18 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               onContextMenu={handleProjectFolderContextMenu}
                             />,
                           );
-                          for (const thread of folder.threads) {
-                            items.push(renderThreadRow(thread, "active", folderRow));
+                          for (const workState of workStateGroups) {
+                            if (!folder.collapsed)
+                              items.push(
+                                <SidebarWorkStateHeader
+                                  key={`work-state:${folder.group.projectKey}:${workState.state}`}
+                                  state={workState.state}
+                                  count={workState.threads.length}
+                                />,
+                              );
+                            for (const thread of workState.threads) {
+                              items.push(renderThreadRow(thread, "active", folderRow));
+                            }
                           }
                           if (showMore || folder.canShowLess) {
                             items.push(
