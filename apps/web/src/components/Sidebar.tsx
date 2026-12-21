@@ -378,6 +378,8 @@ export const sidebarProviderEntriesAtom = Atom.make((get) => {
 // Most sidebar renders, such as each environment's reconnect, leave a row's props unchanged.
 const MemoSortableThreadRow = memo(SortableThreadRow);
 
+const FLAT_LIST_SCOPE = "gordian";
+
 // Rows call the strategy only while dragging, so between drags one fixed strategy keeps them still.
 const IDLE_SORTING_STRATEGY = () => null;
 
@@ -689,11 +691,28 @@ function useSidebarThreads(input: {
             canShowLess: showAll && hidden.length > 0,
           };
         });
+  const sidebarLook = useClientSettings((settings) => settings.sidebarLook);
+  // The Gordian look lists every thread in one list by state, so priority runs across projects.
+  const flatWorkStateGroups =
+    projectFolders !== null && sidebarLook === "gordian"
+      ? groupThreadsByWorkState(
+          projectFolders.flatMap((folder) => [...folder.threads, ...folder.hiddenThreads]),
+        ).map((group) => ({
+          state: group.state,
+          threads: sortByManualOrder(
+            sortByUrgency(group.state, group.threads),
+            manualThreadOrder[`${FLAT_LIST_SCOPE}:${group.state}`],
+            threadShellKey,
+          ),
+        }))
+      : null;
   const orderedThreads = [
     ...pinnedThreads,
     ...(projectFolders === null
       ? activeThreads
-      : projectFolders.flatMap((folder) => folder.threads)),
+      : flatWorkStateGroups !== null
+        ? flatWorkStateGroups.flatMap((group) => group.threads)
+        : projectFolders.flatMap((folder) => folder.threads)),
     ...visibleWorkingThreads,
     ...visibleSnoozedThreads,
     ...renderedSettledThreads,
@@ -739,6 +758,7 @@ function useSidebarThreads(input: {
     workingShelfExpanded,
     toggleWorkingShelf: () => setWorkingShelfExpanded((value) => !value),
     projectFolders,
+    flatWorkStateGroups,
     toggleProjectFolder: (group: SidebarProjectSnapshot) => {
       const keys = sidebarFolderExpansionKeys(group);
       setProjectExpanded(keys, !resolveProjectExpanded(projectExpandedById, keys));
@@ -1494,6 +1514,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     workingShelfExpanded,
     toggleWorkingShelf,
     projectFolders,
+    flatWorkStateGroups,
     toggleProjectFolder,
     toggleProjectFolderShowAll,
     renderedSettledThreads,
@@ -3376,6 +3397,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           thread.worktreePath ??
           projectByKey.get(`${thread.environmentId}:${thread.projectId}`)?.workspaceRoot ??
           null;
+        const threadProjectGroup = projectGroupsRef.current.find((group) =>
+          group.memberProjectRefs.some(
+            (ref) =>
+              ref.environmentId === thread.environmentId && ref.projectId === thread.projectId,
+          ),
+        );
         const configLoaded = serverConfigs.has(thread.environmentId);
         const isRegeneratingTitle = thread.titleRegeneration != null;
         const isSettled = settledThreadKeysRef.current.has(threadKey);
@@ -3418,6 +3445,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                   readCanMoveThreads(threadRef.environmentId),
                 canTurnIntoProject: canTurnThreadIntoProject(threadRef),
                 canRename: !fromSearch,
+                canEditProject: threadProjectGroup !== undefined,
                 // With Labs off, an open window still offers its way back.
                 canPopout: threadPopoutsSupported && (threadPopoutWindowsEnabled || wasPoppedOut),
                 isPoppedOut: wasPoppedOut,
@@ -3461,6 +3489,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           return;
         }
         switch (clicked.value) {
+          case "project-settings":
+            if (threadProjectGroup)
+              openProjectSettings(threadProjectGroup, {
+                environmentId: thread.environmentId,
+                projectId: thread.projectId,
+              });
+            return;
           case "group":
             openThreadGroupDialog({ kind: "add", threads: [thread] });
             return;
@@ -4104,6 +4139,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       folderRow?: string,
                       // The hand-ordered list the row belongs to, and its keys in display order.
                       manual?: { readonly scope: string; readonly keys: readonly string[] },
+                      // A row of the flat Gordian list: compact, with its project on the same line.
+                      flat?: boolean,
                     ) => {
                       const threadKey = scopedThreadKey(
                         scopeThreadRef(thread.environmentId, thread.id),
@@ -4113,7 +4150,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       const outline = outlines.get(threadKey);
                       const rowVariant = outline
                         ? "outline"
-                        : folderRow
+                        : folderRow || flat
                           ? folderRowsMultiline
                             ? "folder-multiline"
                             : "folder"
@@ -4124,6 +4161,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         <MemoSortableThreadRow
                           key={threadKey}
                           sortableId={threadKey}
+                          projectColumn={flat === true}
                           manualOrderScope={manual?.scope}
                           manualOrderKeys={manual?.keys.join("\n")}
                           onManualReorder={reorderManualThreads}
@@ -4348,6 +4386,30 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                                 : undefined,
                             ),
                           );
+                        continue;
+                      }
+                      if (flatWorkStateGroups !== null && item.marker === "active-placeholder") {
+                        for (const workState of flatWorkStateGroups) {
+                          if (
+                            todayFilter !== null &&
+                            !todayFilterMatches(todayFilter, workState.state)
+                          )
+                            continue;
+                          items.push(
+                            <SidebarWorkStateHeader
+                              key={`work-state:${FLAT_LIST_SCOPE}:${workState.state}`}
+                              state={workState.state}
+                              count={workState.threads.length}
+                            />,
+                          );
+                          const manual = {
+                            scope: `${FLAT_LIST_SCOPE}:${workState.state}`,
+                            keys: workState.threads.map(threadShellKey),
+                          };
+                          for (const thread of workState.threads) {
+                            items.push(renderThreadRow(thread, "active", undefined, manual, true));
+                          }
+                        }
                         continue;
                       }
                       if (projectFolders !== null && item.marker === "active-placeholder") {

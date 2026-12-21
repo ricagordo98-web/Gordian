@@ -606,6 +606,10 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarRowLayoutSetAt: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
   sidebarWorkingShelfEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   sidebarThreadGroupTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  // "gordian" lists every thread in one flat list by state, with its project on the same line.
+  sidebarLook: Schema.Literals(["original", "gordian"]).pipe(
+    Schema.withDecodingDefault(Effect.succeed("gordian" as const)),
+  ),
   sidebarWorkStateTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   sidebarNeedsYouSound: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   // Hand-made thread order per list: "pinned", or "<project>:<work state>" inside a project folder.

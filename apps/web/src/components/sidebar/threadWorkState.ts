@@ -9,8 +9,8 @@ export const THREAD_WORK_STATES = [
   "needsYou",
   "stopped",
   "working",
-  "waitingPr",
   "standby",
+  "waitingPr",
   "done",
 ] as const;
 export type ThreadWorkState = (typeof THREAD_WORK_STATES)[number];

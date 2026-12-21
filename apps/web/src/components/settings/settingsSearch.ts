@@ -592,6 +592,12 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("beta thread group tint colour background highlight sidebar")],
   },
   {
+    id: "sidebar-look",
+    title: msg("Sidebar look"),
+    to: "/settings/gordian",
+    searchTerms: [msg("sidebar look original gordian flat list project thread line layout")],
+  },
+  {
     id: "work-state-colors",
     title: msg("Thread state colors"),
     to: "/settings/gordian",

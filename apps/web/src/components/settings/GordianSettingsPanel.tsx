@@ -1,6 +1,7 @@
 import { useGT } from "gt-react";
 
 import { SettingsPageContainer, SettingsSection } from "./settingsLayout";
+import { SidebarLookRow } from "./SidebarLookRow";
 import { WorkStateColorsRow } from "./WorkStateColorsRow";
 
 export function GordianSettingsPanel() {
@@ -8,6 +9,7 @@ export function GordianSettingsPanel() {
   return (
     <SettingsPageContainer>
       <SettingsSection id="gordian-threads" title={gt`Threads`}>
+        <SidebarLookRow />
         <WorkStateColorsRow />
       </SettingsSection>
     </SettingsPageContainer>

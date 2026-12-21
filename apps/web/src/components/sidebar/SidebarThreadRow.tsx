@@ -930,6 +930,8 @@ type SidebarThreadRowProps = {
   // Unlike isActive, never true for the ancestor standing in for an open
   // subagent: drafts and PR clicks care about which composer is on screen.
   isRouteThread: boolean;
+  /** Shows the project's icon and name before the title, for rows of the flat list. */
+  projectColumn?: boolean | undefined;
   /** The hand-ordered list this row belongs to; the row then shows a handle to reorder it. */
   manualOrderScope?: string | undefined;
   /** That list's thread keys in display order, one per line. */
@@ -2071,6 +2073,21 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                 ) : null}
               </span>
             )}
+            {props.projectColumn ? (
+              <span
+                data-testid="sidebar-thread-project"
+                className="flex w-28 shrink-0 items-center gap-1.5 border-e border-sidebar-border pe-2 text-xs text-sidebar-muted-foreground"
+              >
+                {props.project ? (
+                  <ProjectFavicon
+                    project={props.project}
+                    fallbackProjects={projectIconFallbacks}
+                    className="size-3.5 shrink-0"
+                  />
+                ) : null}
+                <span className="truncate">{props.projectDisplayName}</span>
+              </span>
+            ) : null}
             {outline ? projectFavicon : null}
             {draftIndicator}
             {title}
