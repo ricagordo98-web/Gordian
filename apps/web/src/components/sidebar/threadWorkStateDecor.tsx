@@ -1,4 +1,5 @@
 import { msg, part, plural, useMessages } from "gt-react";
+import { ScrollTextIcon } from "lucide-react";
 import type { ReactNode } from "react";
 
 import { useClientSettings } from "~/hooks/useSettings";
@@ -16,6 +17,8 @@ interface ThreadWorkStateDecor {
   readonly bar: ReactNode;
   /** How long the pull request has waited, once it passes the configured days. */
   readonly staleBadge: ReactNode;
+  /** Marks that hovering the row opens a summary; always shown while the thread needs the user. */
+  readonly summaryIcon: ReactNode;
 }
 
 /** Colors one sidebar thread row by where the thread stands: working, waiting on a PR, done… */
@@ -30,7 +33,8 @@ export function useThreadWorkStateDecor(
   const pulse = useClientSettings((settings) => settings.sidebarWorkingPulse);
   const staleDays = useClientSettings((settings) => settings.sidebarPrStaleDays);
   const nowIso = useNowMinute();
-  if (!tintEnabled) return { surfaceClassName: false, bar: null, staleBadge: null };
+  if (!tintEnabled)
+    return { surfaceClassName: false, bar: null, staleBadge: null, summaryIcon: null };
 
   const waits = state === "waitingPr" || state === "needsYou";
   const idle = waits ? idleDays(thread, Date.parse(nowIso)) : null;
@@ -48,6 +52,17 @@ export function useThreadWorkStateDecor(
           "pointer-events-none absolute inset-y-1.5 start-0 w-[3px] rounded-e-full",
           color.bar,
           state === "working" && pulse && "motion-safe:animate-pulse",
+        )}
+      />
+    ),
+    summaryIcon: (
+      <ScrollTextIcon
+        aria-hidden
+        className={cn(
+          "size-3 shrink-0 text-sidebar-muted-foreground transition-opacity",
+          state === "needsYou"
+            ? "opacity-70"
+            : "opacity-0 group-hover/sidebar-row:opacity-70 group-focus-within/sidebar-row:opacity-70",
         )}
       />
     ),

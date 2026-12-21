@@ -2014,6 +2014,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {draftIndicator}
             {title}
             {workStateDecor.staleBadge}
+            {workStateDecor.summaryIcon}
             {outline ? (
               // The title keeps most of the line: a long machine name truncates first.
               <span className="flex max-w-[40%] min-w-0 items-center gap-1.5">
