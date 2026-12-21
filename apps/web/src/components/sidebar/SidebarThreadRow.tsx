@@ -54,6 +54,7 @@ import {
   CircleDotDashedIcon,
   ClockIcon,
   FolderGit2Icon,
+  GripVerticalIcon,
   GitBranchIcon,
   PinIcon,
   PinOffIcon,
@@ -96,6 +97,12 @@ import { formatRelativeTime, parseTimestampDate } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
+import {
+  endManualDrag,
+  manualDragOver,
+  manualDraggedKey,
+  startManualDrag,
+} from "./threadManualOrder";
 import { SidebarThreadSummaryCard } from "./SidebarThreadSummaryCard";
 import { useThreadWorkStateDecor } from "./threadWorkStateDecor";
 import { textDirection } from "~/textDirection";
@@ -921,6 +928,19 @@ type SidebarThreadRowProps = {
   // Unlike isActive, never true for the ancestor standing in for an open
   // subagent: drafts and PR clicks care about which composer is on screen.
   isRouteThread: boolean;
+  /** The hand-ordered list this row belongs to; the row then shows a handle to reorder it. */
+  manualOrderScope?: string | undefined;
+  /** That list's thread keys in display order, one per line. */
+  manualOrderKeys?: string | undefined;
+  onManualReorder?:
+    | ((
+        scope: string,
+        visibleKeys: readonly string[],
+        movedKey: string,
+        targetKey: string,
+        placeAfter: boolean,
+      ) => void)
+    | undefined;
   // Read at click time; a prop would re-render every row on entering or leaving a thread route.
   readOpensPullRequestsInRightPanel: () => boolean;
   jumpLabel: string | null;
@@ -1310,6 +1330,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     }
   };
 
+  const [manualDropEdge, setManualDropEdge] = useState<"before" | "after" | null>(null);
+  const manualScope = props.manualOrderScope;
   const workStateDecor = useThreadWorkStateDecor(thread, {
     tintBackground: !props.isActive && !isSelected && props.sweepAction === null && !hasUnsentDraft,
   });
@@ -1331,6 +1353,10 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       (status === "preparing" || status === "working") &&
       "opacity-70 transition-opacity hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none",
     workStateDecor.surfaceClassName,
+    manualDropEdge === "before" &&
+      "before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-0.5 before:bg-primary",
+    manualDropEdge === "after" &&
+      "after:absolute after:inset-x-0 after:bottom-0 after:z-10 after:h-0.5 after:bg-primary",
     isFileDragOver && "ring-1 ring-inset ring-primary/70",
     isFileDragOver && !props.isActive && !isSelected && "bg-sidebar-row-hover",
     props.sortable?.isDragging &&
@@ -1985,6 +2011,33 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               onPointerLeave={intentPrefetch.onPointerLeave}
               onPointerDown={intentPrefetch.onPointerDown}
               onDoubleClick={handleDoubleClick}
+              onDragOver={(event) => {
+                if (manualScope === undefined || !manualDragOver(manualScope, threadKey)) return;
+                event.preventDefault();
+                const rect = event.currentTarget.getBoundingClientRect();
+                setManualDropEdge(event.clientY > rect.top + rect.height / 2 ? "after" : "before");
+              }}
+              onDragLeave={() => setManualDropEdge(null)}
+              onDrop={(event) => {
+                const movedKey = manualDraggedKey();
+                if (
+                  manualScope === undefined ||
+                  movedKey === null ||
+                  !manualDragOver(manualScope, threadKey)
+                )
+                  return;
+                event.preventDefault();
+                event.stopPropagation();
+                props.onManualReorder?.(
+                  manualScope,
+                  (props.manualOrderKeys ?? "").split("\n"),
+                  movedKey,
+                  threadKey,
+                  manualDropEdge === "after",
+                );
+                setManualDropEdge(null);
+                endManualDrag();
+              }}
               onKeyDown={handleKeyDown}
               onContextMenu={handleContextMenu}
             />
@@ -2015,6 +2068,25 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {title}
             {workStateDecor.staleBadge}
             {workStateDecor.summaryIcon}
+            {manualScope === undefined ? null : (
+              <span
+                draggable
+                role="presentation"
+                data-testid="sidebar-thread-order-handle"
+                className="flex shrink-0 cursor-grab items-center text-sidebar-muted-foreground opacity-0 group-hover/sidebar-row:opacity-70 group-focus-within/sidebar-row:opacity-70 hover:opacity-100 active:cursor-grabbing"
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => event.stopPropagation()}
+                onDragStart={(event) => {
+                  event.stopPropagation();
+                  event.dataTransfer.effectAllowed = "move";
+                  event.dataTransfer.setData("text/plain", "");
+                  startManualDrag(manualScope, threadKey);
+                }}
+                onDragEnd={endManualDrag}
+              >
+                <GripVerticalIcon aria-hidden className="size-3" />
+              </span>
+            )}
             {outline ? (
               // The title keeps most of the line: a long machine name truncates first.
               <span className="flex max-w-[40%] min-w-0 items-center gap-1.5">

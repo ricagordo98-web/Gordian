@@ -145,7 +145,7 @@ import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerAdvanceToNextThread } from "../advanceToNextThread";
 import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
-import { useClientSettings } from "../hooks/useSettings";
+import { updateClientSettings, useClientSettings } from "../hooks/useSettings";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import {
@@ -303,6 +303,7 @@ import {
   resolveThreadWorkState,
   type ThreadWorkState,
 } from "./sidebar/threadWorkState";
+import { moveInOrder, sortByManualOrder } from "./sidebar/threadManualOrder";
 import { useNeedsYouSound } from "./sidebar/useNeedsYouSound";
 import {
   SidebarDragBoundary,
@@ -608,8 +609,19 @@ function useSidebarThreads(input: {
     clockKey: `${snoozeWakeClock}:${inboxReturnsVersion}`,
   });
 
-  const { pinnedThreads, activeThreads, workingThreads, snoozedThreads, settledThreads } =
-    partition;
+  const {
+    pinnedThreads: partitionPinnedThreads,
+    activeThreads,
+    workingThreads,
+    snoozedThreads,
+    settledThreads,
+  } = partition;
+  const manualThreadOrder = useClientSettings((settings) => settings.sidebarThreadManualOrder);
+  // Folders own their order, so there the hand-made order replaces the saved pin order.
+  const pinnedThreads =
+    folderGroups === null
+      ? partitionPinnedThreads
+      : sortByManualOrder(partitionPinnedThreads, manualThreadOrder["pinned"], threadShellKey);
   // Older settled threads load in pages; the shelf lists them only as far as they are loaded.
   const olderSettledShelf = useOlderSettledShelf({
     scopes: resolveOlderSettledScopes({
@@ -1099,6 +1111,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     },
   });
   const boringSidebarEnabled = useClientSettings((settings) => settings.boringSidebarEnabled);
+  const manualThreadOrder = useClientSettings((settings) => settings.sidebarThreadManualOrder);
   const manualProjectOrder = useClientSettings(
     (settings) => settings.sidebarProjectSortOrder === "manual",
   );
@@ -1361,8 +1374,25 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     draggedProjectKey === null
       ? undefined
       : projectGroups.find((group) => group.projectKey === draggedProjectKey);
+  const reorderManualThreads = useStableCallback(
+    (
+      scope: string,
+      visibleKeys: readonly string[],
+      movedKey: string,
+      targetKey: string,
+      placeAfter: boolean,
+    ) => {
+      const next = moveInOrder(visibleKeys, movedKey, targetKey, placeAfter);
+      if (next === null) return;
+      void updateClientSettings({
+        sidebarThreadManualOrder: { ...manualThreadOrder, [scope]: next },
+      });
+    },
+  );
   const dropProject = useStableCallback((target: SidebarProjectSnapshot) => {
     if (!draggedProject) return;
+    // The first drag turns manual project order on, so the list holds where it was dropped.
+    if (!manualProjectOrder) void updateClientSettings({ sidebarProjectSortOrder: "manual" });
     useUiStateStore
       .getState()
       .reorderProjects(
@@ -4055,6 +4085,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       section: SidebarSection,
                       // The tree row of the project folder this row sits in.
                       folderRow?: string,
+                      // The hand-ordered list the row belongs to, and its keys in display order.
+                      manual?: { readonly scope: string; readonly keys: readonly string[] },
                     ) => {
                       const threadKey = scopedThreadKey(
                         scopeThreadRef(thread.environmentId, thread.id),
@@ -4075,6 +4107,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         <MemoSortableThreadRow
                           key={threadKey}
                           sortableId={threadKey}
+                          manualOrderScope={manual?.scope}
+                          manualOrderKeys={manual?.keys.join("\n")}
+                          onManualReorder={reorderManualThreads}
                           contextDrag={isContextDrag}
                           sortableDisabled={
                             renamingThreadKey === threadKey ||
@@ -4286,7 +4321,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         // Folders draw active rows in their own place below.
                         if (projectFolders !== null && item.section === "active") continue;
                         if (!item.hidden)
-                          items.push(renderThreadRow(threadByKey.get(item.key)!, item.section));
+                          items.push(
+                            renderThreadRow(
+                              threadByKey.get(item.key)!,
+                              item.section,
+                              undefined,
+                              projectFolders !== null && item.section === "pinned"
+                                ? { scope: "pinned", keys: pinnedKeys }
+                                : undefined,
+                            ),
+                          );
                         continue;
                       }
                       if (projectFolders !== null && item.marker === "active-placeholder") {
@@ -4318,7 +4362,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               }))}
                               selectedWorkState={workStateFilter ?? null}
                               onToggleWorkState={toggleWorkStateFilter}
-                              onDragProject={manualProjectOrder ? setDraggedProjectKey : undefined}
+                              onDragProject={setDraggedProjectKey}
                               draggedProject={draggedProject}
                               onDropProject={dropProject}
                               onToggle={toggleProjectFolder}
@@ -4335,8 +4379,18 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                                   count={workState.threads.length}
                                 />,
                               );
-                            for (const thread of workState.threads) {
-                              items.push(renderThreadRow(thread, "active", folderRow));
+                            const manualScope = `${folder.group.projectKey}:${workState.state}`;
+                            const ordered = sortByManualOrder(
+                              workState.threads,
+                              manualThreadOrder[manualScope],
+                              threadShellKey,
+                            );
+                            const manual = {
+                              scope: manualScope,
+                              keys: ordered.map(threadShellKey),
+                            };
+                            for (const thread of ordered) {
+                              items.push(renderThreadRow(thread, "active", folderRow, manual));
                             }
                           }
                           if (showMore || folder.canShowLess) {

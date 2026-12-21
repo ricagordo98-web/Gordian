@@ -608,6 +608,10 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarThreadGroupTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   sidebarWorkStateTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   sidebarNeedsYouSound: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  // Hand-made thread order per list: "pinned", or "<project>:<work state>" inside a project folder.
+  sidebarThreadManualOrder: Schema.Record(Schema.String, Schema.Array(Schema.String)).pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ),
   sidebarWorkingPulse: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   // Days a thread may wait on its pull request before the row calls it out; 0 turns it off.
   sidebarPrStaleDays: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(3))),
