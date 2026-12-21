@@ -4384,6 +4384,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               projectFolders !== null && item.section === "pinned"
                                 ? { scope: "pinned", keys: pinnedKeys }
                                 : undefined,
+                              flatWorkStateGroups !== null && item.section === "pinned",
                             ),
                           );
                         continue;
