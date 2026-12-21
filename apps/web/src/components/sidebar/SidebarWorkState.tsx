@@ -1,4 +1,5 @@
-import { msg, useMessages } from "gt-react";
+import { FileTextIcon } from "lucide-react";
+import { msg, useGT, useMessages } from "gt-react";
 import type { KeyboardEvent, MouseEvent } from "react";
 
 import { cn } from "~/lib/utils";
@@ -146,8 +147,10 @@ export function SidebarTodayStrip(props: {
   readonly counts: ReadonlyArray<{ readonly state: ThreadWorkState; readonly count: number }>;
   readonly selected: TodayFilter | null;
   readonly onSelect: (filter: TodayFilter | null) => void;
+  readonly onOpenReport?: (() => void) | undefined;
 }) {
   const m = useMessages();
+  const gt = useGT();
   if (props.counts.length === 0) return null;
   const todo = props.counts
     .filter(({ state }) => TODO_STATES.has(state))
@@ -180,6 +183,17 @@ export function SidebarTodayStrip(props: {
           onPress={() => toggle(state)}
         />
       ))}
+      {props.onOpenReport ? (
+        <button
+          type="button"
+          aria-label={gt`Daily report`}
+          onClick={props.onOpenReport}
+          className="ms-auto inline-flex cursor-pointer items-center gap-1 rounded px-1 text-sidebar-muted-foreground outline-none hover:bg-sidebar-row-hover hover:text-sidebar-foreground focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+        >
+          <FileTextIcon aria-hidden className="size-3" />
+          {gt`Report`}
+        </button>
+      ) : null}
     </div>
   );
 }

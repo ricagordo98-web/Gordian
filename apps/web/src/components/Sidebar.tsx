@@ -377,6 +377,8 @@ export const sidebarProviderEntriesAtom = Atom.make((get) => {
 
 // Most sidebar renders, such as each environment's reconnect, leave a row's props unchanged.
 import { useCloseThreadStore } from "../closeThreadStore";
+import { useDailyReportStore } from "../dailyReportStore";
+import { DailyReportDialog } from "./sidebar/DailyReportDialog";
 import { SidebarProjectFilter, type ProjectFilterEntry } from "./sidebar/SidebarProjectFilter";
 import type { ProjectFaviconProject } from "./ProjectFavicon";
 
@@ -3800,6 +3802,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     openCommandPalette({ open: "new-thread-in" });
   };
 
+  const getReportThreads = () =>
+    searchableThreads
+      .filter((thread) => thread.archivedAt === null)
+      .map((thread) => ({
+        ...thread,
+        projectName:
+          projectDisplayNameByKey.get(`${thread.environmentId}:${thread.projectId}`) ??
+          projectByKey.get(`${thread.environmentId}:${thread.projectId}`)?.title ??
+          "",
+      }));
   const flatProjectEntries: ProjectFilterEntry[] = [];
   if (flatWorkStateGroups !== null) {
     const counts = new Map<string, number>();
@@ -3902,11 +3914,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               activeSearchResultIndex={activeSearchResultIndex}
               onClearSearch={clearThreadSearch}
             />
+            <DailyReportDialog getThreads={getReportThreads} />
             {isSearchingThreads ? null : (
               <SidebarTodayStrip
                 counts={todayCounts}
                 selected={todayFilter}
                 onSelect={setTodayFilter}
+                onOpenReport={() => useDailyReportStore.getState().setOpen(true)}
               />
             )}
             {isSearchingThreads || flatWorkStateGroups === null ? null : (
