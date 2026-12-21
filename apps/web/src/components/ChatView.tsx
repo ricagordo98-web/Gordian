@@ -4924,14 +4924,16 @@ export default function ChatView(props: ChatViewProps) {
         </ChatRightPanel>
       ) : null}
 
-      <SkillsLauncherDialog
-        skills={launchableSkills}
-        disabledReason={
-          sideChatDisabledReason ??
-          (sideChat.available ? null : gt`Open a thread to run a skill beside it.`)
-        }
-        onLaunch={launchSkillStable}
-      />
+      {!embedded && !poppedOut ? (
+        <SkillsLauncherDialog
+          skills={launchableSkills}
+          disabledReason={
+            sideChatDisabledReason ??
+            (sideChat.available ? null : gt`Open a thread to run a skill beside it.`)
+          }
+          onLaunch={launchSkillStable}
+        />
+      ) : null}
 
       <RevertConfirmHost
         threadKey={routeThreadKey}
