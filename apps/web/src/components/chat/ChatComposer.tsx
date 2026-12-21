@@ -269,6 +269,7 @@ import {
 } from "./ComposerCommandMenu";
 import {
   ComposerAttachButton,
+  ComposerSkillsButton,
   ComposerAttachInput,
   ComposerAttachmentFileList,
   ComposerAttachmentMediaRow,
@@ -4793,6 +4794,10 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
         onPickFolder={canPickLocalFolder ? pickComposerFolderStable : undefined}
       />
     ) : null;
+  const composerSkillsButton =
+    showComposerAttachAction && !speechInput.freezesEditor ? (
+      <ComposerSkillsButton onClick={() => insertComposerTextAtEndStable("$")} />
+    ) : null;
   // Resolved outside the footer's JSX: inline, the prompt becomes a dependency of the whole footer and every typed character rebuilds it.
   const alternateSendShortcutLabel = shortcutLabelForCommand(
     keybindings,
@@ -5272,6 +5277,7 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
                 )}
               >
                 {composerAttachButton ? <div className="me-2">{composerAttachButton}</div> : null}
+                {composerSkillsButton ? <div className="me-2">{composerSkillsButton}</div> : null}
                 {keys.length > 0 ? (
                   <Button
                     type="button"

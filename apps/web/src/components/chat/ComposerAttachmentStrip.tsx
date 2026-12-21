@@ -15,6 +15,7 @@ import {
   FolderIcon,
   ImageIcon,
   PaperclipIcon,
+  ZapIcon,
   PlayIcon,
   XIcon,
 } from "lucide-react";
@@ -843,6 +844,27 @@ export function ComposerAttachInput({
         onPickFiles(files);
       }}
     />
+  );
+}
+
+export function ComposerSkillsButton({ onClick }: { readonly onClick: () => void }) {
+  const gt = useGT();
+  return (
+    <SharedTooltipTrigger
+      render={
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon-sm"
+          onPointerDown={(event) => event.preventDefault()}
+          onClick={onClick}
+          aria-label={gt`Skills`}
+        />
+      }
+      label={gt`Skills`}
+    >
+      <ZapIcon />
+    </SharedTooltipTrigger>
   );
 }
 
