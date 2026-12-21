@@ -1445,7 +1445,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       className={cn(
         "min-w-0 text-start text-sm transition-opacity motion-reduce:transition-none",
         sidebarRowItemFlexClassName({ id: "title", form: null, key: "title" }, titleStretches),
-        shouldRecede ? "font-normal" : "font-medium",
+        shouldRecede ? "font-normal" : props.projectColumn ? "font-semibold" : "font-medium",
         isRegeneratingTitle
           ? "relative truncate text-muted-foreground"
           : variant !== "slim"
@@ -2011,7 +2011,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                 outline && skipOffscreenClassName,
                 multiline
                   ? "flex flex-col justify-center px-2.5 py-1.5"
-                  : "flex h-9 items-center gap-2.5 px-2.5",
+                  : cn("flex items-center gap-2.5 px-2.5", props.projectColumn ? "h-10" : "h-9"),
                 // Lines titles up with the folder name, past its chevron and icon.
                 outline ? "ps-3" : inFolder && (props.projectColumn ? "ps-3" : "ps-9"),
               )}
@@ -2076,7 +2076,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {props.projectColumn ? (
               <span
                 data-testid="sidebar-thread-project"
-                className="flex w-28 shrink-0 items-center gap-1.5 border-e border-sidebar-border pe-2 text-xs text-sidebar-muted-foreground"
+                className="flex w-24 shrink-0 items-center gap-1.5 border-e border-sidebar-border pe-2 text-xs text-sidebar-muted-foreground opacity-70"
               >
                 {props.project ? (
                   <ProjectFavicon

@@ -117,7 +117,7 @@ function readWindowFullscreen(): boolean {
   return windowFullscreenSnapshot;
 }
 
-const GORDIAN_SIDEBAR_MIN_WIDTH = 19 * 16;
+const GORDIAN_SIDEBAR_MIN_WIDTH = 20 * 16;
 
 function readInitialThreadSidebarWidth(look: "original" | "gordian"): number {
   try {
