@@ -463,7 +463,7 @@ export const ChatHeader = memo(function ChatHeader({
               type="button"
               aria-label={gt`Skills`}
               onClick={() => useSkillsLauncherStore.getState().setOpen(true)}
-              className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+              className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [-webkit-app-region:no-drag]"
             />
           }
           label={gt`Skills`}

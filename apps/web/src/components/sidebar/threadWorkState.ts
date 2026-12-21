@@ -28,6 +28,7 @@ type WorkStateThread = Parameters<typeof resolveThreadListStatus>[0] &
   Pick<EnvironmentThreadShell, "pullRequests"> & {
     readonly title?: string;
     readonly settledAt?: string | null;
+    readonly settledOverride?: "settled" | "active" | null;
     readonly updatedAt?: string;
     readonly latestRun?: {
       readonly completedAt: string | null;
@@ -49,7 +50,7 @@ function hasOpenPullRequest(thread: Pick<EnvironmentThreadShell, "pullRequests">
 }
 
 export function resolveThreadWorkState(thread: WorkStateThread): ThreadWorkState {
-  if (thread.settledAt != null) return "done";
+  if (thread.settledOverride === "settled" || thread.settledAt != null) return "done";
   const status = resolveThreadListStatus(thread);
   if (NEEDS_YOU.has(status)) return "needsYou";
   if (STOPPED.has(status)) return "stopped";
