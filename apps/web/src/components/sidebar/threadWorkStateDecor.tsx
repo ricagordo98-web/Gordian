@@ -32,6 +32,8 @@ export function useThreadWorkStateDecor(
     readonly tintBackground: boolean;
     readonly dimWhenIdle: boolean;
     readonly selected: boolean;
+    /** Also washes the selected row in the state color; only the flat Gordian list uses it. */
+    readonly glow?: boolean;
   },
 ): ThreadWorkStateDecor {
   const m = useMessages();
@@ -80,7 +82,7 @@ export function useThreadWorkStateDecor(
         className={cn(
           "pointer-events-none absolute inset-0 z-10 rounded-md ring-2 ring-inset",
           color.ring,
-          color.surface,
+          options.glow && color.surface,
         )}
       />
     ) : null,

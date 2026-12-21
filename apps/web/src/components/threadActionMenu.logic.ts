@@ -10,6 +10,7 @@ export type ThreadActionMenuId =
   | "new-thread-on-branch"
   | "turn-into-project"
   | "project-settings"
+  | "close-thread"
   | "pin"
   | "unpin"
   | "settle"
@@ -155,6 +156,8 @@ export type SidebarThreadMenuState = Omit<
   readonly supports: Omit<ThreadActionMenuState["supports"], "autoSettleOptOut">;
   /** The thread's project has a settings page to open. */
   readonly canEditProject?: boolean;
+  /** The open thread has a pull request in flight that the PR skill can close out. */
+  readonly canCloseThread?: boolean;
   /** Delete asks first only while the confirm setting is on, so only then does it read Delete…. */
   readonly confirmsDelete: boolean;
 };
@@ -467,8 +470,12 @@ export function buildSidebarThreadMenuItems(
   const project: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = state.canEditProject
     ? [{ id: "project-settings", label: resolve(msg("Edit project…")) }]
     : [];
+  const close: ReadonlyArray<ContextMenuItem<ThreadActionMenuId>> = state.canCloseThread
+    ? [{ id: "close-thread", label: resolve(msg("Close thread…")) }]
+    : [];
   const groupedItems = joinMenuGroups([
     project,
+    close,
     status,
     [
       {

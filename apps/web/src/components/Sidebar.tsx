@@ -305,6 +305,7 @@ import {
 } from "./sidebar/SidebarWorkState";
 import {
   groupThreadsByWorkState,
+  hasPrTitleSuffix,
   resolveThreadWorkState,
   sortByUrgency,
   type ThreadWorkState,
@@ -376,6 +377,7 @@ export const sidebarProviderEntriesAtom = Atom.make((get) => {
 }).pipe(Atom.withLabel("sidebar-provider-entries"));
 
 // Most sidebar renders, such as each environment's reconnect, leave a row's props unchanged.
+import { useCloseThreadStore } from "../closeThreadStore";
 import { SidebarProjectFilter, type ProjectFilterEntry } from "./sidebar/SidebarProjectFilter";
 import type { ProjectFaviconProject } from "./ProjectFavicon";
 
@@ -3451,6 +3453,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 canTurnIntoProject: canTurnThreadIntoProject(threadRef),
                 canRename: !fromSearch,
                 canEditProject: threadProjectGroup !== undefined,
+                canCloseThread: threadKey === routeThreadKey && hasPrTitleSuffix(thread.title),
                 // With Labs off, an open window still offers its way back.
                 canPopout: threadPopoutsSupported && (threadPopoutWindowsEnabled || wasPoppedOut),
                 isPoppedOut: wasPoppedOut,
@@ -3494,6 +3497,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
           return;
         }
         switch (clicked.value) {
+          case "close-thread":
+            useCloseThreadStore.getState().setOpen(true);
+            return;
           case "project-settings":
             if (threadProjectGroup)
               openProjectSettings(threadProjectGroup, {

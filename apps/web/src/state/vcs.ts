@@ -33,8 +33,8 @@ export const chatGitStatusAtom = Atom.family((status: ReturnType<typeof vcsEnvir
   Atom.map(status, (result) => {
     const data = AsyncResult.getOrElse(result, () => null);
     if (data === null) return null;
-    const { isRepo, refName, headSha, hasWorkingTreeChanges, pr, aheadCount } = data;
-    return { isRepo, refName, headSha, hasWorkingTreeChanges, pr, aheadCount };
+    const { isRepo, refName, headSha, hasWorkingTreeChanges, pr, aheadCount, hasUpstream } = data;
+    return { isRepo, refName, headSha, hasWorkingTreeChanges, pr, aheadCount, hasUpstream };
   }).pipe(Atom.withEquality(Equal.equals)),
 );
 export const NO_CHAT_GIT_STATUS_ATOM: ReturnType<typeof chatGitStatusAtom> = Atom.make(null);

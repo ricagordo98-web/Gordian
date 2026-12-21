@@ -4950,6 +4950,7 @@ export default function ChatView(props: ChatViewProps) {
           running={isWorking}
           hasUncommittedChanges={gitStatusQuery.data?.hasWorkingTreeChanges === true}
           unpushedCommits={gitStatusQuery.data?.aheadCount ?? 0}
+          neverPushed={gitStatusQuery.data?.hasUpstream === false}
           onConfirm={closeThreadStable}
         />
       ) : null}
