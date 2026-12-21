@@ -21,16 +21,19 @@ function DailyReportBody({ getThreads }: DailyReportDialogProps) {
   const [opened] = useState(() => {
     const now = new Date();
     const key = todayKey(now);
-    return {
-      key,
-      text: saved.date === key ? saved.text : buildDailyReport(getThreads(), now),
-    };
+    const edited = saved.date === key;
+    const generated = buildDailyReport(getThreads(), now);
+    return { key, generated, edited, text: edited ? saved.text : generated };
   });
   const key = opened.key;
   const [text, setText] = useState(opened.text);
-  const { copyToClipboard, isCopied } = useCopyToClipboard();
+  const [generated, setGenerated] = useState(opened.generated);
+  // Only what the user changed is kept; an untouched report is rebuilt the next time it opens.
   const save = (value: string) =>
-    void updateClientSettings({ sidebarDailyReport: { date: key, text: value } });
+    void updateClientSettings({
+      sidebarDailyReport: value === generated ? { date: "", text: "" } : { date: key, text: value },
+    });
+  const { copyToClipboard, isCopied } = useCopyToClipboard();
 
   return (
     <div className="flex flex-col gap-3">
@@ -55,12 +58,16 @@ function DailyReportBody({ getThreads }: DailyReportDialogProps) {
           onClick={() => {
             const fresh = buildDailyReport(getThreads(), new Date());
             setText(fresh);
-            save(fresh);
+            setGenerated(fresh);
+            void updateClientSettings({ sidebarDailyReport: { date: "", text: "" } });
           }}
         >
           <RotateCcwIcon aria-hidden className="size-3.5" />
           {gt`Start over`}
         </Button>
+        {opened.edited ? (
+          <span className="text-xs text-muted-foreground">{gt`Edited earlier today`}</span>
+        ) : null}
         <Button
           size="sm"
           onClick={() => {

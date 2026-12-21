@@ -21,18 +21,31 @@ function startOfDayMs(now: Date): number {
 }
 
 function lastActivityMs(thread: ReportThread): number | null {
-  const iso =
-    thread.latestRun?.completedAt ??
-    thread.latestRun?.startedAt ??
-    thread.latestUserMessageAt ??
-    null;
-  const ms = Date.parse(iso ?? "");
-  return Number.isNaN(ms) ? null : ms;
+  const times = [
+    thread.latestRun?.completedAt,
+    thread.latestRun?.startedAt,
+    thread.latestUserMessageAt,
+    thread.settledAt,
+  ]
+    .map((iso) => Date.parse(iso ?? ""))
+    .filter((ms) => !Number.isNaN(ms));
+  return times.length === 0 ? null : Math.max(...times);
+}
+
+/** Titles read "<Project> - <topic>", and the report already groups by project. */
+function withoutProjectPrefix(title: string, projectName: string): string {
+  const prefix = `${projectName} - `;
+  return projectName !== "" && title.toLowerCase().startsWith(prefix.toLowerCase())
+    ? title.slice(prefix.length)
+    : title;
 }
 
 function describe(thread: ReportThread): string {
   const state = resolveThreadWorkState(thread);
-  const title = thread.title.replace(PR_NUMBER, "").trim();
+  const title = withoutProjectPrefix(
+    thread.title.replace(PR_NUMBER, "").trim(),
+    thread.projectName,
+  );
   if (state !== "waitingPr") return `${title} (${STATUS_TEXT[state]})`;
   const number = hasPrTitleSuffix(thread.title) ? PR_NUMBER.exec(thread.title)?.[1] : undefined;
   return `${title} (${number ? `PR ${number} em revisão` : "PR em revisão"})`;
@@ -45,9 +58,10 @@ export function buildDailyReport(threads: readonly ReportThread[], now: Date): s
   for (const thread of threads) {
     const activity = lastActivityMs(thread);
     if (activity === null || activity < since) continue;
-    const lines = byProject.get(thread.projectName) ?? [];
+    const project = thread.projectName === "" ? "Sem projeto" : thread.projectName;
+    const lines = byProject.get(project) ?? [];
     lines.push(`- ${describe(thread)}`);
-    byProject.set(thread.projectName, lines);
+    byProject.set(project, lines);
   }
   const date = now.toLocaleDateString("pt-PT", {
     day: "2-digit",
