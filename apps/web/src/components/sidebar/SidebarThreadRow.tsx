@@ -97,6 +97,8 @@ import { formatRelativeTime, parseTimestampDate } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
+import { useClientSettings } from "~/hooks/useSettings";
+import { resolveThreadWorkState } from "./threadWorkState";
 import {
   endManualDrag,
   manualDragOver,
@@ -1330,6 +1332,9 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     }
   };
 
+  const settleHint =
+    useClientSettings((settings) => settings.sidebarPrWaitedThreads.includes(threadKey)) &&
+    resolveThreadWorkState(thread) === "standby";
   const [manualDropEdge, setManualDropEdge] = useState<"before" | "after" | null>(null);
   const manualScope = props.manualOrderScope;
   const workStateDecor = useThreadWorkStateDecor(thread, {
@@ -2067,7 +2072,27 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {outline ? projectFavicon : null}
             {draftIndicator}
             {title}
-            {workStateDecor.actionBadge}
+            {settleHint ? (
+              <span
+                role="button"
+                tabIndex={0}
+                data-testid="sidebar-settle-hint"
+                className="shrink-0 cursor-pointer rounded px-1 text-3xs font-semibold text-diff-addition-foreground hover:bg-sidebar-row-hover"
+                onPointerDown={(event) => event.stopPropagation()}
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onSettle(threadRef);
+                }}
+                onKeyDown={(event) => {
+                  if (event.key !== "Enter" && event.key !== " ") return;
+                  event.preventDefault();
+                  event.stopPropagation();
+                  onSettle(threadRef);
+                }}
+              >
+                {gt`Settle?`}
+              </span>
+            ) : null}
             {workStateDecor.staleBadge}
             {workStateDecor.summaryIcon}
             {manualScope === undefined ? null : (

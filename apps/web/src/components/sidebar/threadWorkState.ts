@@ -93,34 +93,6 @@ export function sortByUrgency<T extends WorkStateThread>(
   );
 }
 
-export type NextAction =
-  | { readonly kind: "approve" | "answer" | "reviewPlan" | "respond" | "fix" | "waitForLimit" }
-  | { readonly kind: "reviewPr"; readonly number: string | null };
-
-const PR_NUMBER_IN_TITLE = /\(PR\s*#?(\d+)\)\s*$/i;
-
-/** What the user has to do next for this thread, when it is waiting on them. */
-export function resolveNextAction(thread: WorkStateThread): NextAction | null {
-  switch (resolveThreadListStatus(thread)) {
-    case "approval":
-      return { kind: "approve" };
-    case "input":
-      return { kind: "answer" };
-    case "action":
-      return { kind: "reviewPlan" };
-    case "request":
-      return { kind: "respond" };
-    case "failed":
-      return { kind: "fix" };
-    case "limited":
-      return { kind: "waitForLimit" };
-    default:
-      return resolveThreadWorkState(thread) === "waitingPr"
-        ? { kind: "reviewPr", number: PR_NUMBER_IN_TITLE.exec(thread.title ?? "")?.[1] ?? null }
-        : null;
-  }
-}
-
 export interface ThreadWorkStateGroup<T> {
   readonly state: ThreadWorkState;
   readonly threads: readonly T[];

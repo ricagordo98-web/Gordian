@@ -311,6 +311,7 @@ import {
 } from "./sidebar/threadWorkState";
 import { moveInOrder, sortByManualOrder } from "./sidebar/threadManualOrder";
 import { useNeedsYouSound } from "./sidebar/useNeedsYouSound";
+import { usePrWaitMemory } from "./sidebar/usePrWaitMemory";
 import {
   SidebarDragBoundary,
   SidebarSectionHeader,
@@ -3627,6 +3628,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   );
 
   useNeedsYouSound(threadByKey);
+  usePrWaitMemory(threadByKey);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
   useEffect(() => {

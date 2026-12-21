@@ -21777,6 +21777,7 @@
       }
     ]
   ],
+  "81f7030ab4c7b0b2": "Settle?",
   "2e39e8c8279662d7": "Réveiller le fil maintenant",
   "a8f30f631e2b010e": "En attente de synchronisation avec son environnement",
   "374dac09151d4578": "En attente",
@@ -21915,15 +21916,6 @@
   "4a4a468030381ec0": "Standby",
   "58ad5ae8d79b4b57": "Done",
   "681485e17822282c": "To do",
-  "7f548729113dae3d": "Approve",
-  "0d6039094cc04789": "Answer",
-  "f16b44c04e251fed": "Review plan",
-  "63ae3555f4d3c7af": "Respond",
-  "db9e05cae9a62961": "Fix",
-  "8cbb7cb81d39dfd2": "Limit reached",
-  "1b6ad5c955854c0c": "PR merged",
-  "cde48a460be2585e": "Review PR",
-  "4ddc690d76942816": ["Review PR ", ["_gt_1"]],
   "8059b6d950f86381": [
     [
       "count",

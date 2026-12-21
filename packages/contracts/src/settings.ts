@@ -612,6 +612,10 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarThreadManualOrder: Schema.Record(Schema.String, Schema.Array(Schema.String)).pipe(
     Schema.withDecodingDefault(Effect.succeed({})),
   ),
+  // Threads that waited on a pull request through its "(PR n)" title suffix, so one that lost it can offer to settle.
+  sidebarPrWaitedThreads: Schema.Array(Schema.String).pipe(
+    Schema.withDecodingDefault(Effect.succeed([])),
+  ),
   sidebarWorkingPulse: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   // Days a thread may wait on its pull request before the row calls it out; 0 turns it off.
   sidebarPrStaleDays: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(3))),
