@@ -1,6 +1,11 @@
 import { describe, expect, it } from "vite-plus/test";
 
-import { groupThreadsByWorkState, resolveThreadWorkState } from "./threadWorkState";
+import {
+  groupThreadsByWorkState,
+  hasPrTitleSuffix,
+  idleDays,
+  resolveThreadWorkState,
+} from "./threadWorkState";
 
 type Input = Parameters<typeof resolveThreadWorkState>[0];
 
@@ -64,5 +69,36 @@ describe("groupThreadsByWorkState", () => {
 
     expect(groups.map((group) => group.state)).toEqual(["needsYou", "waitingPr", "standby"]);
     expect(groups[2]?.threads).toEqual([standbyFirst, standbySecond]);
+  });
+});
+
+describe("pull request title suffix", () => {
+  it("waits on a PR while the title carries its number", () => {
+    expect(resolveThreadWorkState(thread({ title: "GPP - Batch signing (PR 312)" }))).toBe(
+      "waitingPr",
+    );
+  });
+
+  it("leaves the wait once the suffix is gone", () => {
+    expect(resolveThreadWorkState(thread({ title: "GPP - Batch signing" }))).toBe("standby");
+  });
+
+  it("only reads the suffix at the end of the title", () => {
+    expect(hasPrTitleSuffix("Fix (PR 12) rebase")).toBe(false);
+    expect(hasPrTitleSuffix("Fix rebase (PR #12) ")).toBe(true);
+  });
+});
+
+describe("done and idle time", () => {
+  it("calls a settled thread done even with a PR title", () => {
+    expect(
+      resolveThreadWorkState(thread({ settledAt: "2026-12-01T00:00:00Z", title: "X (PR 1)" })),
+    ).toBe("done");
+  });
+
+  it("counts whole days since the last activity", () => {
+    const now = Date.parse("2026-12-21T12:00:00Z");
+    expect(idleDays({ updatedAt: "2026-12-18T11:00:00Z" }, now)).toBe(3);
+    expect(idleDays({}, now)).toBeNull();
   });
 });

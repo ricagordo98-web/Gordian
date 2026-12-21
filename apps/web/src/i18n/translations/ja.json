@@ -16762,6 +16762,8 @@
   "ce10c93218c1a0df": "スレッドグループとそのスレッドをグループのアイコンの色で色付けします。",
   "76d55f86413808ad": "グループの色を背景に表示",
   "0fe6e693462795bc": "ベータ スレッド グループ 色付け 色 背景 ハイライト サイドバー tint colour background",
+  "6b4645370ae7ffdf": "Thread state colors",
+  "660ca0eba27a5291": "thread state colour color working waiting pr standby done needs you background tint pulse stale days sidebar",
   "53d1365efb943e75": "スレッドをゲストと共有します。ゲストはブラウザーでライブで閲覧し、あなたが承認したメッセージを送信できます。ゲストリンクを使うには T3 Connect にサインインしてください。",
   "8d64869059ad6f90": "ゲストリンク",
   "1c1929d5704758d3": "リンクされた環境",
@@ -20175,6 +20177,12 @@
   ],
   "625f25278bc683ba": "選択した環境 (利用不可)",
   "e69e34d4f44d4136": "組み込み",
+  "d5624219401c4116": "Color each thread row by its state: needs you, working, waiting on a pull request, standby or done.",
+  "66fc2d099a3aecb2": "Reset thread state colors to default",
+  "63572f5fd6794951": "Pulse the edge of working threads",
+  "97804f8e0ff1feff": "Pulse working threads",
+  "ae92d7b76a16c420": "Call out a pull request waiting for this many days (0 is off)",
+  "e74c38fe65aca47f": "Days before a waiting pull request is called out",
   "cddc988a3dec56bf": "ベースブランチが追跡しているリモートブランチの最新コミットを使用します (名前が異なる場合も含む)。それ以外の場合は origin 上の同名ブランチを使用します。そのリモートブランチがない場合はローカルブランチを使用します。",
   "16c4d5f3c37666d0": "「新しいワークツリーをリモートから開始」をデフォルトにリセット",
   "d013fecdabd3c75f": "デフォルトで新しいワークツリーをリモートから開始",
@@ -20856,6 +20864,17 @@
   "dbbf9f4ebf24d42c": "Working",
   "2c42bc82296a1f30": "Waiting on PR",
   "4a4a468030381ec0": "Standby",
+  "58ad5ae8d79b4b57": "Done",
+  "8059b6d950f86381": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Waiting ", ["count"], " day"],
+        "other": ["Waiting ", ["count"], " days"]
+      }
+    ]
+  ],
   "821971868f879a60": "update Gordian on that machine",
   "bd552766bcbbe3b3": "デスクトップアプリ",
   "d34613bf880c6c24": "更新する項目はありません",

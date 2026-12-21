@@ -606,6 +606,14 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarRowLayoutSetAt: Schema.String.pipe(Schema.withDecodingDefault(Effect.succeed(""))),
   sidebarWorkingShelfEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   sidebarThreadGroupTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
+  sidebarWorkStateTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  sidebarWorkingPulse: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  // Days a thread may wait on its pull request before the row calls it out; 0 turns it off.
+  sidebarPrStaleDays: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(3))),
+  // Sparse color overrides per work state; missing states use the client's default color.
+  sidebarWorkStateColors: Schema.Record(Schema.String, Schema.String).pipe(
+    Schema.withDecodingDefault(Effect.succeed({})),
+  ),
   sidebarProjectGroupingMode: SidebarProjectGroupingMode.pipe(
     Schema.withDecodingDefault(Effect.succeed(DEFAULT_SIDEBAR_PROJECT_GROUPING_MODE)),
   ),

@@ -5,7 +5,7 @@ import {
 } from "@t3tools/client-runtime/state/thread-status";
 
 /** Where a thread stands for its owner, in the order the sidebar lists the groups. */
-export const THREAD_WORK_STATES = ["needsYou", "working", "waitingPr", "standby"] as const;
+export const THREAD_WORK_STATES = ["needsYou", "working", "waitingPr", "standby", "done"] as const;
 export type ThreadWorkState = (typeof THREAD_WORK_STATES)[number];
 
 const NEEDS_YOU: ReadonlySet<ThreadListStatus> = new Set([
@@ -19,7 +19,18 @@ const NEEDS_YOU: ReadonlySet<ThreadListStatus> = new Set([
 const WORKING: ReadonlySet<ThreadListStatus> = new Set(["preparing", "working"]);
 
 type WorkStateThread = Parameters<typeof resolveThreadListStatus>[0] &
-  Pick<EnvironmentThreadShell, "pullRequests">;
+  Pick<EnvironmentThreadShell, "pullRequests"> & {
+    readonly title?: string;
+    readonly settledAt?: string | null;
+    readonly updatedAt?: string;
+  };
+
+/** The `(PR 312)` suffix a thread title carries while its pull request is open. */
+const PR_TITLE_SUFFIX = /\(PR\s*#?\d+\)\s*$/i;
+
+export function hasPrTitleSuffix(title: string | undefined): boolean {
+  return title !== undefined && PR_TITLE_SUFFIX.test(title);
+}
 
 /** An open pull request, or a linked one whose state is not known yet. */
 function hasOpenPullRequest(thread: Pick<EnvironmentThreadShell, "pullRequests">) {
@@ -29,10 +40,17 @@ function hasOpenPullRequest(thread: Pick<EnvironmentThreadShell, "pullRequests">
 }
 
 export function resolveThreadWorkState(thread: WorkStateThread): ThreadWorkState {
+  if (thread.settledAt != null) return "done";
   const status = resolveThreadListStatus(thread);
   if (NEEDS_YOU.has(status)) return "needsYou";
   if (WORKING.has(status)) return "working";
-  return hasOpenPullRequest(thread) ? "waitingPr" : "standby";
+  return hasOpenPullRequest(thread) || hasPrTitleSuffix(thread.title) ? "waitingPr" : "standby";
+}
+
+/** Whole days since the thread last moved, or null when its last activity is unknown. */
+export function idleDays(thread: Pick<WorkStateThread, "updatedAt">, nowMs: number): number | null {
+  const updatedMs = Date.parse(thread.updatedAt ?? "");
+  return Number.isNaN(updatedMs) ? null : Math.max(0, Math.floor((nowMs - updatedMs) / 86_400_000));
 }
 
 export interface ThreadWorkStateGroup<T> {

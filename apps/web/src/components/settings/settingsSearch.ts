@@ -584,6 +584,16 @@ const SETTINGS_SEARCH_ITEMS = [
     searchTerms: [msg("beta thread group tint colour background highlight sidebar")],
   },
   {
+    id: "work-state-colors",
+    title: msg("Thread state colors"),
+    to: "/settings/labs",
+    searchTerms: [
+      msg(
+        "thread state colour color working waiting pr standby done needs you background tint pulse stale days sidebar",
+      ),
+    ],
+  },
+  {
     id: "boring-sidebar-multiline",
     title: msg("Two-line folder rows"),
     to: "/settings/labs",

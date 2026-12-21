@@ -54,6 +54,8 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
   collapsed: boolean;
   hiddenThreads: readonly EnvironmentThreadShell[];
   workStateCounts?: ReadonlyArray<{ readonly state: ThreadWorkState; readonly count: number }>;
+  selectedWorkState?: ThreadWorkState | null;
+  onToggleWorkState?: (projectKey: string, state: ThreadWorkState) => void;
   onDragProject: ((key: string | null) => void) | undefined;
   draggedProject: SidebarProjectSnapshot | undefined;
   onDropProject: (group: SidebarProjectSnapshot) => void;
@@ -166,7 +168,15 @@ export const SidebarProjectFolderHeader = memo(function SidebarProjectFolderHead
         >
           {group.displayName}
         </SharedTooltipTrigger>
-        <SidebarWorkStateSummary counts={props.workStateCounts ?? []} />
+        <SidebarWorkStateSummary
+          counts={props.workStateCounts ?? []}
+          selected={props.selectedWorkState ?? null}
+          onToggle={
+            props.onToggleWorkState
+              ? (state) => props.onToggleWorkState?.(props.group.projectKey, state)
+              : undefined
+          }
+        />
         {group.pinned ? (
           <PinIcon
             aria-label={gt`Pinned`}

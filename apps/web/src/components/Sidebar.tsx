@@ -297,7 +297,7 @@ import {
   sidebarFolderRowId,
 } from "./sidebar/SidebarProjectFolderHeader";
 import { SidebarWorkStateHeader } from "./sidebar/SidebarWorkState";
-import { groupThreadsByWorkState } from "./sidebar/threadWorkState";
+import { groupThreadsByWorkState, type ThreadWorkState } from "./sidebar/threadWorkState";
 import {
   SidebarDragBoundary,
   SidebarSectionHeader,
@@ -1131,6 +1131,17 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const threadSearchInputRef = useRef<HTMLInputElement>(null);
   const clearSearchHistoryRef = useRef<HTMLButtonElement>(null);
   const [searchFocused, setSearchFocused] = useState(false);
+  const [workStateFilters, setWorkStateFilters] = useState<ReadonlyMap<string, ThreadWorkState>>(
+    () => new Map(),
+  );
+  const toggleWorkStateFilter = (projectKey: string, state: ThreadWorkState) => {
+    setWorkStateFilters((current) => {
+      const next = new Map(current);
+      if (current.get(projectKey) === state) next.delete(projectKey);
+      else next.set(projectKey, state);
+      return next;
+    });
+  };
   const [threadSearchQuery, setThreadSearchQuery] = useState("");
   const recentSearches = useSearchQueryHistoryStore((state) => state.queries);
   const [searchHighlightKey, setSearchHighlightKey] = useState<string | null>(null);
@@ -4252,11 +4263,18 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         for (const folder of projectFolders) {
                           const folderRow = sidebarFolderRowId(folder.group.projectKey);
                           // An open folder lists every thread, grouped by state, so none hides behind a cap.
-                          const workStateGroups = groupThreadsByWorkState(
+                          const allWorkStateGroups = groupThreadsByWorkState(
                             folder.collapsed
                               ? folder.threads
                               : [...folder.threads, ...folder.hiddenThreads],
                           );
+                          const workStateFilter = workStateFilters.get(folder.group.projectKey);
+                          const workStateGroups =
+                            workStateFilter === undefined
+                              ? allWorkStateGroups
+                              : allWorkStateGroups.filter(
+                                  (workState) => workState.state === workStateFilter,
+                                );
                           const showMore = false;
                           items.push(
                             <SidebarProjectFolderHeader
@@ -4264,10 +4282,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               group={folder.group}
                               collapsed={folder.collapsed}
                               hiddenThreads={folder.hiddenThreads}
-                              workStateCounts={workStateGroups.map((workState) => ({
+                              workStateCounts={allWorkStateGroups.map((workState) => ({
                                 state: workState.state,
                                 count: workState.threads.length,
                               }))}
+                              selectedWorkState={workStateFilter ?? null}
+                              onToggleWorkState={toggleWorkStateFilter}
                               onDragProject={manualProjectOrder ? setDraggedProjectKey : undefined}
                               draggedProject={draggedProject}
                               onDropProject={dropProject}
