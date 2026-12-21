@@ -2,7 +2,7 @@ import type { EnvironmentId, ServerProviderSkill } from "@t3tools/contracts";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
 import { useGT } from "gt-react";
 import { PencilIcon, PlusIcon, SearchIcon, ZapIcon } from "lucide-react";
-import { useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent } from "react";
 
 import { cn } from "~/lib/utils";
 import { searchProviderSkills } from "../../providerSkillSearch";
@@ -183,6 +183,9 @@ export function SkillsLauncherDialog(props: SkillsLauncherDialogProps) {
   const gt = useGT();
   const open = useSkillsLauncherStore((state) => state.open);
   const setOpen = useSkillsLauncherStore((state) => state.setOpen);
+  const registerHost = useSkillsLauncherStore((state) => state.registerHost);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- registers this view as a launcher host while mounted
+  useEffect(() => registerHost(), [registerHost]);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogPopup className="max-w-xl">

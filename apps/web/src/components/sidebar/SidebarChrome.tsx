@@ -237,6 +237,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const navigate = useNavigate();
   const navigateToMainApp = useNavigateToMainApp();
   const gt = useGT();
+  const hasSkillsHost = useSkillsLauncherStore((state) => state.hosts > 0);
   const { isMobile, setOpenMobile } = useSidebarMobile();
   const isOnUtilityPage = useLocation({
     select: (location) => isSidebarUtilityPage(location.pathname),
@@ -328,11 +329,13 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleUsageClick}
             />
           ) : null}
-          <SidebarUtilityItem
-            icon={<ZapIcon />}
-            label={gt`Skills`}
-            onClick={() => useSkillsLauncherStore.getState().setOpen(true)}
-          />
+          {hasSkillsHost ? (
+            <SidebarUtilityItem
+              icon={<ZapIcon />}
+              label={gt`Skills`}
+              onClick={() => useSkillsLauncherStore.getState().setOpen(true)}
+            />
+          ) : null}
         </>
       )}
       <SidebarThreadUndoNotice />
