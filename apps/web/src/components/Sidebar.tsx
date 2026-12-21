@@ -297,7 +297,7 @@ import {
   SidebarProjectFolderHeader,
   sidebarFolderRowId,
 } from "./sidebar/SidebarProjectFolderHeader";
-import { SidebarWorkStateHeader } from "./sidebar/SidebarWorkState";
+import { SidebarTodayStrip, SidebarWorkStateHeader } from "./sidebar/SidebarWorkState";
 import {
   groupThreadsByWorkState,
   resolveThreadWorkState,
@@ -3714,6 +3714,14 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     openCommandPalette({ open: "new-thread-in" });
   };
 
+  const todayCounts = groupThreadsByWorkState(
+    [...threadByKey.values()].filter(
+      (thread) => thread.archivedAt === null && thread.snoozedUntil == null,
+    ),
+  )
+    .filter((group) => group.state !== "done")
+    .map((group) => ({ state: group.state, count: group.threads.length }));
+
   const newThreadShortcutLabel =
     shortcutLabelForCommand(keybindings, "chat.new") ??
     (shouldCreateNewThreadInCurrentProject(false, scopeGroups.length, projectGroups.length)
@@ -3788,6 +3796,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               activeSearchResultIndex={activeSearchResultIndex}
               onClearSearch={clearThreadSearch}
             />
+            {isSearchingThreads ? null : <SidebarTodayStrip counts={todayCounts} />}
           </SidebarGroup>
         }
       >

@@ -101,3 +101,31 @@ export function SidebarWorkStateSummary(props: {
     </span>
   );
 }
+
+function TodayChip(props: { readonly state: ThreadWorkState; readonly count: number }) {
+  const m = useMessages();
+  const color = useWorkStateColorClasses(props.state);
+  return (
+    <span className={cn("flex items-center gap-1 tabular-nums", color.text)}>
+      <span aria-hidden className={cn("size-1.5 rounded-full", color.bar)} />
+      {props.count} {m(WORK_STATE_LABELS[props.state])}
+    </span>
+  );
+}
+
+/** Where every open thread stands, across all projects, in one line above the list. */
+export function SidebarTodayStrip(props: {
+  readonly counts: ReadonlyArray<{ readonly state: ThreadWorkState; readonly count: number }>;
+}) {
+  if (props.counts.length === 0) return null;
+  return (
+    <div
+      data-testid="sidebar-today"
+      className="flex flex-wrap items-center gap-x-3 gap-y-0.5 px-(--sidebar-row-content-inset) pt-1.5 text-3xs font-medium select-none"
+    >
+      {props.counts.map(({ state, count }) => (
+        <TodayChip key={state} state={state} count={count} />
+      ))}
+    </div>
+  );
+}

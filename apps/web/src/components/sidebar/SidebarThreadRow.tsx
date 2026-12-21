@@ -96,6 +96,8 @@ import { formatRelativeTime, parseTimestampDate } from "../../timestampFormat";
 import type { SidebarThreadSummary } from "../../types";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
+import { SidebarThreadSummaryCard } from "./SidebarThreadSummaryCard";
+import { resolveThreadWorkState } from "./threadWorkState";
 import { useThreadWorkStateDecor } from "./threadWorkStateDecor";
 import { textDirection } from "~/textDirection";
 import { EnvironmentMachineIcon } from "../EnvironmentMachineIcon";
@@ -492,6 +494,10 @@ function SidebarThreadTooltip({
             </div>
           </div>
         ) : null}
+        <SidebarThreadSummaryCard
+          threadRef={scopeThreadRef(thread.environmentId, thread.id)}
+          working={resolveThreadWorkState(thread) === "working"}
+        />
       </ThreadHoverCard>
     </>
   );
