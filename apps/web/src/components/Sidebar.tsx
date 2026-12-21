@@ -305,7 +305,6 @@ import {
 } from "./sidebar/SidebarWorkState";
 import {
   groupThreadsByWorkState,
-  hasPrTitleSuffix,
   resolveThreadWorkState,
   sortByUrgency,
   type ThreadWorkState,
@@ -3453,7 +3452,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 canTurnIntoProject: canTurnThreadIntoProject(threadRef),
                 canRename: !fromSearch,
                 canEditProject: threadProjectGroup !== undefined,
-                canCloseThread: threadKey === routeThreadKey && hasPrTitleSuffix(thread.title),
+                canCloseThread: threadKey === routeThreadKey,
                 // With Labs off, an open window still offers its way back.
                 canPopout: threadPopoutsSupported && (threadPopoutWindowsEnabled || wasPoppedOut),
                 isPoppedOut: wasPoppedOut,

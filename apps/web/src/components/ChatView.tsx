@@ -383,6 +383,7 @@ import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
 import { useProviderWorkspaceSnapshotRefresh } from "./chat/useProviderWorkspaceSnapshotRefresh";
+import { hasPrTitleSuffix } from "./sidebar/threadWorkState";
 import { CloseThreadDialog } from "./chat/CloseThreadDialog";
 import { SkillsLauncherDialog } from "./skills/SkillsLauncherDialog";
 import { useSkillsLauncherStore } from "../skillsLauncherStore";
@@ -508,6 +509,8 @@ import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplat
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];
 // Sent in the thread so the user's PR skill validates the pull request and cleans up.
+const CREATE_PULL_REQUEST_REQUEST =
+  "$pr-tfs-development Sincroniza com o development, faz commit e push do que está acordado e abre o pull request para development.";
 const CLOSE_THREAD_REQUEST =
   "$pr-tfs-development O PR foi aprovado, limpa o branch e o worktree e fecha este thread.";
 const EMPTY_TURN_ITEMS: ThreadStructure["turnItems"] = [];
@@ -2364,6 +2367,16 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const sendAppMessageStable = useStableCallback(sendAppMessage);
+  const createPullRequestStable = useStableCallback(() => {
+    void sendAppMessage(CREATE_PULL_REQUEST_REQUEST).catch((error: unknown) => {
+      if (activeThread) {
+        setThreadError(
+          activeThread.id,
+          error instanceof Error ? error.message : gt`Could not ask for the pull request.`,
+        );
+      }
+    });
+  });
   const closeThreadStable = useStableCallback(() => {
     void sendAppMessage(CLOSE_THREAD_REQUEST).catch((error: unknown) => {
       if (activeThread) {
@@ -4948,10 +4961,12 @@ export default function ChatView(props: ChatViewProps) {
       {!embedded && !poppedOut && isServerThread ? (
         <CloseThreadDialog
           running={isWorking}
+          hasPullRequest={hasPrTitleSuffix(activeThread?.title)}
           hasUncommittedChanges={gitStatusQuery.data?.hasWorkingTreeChanges === true}
           unpushedCommits={gitStatusQuery.data?.aheadCount ?? 0}
           neverPushed={gitStatusQuery.data?.hasUpstream === false}
-          onConfirm={closeThreadStable}
+          onClose={closeThreadStable}
+          onCreatePullRequest={createPullRequestStable}
         />
       ) : null}
       {!embedded && !poppedOut ? (

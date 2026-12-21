@@ -55,7 +55,6 @@ import { useClientSettings } from "../../hooks/useSettings";
 import { GuestShareIndicator } from "./GuestShareControls";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { useCloseThreadStore } from "../../closeThreadStore";
-import { hasPrTitleSuffix } from "../sidebar/threadWorkState";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 interface ChatHeaderProps {
@@ -458,7 +457,7 @@ export const ChatHeader = memo(function ChatHeader({
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
-      {isServerThread && hasPrTitleSuffix(activeThreadTitle) ? (
+      {isServerThread ? (
         <SharedTooltipTrigger
           render={
             <button

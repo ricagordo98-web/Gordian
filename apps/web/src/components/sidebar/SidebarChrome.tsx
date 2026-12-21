@@ -2,10 +2,14 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
+  ListChecksIcon,
   SettingsIcon,
   ZapIcon,
 } from "lucide-react";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
+import { useTodoPanelStore } from "../../todoPanelStore";
+import { useClientSettings } from "../../hooks/useSettings";
+import { TaskListDialog } from "../tasks/TaskListDialog";
 import type { ReactNode } from "react";
 import { T, useGT } from "gt-react";
 import { memo } from "react";
@@ -238,6 +242,9 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const navigateToMainApp = useNavigateToMainApp();
   const gt = useGT();
   const hasSkillsHost = useSkillsLauncherStore((state) => state.hosts > 0);
+  const openTaskCount = useClientSettings(
+    (settings) => settings.sidebarTodos.filter((todo) => !todo.done).length,
+  );
   const { isMobile, setOpenMobile } = useSidebarMobile();
   const isOnUtilityPage = useLocation({
     select: (location) => isSidebarUtilityPage(location.pathname),
@@ -329,6 +336,23 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
               onClick={handleUsageClick}
             />
           ) : null}
+          <SidebarUtilityItem
+            icon={
+              <>
+                <ListChecksIcon />
+                {openTaskCount > 0 ? (
+                  <span
+                    aria-hidden
+                    className="absolute right-0.5 top-0.5 min-w-3.5 rounded-full bg-primary px-1 text-center text-3xs leading-3.5 font-semibold text-primary-foreground"
+                  >
+                    {openTaskCount}
+                  </span>
+                ) : null}
+              </>
+            }
+            label={gt`Tasks`}
+            onClick={() => useTodoPanelStore.getState().setOpen(true)}
+          />
           {hasSkillsHost ? (
             <SidebarUtilityItem
               icon={<ZapIcon />}
@@ -339,6 +363,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
         </>
       )}
       <SidebarThreadUndoNotice />
+      <TaskListDialog />
       <SidebarUpdatePill />
       <SidebarHostPressureWarning />
     </SidebarMenu>
