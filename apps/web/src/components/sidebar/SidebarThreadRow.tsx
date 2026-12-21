@@ -1339,6 +1339,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     resolveThreadWorkState(thread) === "standby";
   const [manualDropEdge, setManualDropEdge] = useState<"before" | "after" | null>(null);
   const manualScope = props.manualOrderScope;
+  const workState = resolveThreadWorkState(thread);
   const workStateDecor = useThreadWorkStateDecor(thread, {
     tintBackground: !props.isActive && !isSelected && props.sweepAction === null && !hasUnsentDraft,
     dimWhenIdle: !props.isActive,
@@ -2078,16 +2079,19 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                 data-testid="sidebar-thread-project"
                 className="flex w-24 shrink-0 items-center gap-1.5 border-e border-sidebar-border pe-2 text-xs text-sidebar-muted-foreground opacity-70"
               >
-                {props.project ? (
-                  <ProjectFavicon
-                    project={props.project}
-                    fallbackProjects={projectIconFallbacks}
-                    className="size-3.5 shrink-0"
-                  />
-                ) : null}
+                <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-sidebar-row-hover">
+                  {props.project ? (
+                    <ProjectFavicon
+                      project={props.project}
+                      fallbackProjects={projectIconFallbacks}
+                      className="size-3.5"
+                    />
+                  ) : null}
+                </span>
                 <span className="truncate">{props.projectDisplayName}</span>
               </span>
             ) : null}
+            {props.projectColumn ? workStateDecor.stateDot : null}
             {outline ? projectFavicon : null}
             {draftIndicator}
             {title}
@@ -2183,6 +2187,31 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                       {/* The clock tells a wake time from an age at a glance. */}
                       <AlarmClockIcon aria-hidden className="size-3" />
                       <SnoozeWakeLabel snoozedUntil={props.snoozedUntil} />
+                    </span>
+                  ) : props.projectColumn ? (
+                    <span className="inline-flex items-center gap-1.5 text-xs">
+                      {topStatus ? (
+                        <span
+                          className={cn(
+                            "inline-flex items-center gap-1 font-medium",
+                            topStatus.className,
+                          )}
+                        >
+                          <TopStatusIcon icon={topStatus.icon} />
+                          {workState === "needsYou" || workState === "stopped" ? (
+                            topStatus.label
+                          ) : (
+                            <span className="sr-only">{topStatus.label}</span>
+                          )}
+                        </span>
+                      ) : null}
+                      <RelativeTimeLabel
+                        timestamp={
+                          variantAction === "unsettle"
+                            ? resolveSettledThreadTimestamp(thread)
+                            : resolveThreadActivityTimestamp(thread)
+                        }
+                      />
                     </span>
                   ) : (inFolder || isWokeStatus) && topStatus ? (
                     // Folder rows have no status line, so the status takes the time slot.

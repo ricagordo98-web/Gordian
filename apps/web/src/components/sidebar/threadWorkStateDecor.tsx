@@ -15,6 +15,8 @@ interface ThreadWorkStateDecor {
   readonly surfaceClassName: string | false;
   /** The state's colored edge, drawn inside the row surface. */
   readonly bar: ReactNode;
+  /** A small dot in the state color, standing in for the status label in the flat list. */
+  readonly stateDot: ReactNode;
   /** A border in the state color around the open or selected row; its inside is left alone. */
   readonly selectionRing: ReactNode;
   /** How long the thread has waited, once it has idled a day. */
@@ -44,6 +46,7 @@ export function useThreadWorkStateDecor(
       surfaceClassName: false,
       bar: null,
       selectionRing: null,
+      stateDot: null,
       staleBadge: null,
       summaryIcon: null,
     };
@@ -59,6 +62,17 @@ export function useThreadWorkStateDecor(
         (state === "standby" || state === "done") &&
         "opacity-75 hover:opacity-100 focus-within:opacity-100",
     ),
+    stateDot: (
+      <span
+        aria-hidden
+        data-work-state-dot={state}
+        className={cn(
+          "size-2 shrink-0 rounded-full",
+          color.bar,
+          state === "working" && pulse && "motion-safe:animate-pulse",
+        )}
+      />
+    ),
     selectionRing: options.selected ? (
       <span
         aria-hidden
@@ -66,6 +80,7 @@ export function useThreadWorkStateDecor(
         className={cn(
           "pointer-events-none absolute inset-0 z-10 rounded-md ring-2 ring-inset",
           color.ring,
+          color.surface,
         )}
       />
     ) : null,
