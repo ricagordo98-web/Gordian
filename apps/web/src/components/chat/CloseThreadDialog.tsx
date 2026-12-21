@@ -23,6 +23,8 @@ interface CloseThreadDialogProps {
   readonly neverPushed: boolean;
   readonly onClose: () => void;
   readonly onCreatePullRequest: () => void;
+  /** Marks the thread Done and keeps its branch and worktree. */
+  readonly onCloseWithoutPullRequest: () => void;
 }
 
 export function CloseThreadDialog(props: CloseThreadDialogProps) {
@@ -42,7 +44,7 @@ export function CloseThreadDialog(props: CloseThreadDialogProps) {
           <AlertDialogDescription>
             {props.hasPullRequest
               ? gt`Your pull request skill confirms that the pull request to development was approved and completed, then deletes this thread's branch and worktree and marks the thread Done.`
-              : gt`This thread has no pull request in its title. Create one now? The thread then waits on the pull request, and you can close it once it is approved.`}
+              : gt`This thread has no pull request in its title. Create one now? The thread then waits on the pull request, and you can close it once it is approved. Or close it without a pull request: it is marked Done and its branch and worktree are kept.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {props.running ? (
@@ -74,15 +76,27 @@ export function CloseThreadDialog(props: CloseThreadDialogProps) {
               {gt`Close thread`}
             </Button>
           ) : (
-            <Button
-              disabled={props.running}
-              onClick={() => {
-                setOpen(false);
-                props.onCreatePullRequest();
-              }}
-            >
-              {gt`Create pull request`}
-            </Button>
+            <>
+              <Button
+                variant="outline"
+                disabled={props.running}
+                onClick={() => {
+                  setOpen(false);
+                  props.onCloseWithoutPullRequest();
+                }}
+              >
+                {gt`Close without pull request`}
+              </Button>
+              <Button
+                disabled={props.running}
+                onClick={() => {
+                  setOpen(false);
+                  props.onCreatePullRequest();
+                }}
+              >
+                {gt`Create pull request`}
+              </Button>
+            </>
           )}
         </AlertDialogFooter>
       </AlertDialogPopup>

@@ -384,6 +384,7 @@ import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
 import { useProviderWorkspaceSnapshotRefresh } from "./chat/useProviderWorkspaceSnapshotRefresh";
 import { hasPrTitleSuffix } from "./sidebar/threadWorkState";
+import { settleAndAdvance } from "../settleAndAdvance";
 import { CloseThreadDialog } from "./chat/CloseThreadDialog";
 import { SkillsLauncherDialog } from "./skills/SkillsLauncherDialog";
 import { useSkillsLauncherStore } from "../skillsLauncherStore";
@@ -2367,6 +2368,9 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const sendAppMessageStable = useStableCallback(sendAppMessage);
+  const closeWithoutPullRequestStable = useStableCallback(() => {
+    if (activeThreadRef) settleAndAdvance(activeThreadRef);
+  });
   const createPullRequestStable = useStableCallback(() => {
     void sendAppMessage(CREATE_PULL_REQUEST_REQUEST).catch((error: unknown) => {
       if (activeThread) {
@@ -4974,6 +4978,7 @@ export default function ChatView(props: ChatViewProps) {
           neverPushed={gitStatusQuery.data?.hasUpstream === false}
           onClose={closeThreadStable}
           onCreatePullRequest={createPullRequestStable}
+          onCloseWithoutPullRequest={closeWithoutPullRequestStable}
         />
       ) : null}
       {!embedded && !poppedOut ? (
