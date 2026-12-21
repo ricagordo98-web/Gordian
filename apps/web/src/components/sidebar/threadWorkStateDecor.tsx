@@ -40,16 +40,13 @@ export function useThreadWorkStateDecor(
   const idle = waits ? idleDays(thread, Date.parse(nowIso)) : null;
   const stale = state === "waitingPr" && idle !== null && staleDays > 0 && idle >= staleDays;
   return {
-    surfaceClassName: cn(
-      options.tintBackground && color.surface,
-      stale && cn("ring-1 ring-inset", color.ring),
-    ),
+    surfaceClassName: cn(options.tintBackground && color.surface),
     bar: (
       <span
         aria-hidden
         data-work-state-bar={state}
         className={cn(
-          "pointer-events-none absolute inset-y-1.5 start-0 w-[3px] rounded-e-full",
+          "pointer-events-none absolute inset-y-0 start-0 w-1",
           color.bar,
           state === "working" && pulse && "motion-safe:animate-pulse",
         )}
@@ -68,7 +65,12 @@ export function useThreadWorkStateDecor(
     ),
     staleBadge:
       idle !== null && idle >= 1 ? (
-        <span className={cn("shrink-0 text-3xs font-medium tabular-nums", color.text)}>
+        <span
+          className={cn(
+            "shrink-0 text-3xs font-medium tabular-nums",
+            stale ? "font-semibold text-warning-foreground" : color.text,
+          )}
+        >
           {m(
             msg`${plural(
               { count: idle },
