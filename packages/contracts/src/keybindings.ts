@@ -41,6 +41,7 @@ const THREAD_KEYBINDING_COMMANDS = [
   "thread.previous",
   "thread.next",
   "thread.nextNeedsYou",
+  "thread.openSkills",
   "thread.previousTurn",
   "thread.nextTurn",
   "thread.recent.next",

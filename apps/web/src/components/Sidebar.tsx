@@ -376,9 +376,13 @@ export const sidebarProviderEntriesAtom = Atom.make((get) => {
 }).pipe(Atom.withLabel("sidebar-provider-entries"));
 
 // Most sidebar renders, such as each environment's reconnect, leave a row's props unchanged.
+import { SidebarProjectFilter, type ProjectFilterEntry } from "./sidebar/SidebarProjectFilter";
+import type { ProjectFaviconProject } from "./ProjectFavicon";
+
 const MemoSortableThreadRow = memo(SortableThreadRow);
 
 const FLAT_LIST_SCOPE = "gordian";
+const EMPTY_PROJECT_FALLBACKS: ReadonlyArray<ProjectFaviconProject> = [];
 
 // Rows call the strategy only while dragging, so between drags one fixed strategy keeps them still.
 const IDLE_SORTING_STRATEGY = () => null;
@@ -1178,6 +1182,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const clearSearchHistoryRef = useRef<HTMLButtonElement>(null);
   const [searchFocused, setSearchFocused] = useState(false);
   const [todayFilter, setTodayFilter] = useState<TodayFilter | null>(null);
+  const [projectFilter, setProjectFilter] = useState<string | null>(null);
   const [workStateFilters, setWorkStateFilters] = useState<ReadonlyMap<string, ThreadWorkState>>(
     () => new Map(),
   );
@@ -3790,6 +3795,26 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     openCommandPalette({ open: "new-thread-in" });
   };
 
+  const flatProjectEntries: ProjectFilterEntry[] = [];
+  if (flatWorkStateGroups !== null) {
+    const counts = new Map<string, number>();
+    for (const group of flatWorkStateGroups)
+      for (const thread of group.threads) {
+        const key = `${thread.environmentId}:${thread.projectId}`;
+        counts.set(key, (counts.get(key) ?? 0) + 1);
+      }
+    for (const [rawKey, count] of [...counts].toSorted((a, b) => b[1] - a[1])) {
+      const key = rawKey as Parameters<typeof projectByKey.get>[0];
+      flatProjectEntries.push({
+        key,
+        name: projectDisplayNameByKey.get(key) ?? projectByKey.get(key)?.title ?? key,
+        project: projectByKey.get(key) ?? null,
+        fallbacks: projectIconFallbacksByKey.get(key) ?? EMPTY_PROJECT_FALLBACKS,
+        count,
+      });
+    }
+  }
+
   const todayCounts = groupThreadsByWorkState(
     [...threadByKey.values()].filter(
       (thread) => thread.archivedAt === null && thread.snoozedUntil == null,
@@ -3877,6 +3902,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 counts={todayCounts}
                 selected={todayFilter}
                 onSelect={setTodayFilter}
+              />
+            )}
+            {isSearchingThreads || flatWorkStateGroups === null ? null : (
+              <SidebarProjectFilter
+                entries={flatProjectEntries}
+                selected={projectFilter}
+                onSelect={setProjectFilter}
               />
             )}
           </SidebarGroup>
@@ -4390,12 +4422,24 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                         continue;
                       }
                       if (flatWorkStateGroups !== null && item.marker === "active-placeholder") {
-                        for (const workState of flatWorkStateGroups) {
+                        for (const unfilteredState of flatWorkStateGroups) {
                           if (
                             todayFilter !== null &&
-                            !todayFilterMatches(todayFilter, workState.state)
+                            !todayFilterMatches(todayFilter, unfilteredState.state)
                           )
                             continue;
+                          const workState = {
+                            state: unfilteredState.state,
+                            threads:
+                              projectFilter === null
+                                ? unfilteredState.threads
+                                : unfilteredState.threads.filter(
+                                    (thread) =>
+                                      `${thread.environmentId}:${thread.projectId}` ===
+                                      projectFilter,
+                                  ),
+                          };
+                          if (workState.threads.length === 0) continue;
                           items.push(
                             <SidebarWorkStateHeader
                               key={`work-state:${FLAT_LIST_SCOPE}:${workState.state}`}

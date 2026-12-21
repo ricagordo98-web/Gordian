@@ -2,11 +2,14 @@ import type { EnvironmentId, ServerProviderSkill } from "@t3tools/contracts";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
 import { useGT } from "gt-react";
 import { PencilIcon, PlusIcon, SearchIcon, ZapIcon } from "lucide-react";
-import { useEffect, useState, type KeyboardEvent } from "react";
+import { useEffect, useState, type KeyboardEvent as ReactKeyboardEvent } from "react";
 
 import { cn } from "~/lib/utils";
 import { searchProviderSkills } from "../../providerSkillSearch";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
+import { useAtomValue } from "@effect/atom-react";
+import { resolveShortcutCommand } from "../../keybindings";
+import { primaryServerKeybindingsAtom } from "../../state/server";
 import { Badge } from "../ui/badge";
 import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";
 import { SkillEditor } from "./SkillEditor";
@@ -43,7 +46,7 @@ function SkillsLauncherBody({
   const active = Math.min(activeIndex, Math.max(results.length - 1, 0));
   const launchable = disabledReason === null;
 
-  const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+  const handleKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
       event.preventDefault();
       setActiveIndex(Math.min(active + 1, results.length - 1));
@@ -184,8 +187,20 @@ export function SkillsLauncherDialog(props: SkillsLauncherDialogProps) {
   const open = useSkillsLauncherStore((state) => state.open);
   const setOpen = useSkillsLauncherStore((state) => state.setOpen);
   const registerHost = useSkillsLauncherStore((state) => state.registerHost);
+  const keybindings = useAtomValue(primaryServerKeybindingsAtom);
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- registers this view as a launcher host while mounted
   useEffect(() => registerHost(), [registerHost]);
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- window key listener that opens the launcher
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      const command = resolveShortcutCommand(event, keybindings, { platform: navigator.platform });
+      if (command !== "thread.openSkills") return;
+      event.preventDefault();
+      useSkillsLauncherStore.getState().setOpen(true);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [keybindings]);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogPopup className="max-w-xl">
