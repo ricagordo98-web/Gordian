@@ -1340,6 +1340,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const workStateDecor = useThreadWorkStateDecor(thread, {
     tintBackground: !props.isActive && !isSelected && props.sweepAction === null && !hasUnsentDraft,
     dimWhenIdle: !props.isActive,
+    selected: props.isActive || isSelected,
   });
   const rowSurfaceClassName = cn(
     "group/sidebar-row relative w-full cursor-pointer overflow-hidden rounded-md text-left outline-none select-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
@@ -2050,6 +2051,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
           }
         >
           {workStateDecor.bar}
+          {workStateDecor.selectionRing}
           {/* `contents` keeps one-line rows a single flex row. */}
           <div className={multiline ? "flex h-6 min-w-0 items-center gap-2.5" : "contents"}>
             {inFolder ? null : (

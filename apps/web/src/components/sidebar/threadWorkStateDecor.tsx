@@ -15,6 +15,8 @@ interface ThreadWorkStateDecor {
   readonly surfaceClassName: string | false;
   /** The state's colored edge, drawn inside the row surface. */
   readonly bar: ReactNode;
+  /** A border in the state color around the open or selected row; its inside is left alone. */
+  readonly selectionRing: ReactNode;
   /** How long the thread has waited, once it has idled a day. */
   readonly staleBadge: ReactNode;
   /** Marks that hovering the row opens a summary; always shown while the thread needs the user. */
@@ -24,7 +26,11 @@ interface ThreadWorkStateDecor {
 /** Colors one sidebar thread row by where the thread stands: working, waiting on a PR, done… */
 export function useThreadWorkStateDecor(
   thread: DecorThread,
-  options: { readonly tintBackground: boolean; readonly dimWhenIdle: boolean },
+  options: {
+    readonly tintBackground: boolean;
+    readonly dimWhenIdle: boolean;
+    readonly selected: boolean;
+  },
 ): ThreadWorkStateDecor {
   const m = useMessages();
   const state = resolveThreadWorkState(thread);
@@ -37,6 +43,7 @@ export function useThreadWorkStateDecor(
     return {
       surfaceClassName: false,
       bar: null,
+      selectionRing: null,
       staleBadge: null,
       summaryIcon: null,
     };
@@ -52,6 +59,16 @@ export function useThreadWorkStateDecor(
         (state === "standby" || state === "done") &&
         "opacity-75 hover:opacity-100 focus-within:opacity-100",
     ),
+    selectionRing: options.selected ? (
+      <span
+        aria-hidden
+        data-work-state-ring={state}
+        className={cn(
+          "pointer-events-none absolute inset-0 z-10 rounded-md ring-2 ring-inset",
+          color.ring,
+        )}
+      />
+    ) : null,
     bar: (
       <span
         aria-hidden
