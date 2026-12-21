@@ -74,7 +74,12 @@ interface ChatHeaderProps {
   onOpenProjectSettings?: (() => void) | undefined;
   onFindInThread?: ((threadRef: ScopedThreadRef) => void) | undefined;
   /** Usage limits and context window shown at the right of the top bar. */
-  usage?: { cwd: string | null; input: ThreadDetailsUsageInput } | undefined;
+  showUsage?: boolean | undefined;
+  usageCwd?: string | null | undefined;
+  usageProviderInstanceId?: ThreadDetailsUsageInput["providerInstanceId"] | undefined;
+  usageModel?: ThreadDetailsUsageInput["model"] | undefined;
+  usageSources?: ThreadDetailsUsageInput["sources"] | undefined;
+  usageContextWindow?: ThreadDetailsUsageInput["contextWindow"] | undefined;
 }
 
 function resolveRenameCommit(input: {
@@ -100,7 +105,12 @@ export const ChatHeader = memo(function ChatHeader({
   onNewThreadInProject,
   onOpenProjectSettings,
   onFindInThread,
-  usage,
+  showUsage,
+  usageCwd,
+  usageProviderInstanceId,
+  usageModel,
+  usageSources,
+  usageContextWindow,
 }: ChatHeaderProps) {
   const gt = useGT();
   const projects = useProjects();
@@ -462,11 +472,14 @@ export const ChatHeader = memo(function ChatHeader({
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
-      {usage ? (
+      {showUsage && usageSources ? (
         <ChatHeaderUsage
           environmentId={activeThreadEnvironmentId}
-          cwd={usage.cwd}
-          usage={usage.input}
+          cwd={usageCwd ?? null}
+          providerInstanceId={usageProviderInstanceId ?? null}
+          model={usageModel ?? null}
+          sources={usageSources}
+          contextWindow={usageContextWindow ?? null}
         />
       ) : null}
       {isServerThread ? (

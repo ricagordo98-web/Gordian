@@ -33,7 +33,10 @@ function Chip(props: { readonly label: string; readonly value: string; readonly 
 export function ChatHeaderUsage(props: {
   readonly environmentId: EnvironmentId;
   readonly cwd: string | null;
-  readonly usage: ThreadDetailsUsageInput;
+  readonly providerInstanceId: ThreadDetailsUsageInput["providerInstanceId"];
+  readonly model: ThreadDetailsUsageInput["model"];
+  readonly sources: ThreadDetailsUsageInput["sources"];
+  readonly contextWindow: ThreadDetailsUsageInput["contextWindow"];
 }) {
   const gt = useGT();
   const m = useMessages();
@@ -47,10 +50,10 @@ export function ChatHeaderUsage(props: {
   const nowMinute = useNowMinute();
   const now = Date.parse(`${nowMinute}:00Z`);
   const resolved = resolveThreadDetailsLimits(
-    props.usage.providerInstanceId,
-    props.usage.model,
+    props.providerInstanceId,
+    props.model,
     providers,
-    props.usage.sources,
+    props.sources,
     now,
   );
   const limits = resolved?.kind === "instance" ? resolved.limits : undefined;
@@ -60,7 +63,7 @@ export function ChatHeaderUsage(props: {
       : limits && limitsNotice(limits, m) === null
         ? limits.windows
         : [];
-  const context = props.usage.contextWindow;
+  const context = props.contextWindow;
   const contextPercent =
     context?.maxTokens != null && context.maxTokens > 0 && context.usedPercentage !== null
       ? Math.round(Math.max(0, Math.min(100, context.usedPercentage)))

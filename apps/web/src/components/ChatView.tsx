@@ -4203,19 +4203,12 @@ export default function ChatView(props: ChatViewProps) {
             {!rightPanelControlsAtRoot && !rightPanelControlsInPanel ? panelLayoutControls : null}
             {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
             <ChatHeader
-              usage={
-                sidebarLook === "gordian"
-                  ? {
-                      cwd: gitCwd,
-                      input: {
-                        providerInstanceId: activeProviderInstanceId,
-                        model: activeUsageModel,
-                        sources: serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
-                        contextWindow: activeContextWindow,
-                      },
-                    }
-                  : undefined
-              }
+              showUsage={sidebarLook === "gordian"}
+              usageCwd={gitCwd}
+              usageProviderInstanceId={activeProviderInstanceId}
+              usageModel={activeUsageModel}
+              usageSources={serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES}
+              usageContextWindow={activeContextWindow}
               activeThreadEnvironmentId={activeThread.environmentId}
               activeThreadId={activeThread.id}
               isServerThread={isServerThread}
