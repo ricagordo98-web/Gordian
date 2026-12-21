@@ -6269,6 +6269,7 @@
   "730483f0d07d3c11": "入力欄がビジー状態です。準備ができてからもう一度お試しください。",
   "271a3606de81e9f3": "アプリからのメッセージには開始済みのスレッドが必要です。",
   "94dd8557c6472b2a": "アプリのメッセージを送信できませんでした。",
+  "103cca99c4dd5aec": "Could not close the thread.",
   "a3bf0c85c10be78d": "サイドチャットからサイドチャットは開始できません。",
   "809d0e3585ae77f9": "サブエージェントのスレッドではサイドチャットを開始できません。",
   "2bf8fbd744403f7e": "サイドチャットの準備がまだできていません。しばらくしてからもう一度お試しください。",
@@ -9014,6 +9015,7 @@
   "5ccdfad88d67abce": "スレッドのパンくずリスト",
   "e250dd3ecc9f364a": ["親スレッドを開く: ", ["title"]],
   "8db02b98d4297404": [["title"], " のスレッド操作"],
+  "97ef817cf428fd96": "Close thread",
   "6776c8c65bce6d94": [
     {
       "i": 1,
@@ -10804,6 +10806,11 @@
   "908cb49cd4195300": "削除された可能性があります。選択したテキストは引用に保存されたままです。",
   "93df0db4a795b0c2": "この引用はアシスタントの応答を参照していません",
   "8b12cec191057d09": "選択したテキストは引用に保存されたままです。",
+  "91b69e5db28d7050": "Close this thread?",
+  "1b747556b2c2a8dd": "Your pull request skill confirms that the pull request to development was approved and completed, then deletes this thread's branch and worktree and marks the thread Done.",
+  "11777fadd40f50ca": "A run is still active. Wait for it to finish before closing.",
+  "e0efee8c88232920": "There are changes that are not committed.",
+  "424f849d7a3b4c43": "There are commits that were not pushed yet.",
   "0114626b2f60c7b9": ["約 ", ["tokens"], " トークンで自動的に圧縮されます。"],
   "6aa6204471bcf63b": "コンテキストは必要に応じて自動的に圧縮されます。",
   "599230b637e5b1a8": "ファイルの添付を送信できるようになるまでサーバーを待っています",

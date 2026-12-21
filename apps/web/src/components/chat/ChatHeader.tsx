@@ -16,7 +16,7 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
-import { ChevronDownIcon, ZapIcon } from "lucide-react";
+import { CheckCheckIcon, ChevronDownIcon, ZapIcon } from "lucide-react";
 import {
   memo,
   useEffect,
@@ -54,6 +54,7 @@ import { textDirection } from "~/textDirection";
 import { useClientSettings } from "../../hooks/useSettings";
 import { GuestShareIndicator } from "./GuestShareControls";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
+import { useCloseThreadStore } from "../../closeThreadStore";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
 interface ChatHeaderProps {
@@ -456,6 +457,21 @@ export const ChatHeader = memo(function ChatHeader({
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
+      {isServerThread ? (
+        <SharedTooltipTrigger
+          render={
+            <button
+              type="button"
+              aria-label={gt`Close thread`}
+              onClick={() => useCloseThreadStore.getState().setOpen(true)}
+              className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [-webkit-app-region:no-drag]"
+            />
+          }
+          label={gt`Close thread`}
+        >
+          <CheckCheckIcon aria-hidden className="size-4" />
+        </SharedTooltipTrigger>
+      ) : null}
       {isServerThread ? (
         <SharedTooltipTrigger
           render={

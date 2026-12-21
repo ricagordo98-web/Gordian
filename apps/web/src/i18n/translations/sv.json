@@ -6565,6 +6565,7 @@
   "730483f0d07d3c11": "Inmatningsfältet är upptaget; försök igen när det är redo.",
   "271a3606de81e9f3": "Meddelanden från appar kräver en startad tråd.",
   "94dd8557c6472b2a": "Kunde inte skicka appens meddelande.",
+  "103cca99c4dd5aec": "Could not close the thread.",
   "a3bf0c85c10be78d": "Sidochattar kan inte starta sidochattar.",
   "809d0e3585ae77f9": "Subagenttrådar kan inte starta sidochattar.",
   "2bf8fbd744403f7e": "Sidochattar är inte redo än. Försök igen om en stund.",
@@ -9471,6 +9472,7 @@
   "5ccdfad88d67abce": "Trådens sökväg",
   "e250dd3ecc9f364a": ["Öppna överordnad tråd: ", ["title"]],
   "8db02b98d4297404": ["Trådåtgärder för ", ["title"]],
+  "97ef817cf428fd96": "Close thread",
   "6776c8c65bce6d94": [
     "Ny tråd i ",
     {
@@ -11285,6 +11287,11 @@
   "908cb49cd4195300": "Det kan ha tagits bort. Den markerade texten finns fortfarande sparad i ditt citat.",
   "93df0db4a795b0c2": "Citatet hänvisar inte till ett assistentsvar",
   "8b12cec191057d09": "Den markerade texten finns fortfarande sparad i ditt citat.",
+  "91b69e5db28d7050": "Close this thread?",
+  "1b747556b2c2a8dd": "Your pull request skill confirms that the pull request to development was approved and completed, then deletes this thread's branch and worktree and marks the thread Done.",
+  "11777fadd40f50ca": "A run is still active. Wait for it to finish before closing.",
+  "e0efee8c88232920": "There are changes that are not committed.",
+  "424f849d7a3b4c43": "There are commits that were not pushed yet.",
   "0114626b2f60c7b9": ["Komprimeras automatiskt vid cirka ", ["tokens"], " token."],
   "6aa6204471bcf63b": "Kontexten komprimeras automatiskt vid behov.",
   "599230b637e5b1a8": "Väntar på servern innan filbilagor kan skickas",

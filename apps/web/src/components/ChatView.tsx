@@ -383,6 +383,7 @@ import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
 import { useProviderWorkspaceSnapshotRefresh } from "./chat/useProviderWorkspaceSnapshotRefresh";
+import { CloseThreadDialog } from "./chat/CloseThreadDialog";
 import { SkillsLauncherDialog } from "./skills/SkillsLauncherDialog";
 import { useSkillsLauncherStore } from "../skillsLauncherStore";
 import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
@@ -506,6 +507,9 @@ import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplat
 
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];
+// Sent in the thread so the user's PR skill validates the pull request and cleans up.
+const CLOSE_THREAD_REQUEST =
+  "$pr-tfs-development O PR foi aprovado, limpa o branch e o worktree e fecha este thread.";
 const EMPTY_TURN_ITEMS: ThreadStructure["turnItems"] = [];
 const EMPTY_RUNS: ThreadStructure["runs"] = [];
 const EMPTY_AUTO_UPDATE_ENVIRONMENTS: ReadonlyArray<EnvironmentPresentation> = [];
@@ -2360,6 +2364,16 @@ export default function ChatView(props: ChatViewProps) {
     }
   };
   const sendAppMessageStable = useStableCallback(sendAppMessage);
+  const closeThreadStable = useStableCallback(() => {
+    void sendAppMessage(CLOSE_THREAD_REQUEST).catch((error: unknown) => {
+      if (activeThread) {
+        setThreadError(
+          activeThread.id,
+          error instanceof Error ? error.message : gt`Could not close the thread.`,
+        );
+      }
+    });
+  });
   const queuedRunsControlRef = useRef<QueuedRunsControlHandle>(null);
   const steerNextQueuedMessage = (repeat = false) =>
     routeKind !== "draft" && queuedRunsControlRef.current?.steerNext(repeat) === true;
@@ -4931,6 +4945,14 @@ export default function ChatView(props: ChatViewProps) {
         </ChatRightPanel>
       ) : null}
 
+      {!embedded && !poppedOut && isServerThread ? (
+        <CloseThreadDialog
+          running={isWorking}
+          hasUncommittedChanges={gitStatusQuery.data?.hasWorkingTreeChanges === true}
+          unpushedCommits={gitStatusQuery.data?.aheadCount ?? 0}
+          onConfirm={closeThreadStable}
+        />
+      ) : null}
       {!embedded && !poppedOut ? (
         <SkillsLauncherDialog
           skills={launchableSkills}
