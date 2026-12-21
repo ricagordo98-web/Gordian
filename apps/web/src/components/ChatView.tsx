@@ -3549,6 +3549,7 @@ export default function ChatView(props: ChatViewProps) {
                   ? gt`Available once the thread's worktree is set up.`
                   : null;
   const openSideChatStable = useStableCallback(() => void sideChat.open());
+  const sidebarLook = useClientSettings((settings) => settings.sidebarLook);
   const launchableSkills = activeProviderStatus
     ? resolveProviderSkillsForCwd(activeProviderStatus, gitCwd)
     : EMPTY_PROVIDER_SKILLS;
@@ -4202,6 +4203,19 @@ export default function ChatView(props: ChatViewProps) {
             {!rightPanelControlsAtRoot && !rightPanelControlsInPanel ? panelLayoutControls : null}
             {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
             <ChatHeader
+              usage={
+                sidebarLook === "gordian"
+                  ? {
+                      cwd: gitCwd,
+                      input: {
+                        providerInstanceId: activeProviderInstanceId,
+                        model: activeUsageModel,
+                        sources: serverConfig?.usageLimitSources ?? EMPTY_USAGE_LIMIT_SOURCES,
+                        contextWindow: activeContextWindow,
+                      },
+                    }
+                  : undefined
+              }
               activeThreadEnvironmentId={activeThread.environmentId}
               activeThreadId={activeThread.id}
               isServerThread={isServerThread}

@@ -53,6 +53,8 @@ import { cn } from "~/lib/utils";
 import { textDirection } from "~/textDirection";
 import { useClientSettings } from "../../hooks/useSettings";
 import { GuestShareIndicator } from "./GuestShareControls";
+import { ChatHeaderUsage } from "./ChatHeaderUsage";
+import type { ThreadDetailsUsageInput } from "./ThreadDetailsUsage";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { useCloseThreadStore } from "../../closeThreadStore";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
@@ -71,6 +73,8 @@ interface ChatHeaderProps {
   onNewThreadInProject?: (() => void) | undefined;
   onOpenProjectSettings?: (() => void) | undefined;
   onFindInThread?: ((threadRef: ScopedThreadRef) => void) | undefined;
+  /** Usage limits and context window shown at the right of the top bar. */
+  usage?: { cwd: string | null; input: ThreadDetailsUsageInput } | undefined;
 }
 
 function resolveRenameCommit(input: {
@@ -96,6 +100,7 @@ export const ChatHeader = memo(function ChatHeader({
   onNewThreadInProject,
   onOpenProjectSettings,
   onFindInThread,
+  usage,
 }: ChatHeaderProps) {
   const gt = useGT();
   const projects = useProjects();
@@ -457,6 +462,13 @@ export const ChatHeader = memo(function ChatHeader({
         </WorkspaceBreadcrumbItem>
       </WorkspaceBreadcrumb>
       {isServerThread ? <GuestShareIndicator threadRef={activeThreadRef} /> : null}
+      {usage ? (
+        <ChatHeaderUsage
+          environmentId={activeThreadEnvironmentId}
+          cwd={usage.cwd}
+          usage={usage.input}
+        />
+      ) : null}
       {isServerThread ? (
         <SharedTooltipTrigger
           render={
