@@ -1334,6 +1334,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const manualScope = props.manualOrderScope;
   const workStateDecor = useThreadWorkStateDecor(thread, {
     tintBackground: !props.isActive && !isSelected && props.sweepAction === null && !hasUnsentDraft,
+    dimWhenIdle: !props.isActive,
   });
   const rowSurfaceClassName = cn(
     "group/sidebar-row relative w-full cursor-pointer overflow-hidden rounded-md text-left outline-none select-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
@@ -2066,6 +2067,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {outline ? projectFavicon : null}
             {draftIndicator}
             {title}
+            {workStateDecor.actionBadge}
             {workStateDecor.staleBadge}
             {workStateDecor.summaryIcon}
             {manualScope === undefined ? null : (

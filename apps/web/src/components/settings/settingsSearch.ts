@@ -39,6 +39,7 @@ export type SettingsPath =
   | "/settings/access"
   | "/settings/secrets"
   | "/settings/maintenance"
+  | "/settings/gordian"
   | "/settings/labs"
   | "/settings/about"
   | "/settings/archived";
@@ -122,6 +123,7 @@ export const SETTINGS_SECTION_LABELS: Readonly<Record<SettingsPath, string>> = {
   "/settings/access": msg("Sharing & access"),
   "/settings/secrets": msg("Secrets"),
   "/settings/maintenance": msg("Maintenance"),
+  "/settings/gordian": msg("Gordian"),
   "/settings/labs": msg("Labs"),
   "/settings/about": msg("About"),
   "/settings/voice": msg("Voice"),
@@ -178,7 +180,13 @@ const ALL_SETTINGS_NAV_GROUPS: ReadonlyArray<SettingsNavGroup> = [
   {
     heading: msg("More"),
     headingHidden: true,
-    paths: ["/settings/maintenance", "/settings/labs", "/settings/about", "/settings/archived"],
+    paths: [
+      "/settings/maintenance",
+      "/settings/gordian",
+      "/settings/labs",
+      "/settings/about",
+      "/settings/archived",
+    ],
   },
 ];
 
@@ -586,7 +594,7 @@ const SETTINGS_SEARCH_ITEMS = [
   {
     id: "work-state-colors",
     title: msg("Thread state colors"),
-    to: "/settings/labs",
+    to: "/settings/gordian",
     searchTerms: [
       msg(
         "thread state colour color working waiting pr standby done needs you background tint pulse stale days sidebar",
@@ -1775,6 +1783,7 @@ const SETTINGS_CATEGORY_SCOPES: Readonly<Record<SettingsPath, SettingsSearchScop
   "/settings/scheduled-tasks": null,
   "/settings/tools": null,
   "/settings/maintenance": null,
+  "/settings/gordian": null,
   "/settings/labs": null,
   "/settings/about": null,
   "/settings/archived": "project-defaults",

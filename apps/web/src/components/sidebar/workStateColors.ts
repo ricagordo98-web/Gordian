@@ -126,6 +126,7 @@ export const WORK_STATE_COLOR_NAMES = Object.keys(WORK_STATE_COLOR_CLASSES) as W
 
 export const DEFAULT_WORK_STATE_COLORS: Record<ThreadWorkState, WorkStateColorName> = {
   needsYou: "amber",
+  stopped: "red",
   working: "sky",
   waitingPr: "violet",
   standby: "gray",

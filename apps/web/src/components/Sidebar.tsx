@@ -297,10 +297,16 @@ import {
   SidebarProjectFolderHeader,
   sidebarFolderRowId,
 } from "./sidebar/SidebarProjectFolderHeader";
-import { SidebarTodayStrip, SidebarWorkStateHeader } from "./sidebar/SidebarWorkState";
+import {
+  SidebarTodayStrip,
+  SidebarWorkStateHeader,
+  todayFilterMatches,
+  type TodayFilter,
+} from "./sidebar/SidebarWorkState";
 import {
   groupThreadsByWorkState,
   resolveThreadWorkState,
+  sortByUrgency,
   type ThreadWorkState,
 } from "./sidebar/threadWorkState";
 import { moveInOrder, sortByManualOrder } from "./sidebar/threadManualOrder";
@@ -1150,6 +1156,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
   const threadSearchInputRef = useRef<HTMLInputElement>(null);
   const clearSearchHistoryRef = useRef<HTMLButtonElement>(null);
   const [searchFocused, setSearchFocused] = useState(false);
+  const [todayFilter, setTodayFilter] = useState<TodayFilter | null>(null);
   const [workStateFilters, setWorkStateFilters] = useState<ReadonlyMap<string, ThreadWorkState>>(
     () => new Map(),
   );
@@ -3662,7 +3669,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         navigateToRowKey(
           following.find((rowKey) => {
             const candidate = threadByKey.get(rowKey);
-            return candidate !== undefined && resolveThreadWorkState(candidate) === "needsYou";
+            if (candidate === undefined) return false;
+            const state = resolveThreadWorkState(candidate);
+            return state === "needsYou" || state === "stopped";
           }) ?? null,
         );
         return;
@@ -3826,7 +3835,13 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
               activeSearchResultIndex={activeSearchResultIndex}
               onClearSearch={clearThreadSearch}
             />
-            {isSearchingThreads ? null : <SidebarTodayStrip counts={todayCounts} />}
+            {isSearchingThreads ? null : (
+              <SidebarTodayStrip
+                counts={todayCounts}
+                selected={todayFilter}
+                onSelect={setTodayFilter}
+              />
+            )}
           </SidebarGroup>
         }
       >
@@ -4343,12 +4358,14 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               : [...folder.threads, ...folder.hiddenThreads],
                           );
                           const workStateFilter = workStateFilters.get(folder.group.projectKey);
-                          const workStateGroups =
-                            workStateFilter === undefined
-                              ? allWorkStateGroups
-                              : allWorkStateGroups.filter(
-                                  (workState) => workState.state === workStateFilter,
-                                );
+                          const workStateGroups = allWorkStateGroups.filter((workState) =>
+                            todayFilter !== null
+                              ? todayFilterMatches(todayFilter, workState.state)
+                              : workStateFilter === undefined ||
+                                workState.state === workStateFilter,
+                          );
+                          // With a Today filter, a project that has nothing in it steps aside.
+                          if (todayFilter !== null && workStateGroups.length === 0) continue;
                           const showMore = false;
                           items.push(
                             <SidebarProjectFolderHeader
@@ -4381,7 +4398,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               );
                             const manualScope = `${folder.group.projectKey}:${workState.state}`;
                             const ordered = sortByManualOrder(
-                              workState.threads,
+                              sortByUrgency(workState.state, workState.threads),
                               manualThreadOrder[manualScope],
                               threadShellKey,
                             );
