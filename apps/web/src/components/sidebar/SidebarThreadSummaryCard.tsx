@@ -1,21 +1,36 @@
 import type { ScopedThreadRef } from "@t3tools/contracts";
 import { useGT } from "gt-react";
-import { PencilLineIcon, SearchIcon, BrainIcon, TerminalIcon } from "lucide-react";
+import { CircleAlertIcon, PencilLineIcon, SearchIcon, BrainIcon, TerminalIcon } from "lucide-react";
 
+import { resolveThreadListStatus } from "@t3tools/client-runtime/state/thread-status";
 import { useThreadProjection } from "~/state/entities";
 import { summarizeThread } from "./threadSummary";
 
 /** The short account in a thread's hover card: what it is doing, what it said, what it changed. */
 export function SidebarThreadSummaryCard(props: {
   readonly threadRef: ScopedThreadRef;
-  readonly working: boolean;
+  readonly thread: Parameters<typeof resolveThreadListStatus>[0];
 }) {
   const gt = useGT();
   const detail = useThreadProjection(props.threadRef);
   if (detail === null) return null;
-  const facts = summarizeThread(detail.projection.visibleTurnItems);
+  const facts = summarizeThread(detail.projection.visibleTurnItems, detail.projection.messages);
   if (facts.lastReply === null && facts.lastRequest === null && facts.now === null) return null;
 
+  const status = resolveThreadListStatus(props.thread);
+  const working = status === "working" || status === "preparing";
+  const stopReason =
+    status === "approval"
+      ? gt`Waiting for your approval`
+      : status === "input"
+        ? gt`Waiting for your answer`
+        : status === "action" || status === "request"
+          ? gt`Waiting for you`
+          : status === "failed"
+            ? gt`Stopped with an error`
+            : status === "limited"
+              ? gt`Stopped at a usage limit`
+              : null;
   const nowLabel =
     facts.now === null
       ? null
@@ -45,7 +60,13 @@ export function SidebarThreadSummaryCard(props: {
           <span className="font-medium text-foreground/85">{gt`Asked`}</span> {facts.lastRequest}
         </div>
       ) : null}
-      {props.working && nowLabel ? (
+      {stopReason ? (
+        <div className="flex min-w-0 items-center gap-2 text-warning-foreground">
+          <CircleAlertIcon aria-hidden className="size-3 shrink-0" />
+          <span className="min-w-0 truncate">{stopReason}</span>
+        </div>
+      ) : null}
+      {working && nowLabel ? (
         <div className="flex min-w-0 items-center gap-2 text-info-foreground">
           <NowIcon aria-hidden className="size-3 shrink-0" />
           <span className="min-w-0 truncate">{nowLabel}</span>

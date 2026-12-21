@@ -56,7 +56,13 @@ function nowFromItem(item: TurnItem): ThreadSummaryFacts["now"] {
 /** The short account of a thread the sidebar card gives: now, what it answered, what it changed. */
 export function summarizeThread(
   visibleTurnItems: ReadonlyArray<{ readonly item: TurnItem }>,
+  messages: ReadonlyArray<{ readonly id: string; readonly text: string }>,
 ): ThreadSummaryFacts {
+  // A settled message can arrive without its text; the conversation holds it under the same id.
+  const textOf = (item: { readonly messageId: string; readonly text: string }) =>
+    item.text !== ""
+      ? item.text
+      : (messages.find((message) => message.id === item.messageId)?.text ?? "");
   let lastReply: string | null = null;
   let lastRequest: string | null = null;
   let now: ThreadSummaryFacts["now"] = null;
@@ -64,10 +70,12 @@ export function summarizeThread(
   let deletions = 0;
   const files = new Set<string>();
   for (const { item } of visibleTurnItems) {
-    if (item.type === "assistant_message" && item.text.trim() !== "") {
-      lastReply = plainExcerpt(item.text, REPLY_LIMIT);
-    } else if (item.type === "user_message" && item.text.trim() !== "") {
-      lastRequest = plainExcerpt(item.text, REQUEST_LIMIT);
+    if (item.type === "assistant_message") {
+      const text = textOf(item);
+      if (text.trim() !== "") lastReply = plainExcerpt(text, REPLY_LIMIT);
+    } else if (item.type === "user_message") {
+      const text = textOf(item);
+      if (text.trim() !== "") lastRequest = plainExcerpt(text, REQUEST_LIMIT);
     } else if (item.type === "file_change") {
       files.add(item.fileName);
       additions += item.additions ?? 0;

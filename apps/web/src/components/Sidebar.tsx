@@ -3719,7 +3719,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       (thread) => thread.archivedAt === null && thread.snoozedUntil == null,
     ),
   )
-    .filter((group) => group.state !== "done")
+    .filter((group) => group.state !== "done" && group.state !== "standby")
     .map((group) => ({ state: group.state, count: group.threads.length }));
 
   const newThreadShortcutLabel =
