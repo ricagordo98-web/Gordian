@@ -570,6 +570,26 @@ export const ProjectWriteFileResult = Schema.Struct({
 });
 export type ProjectWriteFileResult = typeof ProjectWriteFileResult.Type;
 
+export const ProjectWriteSkillInput = Schema.Struct({
+  /** Folder name of the skill under the server user's `~/.claude/skills`. */
+  name: TrimmedNonEmptyString.check(Schema.isMaxLength(100)),
+  contents: Schema.String,
+});
+export type ProjectWriteSkillInput = typeof ProjectWriteSkillInput.Type;
+
+export const ProjectWriteSkillResult = Schema.Struct({
+  path: Schema.NonEmptyString,
+});
+export type ProjectWriteSkillResult = typeof ProjectWriteSkillResult.Type;
+
+export class ProjectWriteSkillError extends Schema.TaggedError<ProjectWriteSkillError>()(
+  "ProjectWriteSkillError",
+  {
+    message: TrimmedNonEmptyString,
+    cause: Schema.optional(Schema.Defect()),
+  },
+) {}
+
 export const ProjectEnsureScratchResult = Schema.Struct({
   projectId: ProjectId,
 });

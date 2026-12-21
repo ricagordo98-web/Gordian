@@ -382,6 +382,7 @@ import { getTriggerDisplayModelName } from "./chat/providerIconUtils";
 import { resolveScrollToEndClearance } from "./composerFooterLayout";
 import { ChatHeader } from "./chat/ChatHeader";
 import { useSideChat } from "./chat/useSideChat";
+import { useProviderWorkspaceSnapshotRefresh } from "./chat/useProviderWorkspaceSnapshotRefresh";
 import { SkillsLauncherDialog } from "./skills/SkillsLauncherDialog";
 import { useSkillsLauncherStore } from "../skillsLauncherStore";
 import { sideThreadComposer, sideThreadKindOf } from "@t3tools/client-runtime/side-thread";
@@ -3524,6 +3525,12 @@ export default function ChatView(props: ChatViewProps) {
   const launchableSkills = activeProviderStatus
     ? resolveProviderSkillsForCwd(activeProviderStatus, gitCwd)
     : EMPTY_PROVIDER_SKILLS;
+  const skillsRefresh = useProviderWorkspaceSnapshotRefresh({
+    environmentId,
+    gitCwd,
+    instanceId: activeProviderStatus?.instanceId,
+  });
+  const refreshSkillsStable = useStableCallback(() => skillsRefresh.refresh());
   const launchSkillStable = useStableCallback((skill: ServerProviderSkill) => {
     if (sideChat.openDraft(`$${skill.name} `)) useSkillsLauncherStore.getState().setOpen(false);
   });
@@ -4932,6 +4939,9 @@ export default function ChatView(props: ChatViewProps) {
             (sideChat.available ? null : gt`Open a thread to run a skill beside it.`)
           }
           onLaunch={launchSkillStable}
+          environmentId={environmentId}
+          cwd={gitCwd}
+          onSaved={refreshSkillsStable}
         />
       ) : null}
 

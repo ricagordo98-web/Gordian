@@ -1,7 +1,8 @@
-import type { ServerProviderSkill } from "@t3tools/contracts";
+import type { EnvironmentId, ServerProviderSkill } from "@t3tools/contracts";
+import { resolveProviderSkillSourceKind } from "@t3tools/client-runtime/providerSkills";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
 import { useGT } from "gt-react";
-import { SearchIcon, ZapIcon } from "lucide-react";
+import { PencilIcon, PlusIcon, SearchIcon, ZapIcon } from "lucide-react";
 import { useState, type KeyboardEvent } from "react";
 
 import { cn } from "~/lib/utils";
@@ -9,16 +10,36 @@ import { searchProviderSkills } from "../../providerSkillSearch";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { Badge } from "../ui/badge";
 import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";
+import { SkillEditor } from "./SkillEditor";
 
 interface SkillsLauncherDialogProps {
   readonly skills: ReadonlyArray<ServerProviderSkill>;
   /** Why skills cannot start a side chat right now; the list stays visible but is not clickable. */
   readonly disabledReason: string | null;
   readonly onLaunch: (skill: ServerProviderSkill) => void;
+  readonly environmentId: EnvironmentId | null;
+  readonly cwd: string | null;
+  /** Runs after a skill was saved so the skill list can rescan. */
+  readonly onSaved: () => void;
 }
 
-function SkillsLauncherBody({ skills, disabledReason, onLaunch }: SkillsLauncherDialogProps) {
+function isEditableSkill(skill: ServerProviderSkill): boolean {
+  return (
+    resolveProviderSkillSourceKind(skill) === "personal" &&
+    skill.path.replaceAll("\\", "/").includes("/.claude/skills/")
+  );
+}
+
+function SkillsLauncherBody({
+  skills,
+  disabledReason,
+  onLaunch,
+  environmentId,
+  cwd,
+  onSaved,
+}: SkillsLauncherDialogProps) {
   const gt = useGT();
+  const [editing, setEditing] = useState<{ skill: ServerProviderSkill | null } | null>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const results = searchProviderSkills(skills, query);
@@ -41,6 +62,24 @@ function SkillsLauncherBody({ skills, disabledReason, onLaunch }: SkillsLauncher
     }
   };
 
+  if (editing && environmentId && cwd) {
+    return (
+      <div className="p-4">
+        <SkillEditor
+          skill={editing.skill}
+          environmentId={environmentId}
+          cwd={cwd}
+          onBack={() => setEditing(null)}
+          onSaved={() => {
+            onSaved();
+            setEditing(null);
+          }}
+        />
+      </div>
+    );
+  }
+  const canEdit = environmentId !== null && cwd !== null;
+
   return (
     <>
       <div className="flex items-center gap-3 border-b px-4 py-3">
@@ -58,6 +97,16 @@ function SkillsLauncherBody({ skills, disabledReason, onLaunch }: SkillsLauncher
           className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
         />
         <span className="text-xs text-muted-foreground tabular-nums">{results.length}</span>
+        {canEdit ? (
+          <button
+            type="button"
+            aria-label={gt`New skill`}
+            onClick={() => setEditing({ skill: null })}
+            className="inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+          >
+            <PlusIcon aria-hidden className="size-4" />
+          </button>
+        ) : null}
       </div>
       {disabledReason ? (
         <p className="border-b bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
@@ -79,6 +128,7 @@ function SkillsLauncherBody({ skills, disabledReason, onLaunch }: SkillsLauncher
             key={`${skill.scope ?? ""}:${skill.name}`}
             role="option"
             aria-selected={index === active}
+            className="group/skill relative"
           >
             <button
               type="button"
@@ -111,6 +161,16 @@ function SkillsLauncherBody({ skills, disabledReason, onLaunch }: SkillsLauncher
                 ) : null}
               </span>
             </button>
+            {canEdit && isEditableSkill(skill) ? (
+              <button
+                type="button"
+                aria-label={gt`Edit skill`}
+                onClick={() => setEditing({ skill })}
+                className="absolute top-2 right-2 inline-flex size-7 cursor-pointer items-center justify-center rounded-md text-muted-foreground opacity-0 transition-opacity hover:bg-background hover:text-foreground focus-visible:opacity-100 group-hover/skill:opacity-100"
+              >
+                <PencilIcon aria-hidden className="size-3.5" />
+              </button>
+            ) : null}
           </li>
         ))}
       </ul>
