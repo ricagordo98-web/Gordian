@@ -6196,6 +6196,7 @@
   "5fe8a6634a3529f6": "피드백 보내는 중",
   "67a503b54c93e830": "메시지 불러오는 중",
   "1d71de619ed453a1": "워크트리 준비 중",
+  "8933724782caf630": "Open a thread to run a skill beside it.",
   "14e47f82040ceff1": "명령을 복사하는 중 클립보드 API를 사용할 수 없습니다.",
   "fe23c9028563a843": "명령을 클립보드에 복사하지 못했습니다.",
   "53aa3165c34a2082": "명령 복사",
@@ -21089,6 +21090,10 @@
     ["version"],
     " again from the update button."
   ],
+  "56b74515b80d312a": "Search skills",
+  "9202658afc17a39b": "No skills found.",
+  "962434d3c45f0511": "Opens in a side chat beside this thread.",
+  "df8213c32703e23b": "↑ ↓ to move · Enter to launch",
   "9e415f0ae5ad30e1": "제공자 업데이트가 중단되었습니다",
   "aed147971ae54e39": "복사하지 못했습니다",
   "6f1987ad33d55517": [["label"], " 채도 및 밝기"],

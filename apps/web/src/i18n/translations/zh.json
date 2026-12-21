@@ -6045,6 +6045,7 @@
   "5fe8a6634a3529f6": "正在发送反馈",
   "67a503b54c93e830": "正在加载消息",
   "1d71de619ed453a1": "正在准备工作树",
+  "8933724782caf630": "Open a thread to run a skill beside it.",
   "14e47f82040ceff1": "复制命令时剪贴板 API 不可用。",
   "fe23c9028563a843": "无法将命令复制到剪贴板。",
   "53aa3165c34a2082": "复制命令",
@@ -20737,6 +20738,10 @@
     ["version"],
     " again from the update button."
   ],
+  "56b74515b80d312a": "Search skills",
+  "9202658afc17a39b": "No skills found.",
+  "962434d3c45f0511": "Opens in a side chat beside this thread.",
+  "df8213c32703e23b": "↑ ↓ to move · Enter to launch",
   "9e415f0ae5ad30e1": "提供方更新已中断",
   "aed147971ae54e39": "复制失败",
   "6f1987ad33d55517": [["label"], " 饱和度与亮度"],
