@@ -607,6 +607,7 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarWorkingShelfEnabled: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   sidebarThreadGroupTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   sidebarWorkStateTint: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
+  sidebarNeedsYouSound: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(false))),
   sidebarWorkingPulse: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   // Days a thread may wait on its pull request before the row calls it out; 0 turns it off.
   sidebarPrStaleDays: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(3))),

@@ -458,6 +458,10 @@ export function threadTraversalDirectionFromCommand(
   return null;
 }
 
+export function isNextNeedsYouCommand(command: string | null): boolean {
+  return command === "thread.nextNeedsYou";
+}
+
 export function isThreadNavigationShortcut(
   event: ShortcutEventLike,
   keybindings: ResolvedKeybindingsConfig,

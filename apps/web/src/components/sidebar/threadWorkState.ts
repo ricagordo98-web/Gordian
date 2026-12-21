@@ -23,6 +23,11 @@ type WorkStateThread = Parameters<typeof resolveThreadListStatus>[0] &
     readonly title?: string;
     readonly settledAt?: string | null;
     readonly updatedAt?: string;
+    readonly latestRun?: {
+      readonly completedAt: string | null;
+      readonly startedAt: string | null;
+    } | null;
+    readonly latestUserMessageAt?: string | null;
   };
 
 /** The `(PR 312)` suffix a thread title carries while its pull request is open. */
@@ -32,11 +37,9 @@ export function hasPrTitleSuffix(title: string | undefined): boolean {
   return title !== undefined && PR_TITLE_SUFFIX.test(title);
 }
 
-/** An open pull request, or a linked one whose state is not known yet. */
+/** A linked pull request known to be open; the title suffix covers hosts that report no state. */
 function hasOpenPullRequest(thread: Pick<EnvironmentThreadShell, "pullRequests">) {
-  return thread.pullRequests.some(
-    (link) => link.snapshot === null || link.snapshot.state === "open",
-  );
+  return thread.pullRequests.some((link) => link.snapshot?.state === "open");
 }
 
 export function resolveThreadWorkState(thread: WorkStateThread): ThreadWorkState {
@@ -48,9 +51,20 @@ export function resolveThreadWorkState(thread: WorkStateThread): ThreadWorkState
 }
 
 /** Whole days since the thread last moved, or null when its last activity is unknown. */
-export function idleDays(thread: Pick<WorkStateThread, "updatedAt">, nowMs: number): number | null {
-  const updatedMs = Date.parse(thread.updatedAt ?? "");
-  return Number.isNaN(updatedMs) ? null : Math.max(0, Math.floor((nowMs - updatedMs) / 86_400_000));
+export function idleDays(
+  thread: Pick<WorkStateThread, "updatedAt" | "latestRun" | "latestUserMessageAt">,
+  nowMs: number,
+): number | null {
+  // `updatedAt` also moves for pinning, reordering and title edits, so real activity comes first.
+  const lastActive =
+    thread.latestRun?.completedAt ??
+    thread.latestRun?.startedAt ??
+    thread.latestUserMessageAt ??
+    thread.updatedAt;
+  const lastActiveMs = Date.parse(lastActive ?? "");
+  return Number.isNaN(lastActiveMs)
+    ? null
+    : Math.max(0, Math.floor((nowMs - lastActiveMs) / 86_400_000));
 }
 
 export interface ThreadWorkStateGroup<T> {

@@ -32,8 +32,9 @@ export function useThreadWorkStateDecor(
   const nowIso = useNowMinute();
   if (!tintEnabled) return { surfaceClassName: false, bar: null, staleBadge: null };
 
-  const idle = state === "waitingPr" && staleDays > 0 ? idleDays(thread, Date.parse(nowIso)) : null;
-  const stale = idle !== null && idle >= staleDays;
+  const waits = state === "waitingPr" || state === "needsYou";
+  const idle = waits ? idleDays(thread, Date.parse(nowIso)) : null;
+  const stale = state === "waitingPr" && idle !== null && staleDays > 0 && idle >= staleDays;
   return {
     surfaceClassName: cn(
       options.tintBackground && color.surface,
@@ -50,18 +51,19 @@ export function useThreadWorkStateDecor(
         )}
       />
     ),
-    staleBadge: stale ? (
-      <span className={cn("shrink-0 text-3xs font-medium tabular-nums", color.text)}>
-        {m(
-          msg`${plural(
-            { count: idle },
-            {
-              one: part`Waiting ${{ count: idle }} day`,
-              other: part`Waiting ${{ count: idle }} days`,
-            },
-          )}`,
-        )}
-      </span>
-    ) : null,
+    staleBadge:
+      idle !== null && idle >= 1 ? (
+        <span className={cn("shrink-0 text-3xs font-medium tabular-nums", color.text)}>
+          {m(
+            msg`${plural(
+              { count: idle },
+              {
+                one: part`Waiting ${{ count: idle }} day`,
+                other: part`Waiting ${{ count: idle }} days`,
+              },
+            )}`,
+          )}
+        </span>
+      ) : null,
   };
 }

@@ -40,8 +40,8 @@ describe("resolveThreadWorkState", () => {
     expect(resolveThreadWorkState(thread({ pullRequests: [link("open")] }))).toBe("waitingPr");
   });
 
-  it("counts a linked PR whose state is not known yet as open", () => {
-    expect(resolveThreadWorkState(thread({ pullRequests: [link(null)] }))).toBe("waitingPr");
+  it("does not treat a linked PR with no known state as open", () => {
+    expect(resolveThreadWorkState(thread({ pullRequests: [link(null)] }))).toBe("standby");
   });
 
   it("stops waiting once the PR is merged or closed", () => {
@@ -79,6 +79,12 @@ describe("pull request title suffix", () => {
     );
   });
 
+  it("keeps waiting on a PR of unknown state while the suffix is there", () => {
+    expect(resolveThreadWorkState(thread({ pullRequests: [link(null)], title: "X (PR 7)" }))).toBe(
+      "waitingPr",
+    );
+  });
+
   it("leaves the wait once the suffix is gone", () => {
     expect(resolveThreadWorkState(thread({ title: "GPP - Batch signing" }))).toBe("standby");
   });
@@ -99,6 +105,15 @@ describe("done and idle time", () => {
   it("counts whole days since the last activity", () => {
     const now = Date.parse("2026-12-21T12:00:00Z");
     expect(idleDays({ updatedAt: "2026-12-18T11:00:00Z" }, now)).toBe(3);
+    expect(
+      idleDays(
+        {
+          updatedAt: "2026-12-21T11:00:00Z",
+          latestRun: { startedAt: null, completedAt: "2026-12-16T11:00:00Z" },
+        },
+        now,
+      ),
+    ).toBe(5);
     expect(idleDays({}, now)).toBeNull();
   });
 });

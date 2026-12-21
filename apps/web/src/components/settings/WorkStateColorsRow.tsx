@@ -102,6 +102,16 @@ export function WorkStateColorsRow() {
             />
           </label>
           <label className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
+            {gt`Play a sound when a working thread starts needing you`}
+            <Switch
+              checked={settings.sidebarNeedsYouSound}
+              onCheckedChange={(checked) =>
+                updateSettings({ sidebarNeedsYouSound: Boolean(checked) })
+              }
+              aria-label={gt`Sound when a thread needs you`}
+            />
+          </label>
+          <label className="flex items-center justify-between gap-3 text-xs text-muted-foreground">
             {gt`Call out a pull request waiting for this many days (0 is off)`}
             <div className="w-20">
               <NumberField

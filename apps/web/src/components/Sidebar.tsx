@@ -107,6 +107,7 @@ import {
   shortcutLabelForCommand,
   threadJumpCommandForIndex,
   threadJumpIndexFromCommand,
+  isNextNeedsYouCommand,
   threadTraversalDirectionFromCommand,
 } from "../keybindings";
 import { isModelPickerOpen } from "../modelPickerVisibility";
@@ -297,7 +298,12 @@ import {
   sidebarFolderRowId,
 } from "./sidebar/SidebarProjectFolderHeader";
 import { SidebarWorkStateHeader } from "./sidebar/SidebarWorkState";
-import { groupThreadsByWorkState, type ThreadWorkState } from "./sidebar/threadWorkState";
+import {
+  groupThreadsByWorkState,
+  resolveThreadWorkState,
+  type ThreadWorkState,
+} from "./sidebar/threadWorkState";
+import { useNeedsYouSound } from "./sidebar/useNeedsYouSound";
 import {
   SidebarDragBoundary,
   SidebarSectionHeader,
@@ -3583,6 +3589,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       handleThreadContextMenu(threadRef, position, source, true),
   );
 
+  useNeedsYouSound(threadByKey);
+
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- subscribes to window keydown for thread navigation shortcuts using the current thread list
   useEffect(() => {
     const onWindowKeyDown = (event: KeyboardEvent, capture: boolean) => {
@@ -3594,7 +3602,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
         platform: navigator.platform,
         matchCommand: (candidate) =>
           capture
-            ? threadTraversalDirectionFromCommand(candidate) !== null
+            ? threadTraversalDirectionFromCommand(candidate) !== null ||
+              isNextNeedsYouCommand(candidate)
             : threadJumpIndexFromCommand(candidate) !== null,
         readContext: () => threadShortcutContext(routeThreadRef),
       });
@@ -3614,8 +3623,20 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       // bubble phase, because focused widgets (the SSH host suggestions) claim them.
       const traversalDirection = capture ? threadTraversalDirectionFromCommand(command) : null;
       const jumpIndex = capture ? null : threadJumpIndexFromCommand(command ?? "");
-      if (traversalDirection === null && jumpIndex === null) return;
+      const jumpsToNeedsYou = capture && isNextNeedsYouCommand(command);
+      if (traversalDirection === null && jumpIndex === null && !jumpsToNeedsYou) return;
       if (blockConfirmationShortcut(event)) return;
+      if (jumpsToNeedsYou) {
+        const from = routeRowKey === null ? -1 : orderedRowKeys.indexOf(routeRowKey);
+        const following = [...orderedRowKeys.slice(from + 1), ...orderedRowKeys.slice(0, from + 1)];
+        navigateToRowKey(
+          following.find((rowKey) => {
+            const candidate = threadByKey.get(rowKey);
+            return candidate !== undefined && resolveThreadWorkState(candidate) === "needsYou";
+          }) ?? null,
+        );
+        return;
+      }
       if (traversalDirection !== null) {
         navigateToRowKey(
           resolveAdjacentThreadId({
