@@ -573,6 +573,8 @@ export type ProjectWriteFileResult = typeof ProjectWriteFileResult.Type;
 export const ProjectWriteSkillInput = Schema.Struct({
   /** Folder name of the skill under the server user's `~/.claude/skills`. */
   name: TrimmedNonEmptyString.check(Schema.isMaxLength(100)),
+  /** Fails instead of replacing a skill that already exists. */
+  createOnly: Schema.optional(Schema.Boolean),
   contents: Schema.String,
 });
 export type ProjectWriteSkillInput = typeof ProjectWriteSkillInput.Type;

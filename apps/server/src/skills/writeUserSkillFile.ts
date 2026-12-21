@@ -36,6 +36,14 @@ export const writeUserSkillFile = Effect.fn("writeUserSkillFile")(function* (
       message: "Refusing to write a skill through a symbolic link.",
     });
   }
+  if (input.createOnly === true) {
+    const exists = yield* fileSystem.exists(target).pipe(Effect.orElseSucceed(() => false));
+    if (exists) {
+      return yield* new ProjectWriteSkillError({
+        message: "A skill with this name already exists.",
+      });
+    }
+  }
   yield* fileSystem
     .makeDirectory(folderPath, { recursive: true })
     .pipe(Effect.mapError(fail("Could not create the skill folder.")));

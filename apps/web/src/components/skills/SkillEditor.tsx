@@ -43,6 +43,7 @@ export function SkillEditor({ skill, environmentId, cwd, onBack, onSaved }: Skil
   const [loading, setLoading] = useState(skill !== null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [readFailed, setReadFailed] = useState(false);
 
   // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- loads the skill file once when the editor opens
   useEffect(() => {
@@ -57,24 +58,25 @@ export function SkillEditor({ skill, environmentId, cwd, onBack, onSaved }: Skil
       { refresh: true, signal: AbortSignal.timeout(15_000) },
     ).then((result) => {
       if (cancelled) return;
-      if (result._tag === "Success") setText(result.value.contents);
-      else setError(gt`Could not read this skill.`);
+      if (result._tag === "Success" && !result.value.truncated) setText(result.value.contents);
+      else setReadFailed(true);
       setLoading(false);
     });
     return () => {
       cancelled = true;
     };
-  }, [skill, environmentId, cwd, gt]);
+  }, [skill, environmentId, cwd]);
 
   const trimmedName = name.trim();
-  const canSave = !loading && !saving && trimmedName.length > 0 && text.trim().length > 0;
+  const canSave =
+    !loading && !readFailed && !saving && trimmedName.length > 0 && text.trim().length > 0;
 
   const save = async () => {
     setSaving(true);
     setError(null);
     const result = await writeSkill({
       environmentId,
-      input: { name: trimmedName, contents: text },
+      input: { name: trimmedName, contents: text, createOnly: skill === null },
     });
     setSaving(false);
     if (result._tag === "Failure") {
@@ -112,6 +114,9 @@ export function SkillEditor({ skill, environmentId, cwd, onBack, onSaved }: Skil
           spellCheck={false}
         />
       </label>
+      {readFailed ? (
+        <p className="text-xs text-destructive-foreground">{gt`Could not read this skill, so it cannot be edited here.`}</p>
+      ) : null}
       {error ? <p className="text-xs text-destructive-foreground">{error}</p> : null}
       <div className="flex items-center justify-between">
         <span className="text-xs text-muted-foreground">

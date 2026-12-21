@@ -1,5 +1,4 @@
 import type { EnvironmentId, ServerProviderSkill } from "@t3tools/contracts";
-import { resolveProviderSkillSourceKind } from "@t3tools/client-runtime/providerSkills";
 import { formatProviderSkillDisplayName } from "@t3tools/shared/inlineSkills";
 import { useGT } from "gt-react";
 import { PencilIcon, PlusIcon, SearchIcon, ZapIcon } from "lucide-react";
@@ -24,10 +23,8 @@ interface SkillsLauncherDialogProps {
 }
 
 function isEditableSkill(skill: ServerProviderSkill): boolean {
-  return (
-    resolveProviderSkillSourceKind(skill) === "personal" &&
-    skill.path.replaceAll("\\", "/").includes("/.claude/skills/")
-  );
+  const path = skill.path.replaceAll("\\", "/");
+  return path.includes("/.claude/skills/") && !path.includes("/plugins/");
 }
 
 function SkillsLauncherBody({
