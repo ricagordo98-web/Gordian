@@ -2,7 +2,7 @@ import { useAtomValue } from "@effect/atom-react";
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import { thrownErrorMessage } from "@t3tools/client-runtime/errors";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
-import { executeAtomQuery, squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
 import { resolveProjectSettings } from "@t3tools/shared/projectSettings";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
@@ -12,9 +12,9 @@ import { useState } from "react";
 import { useEnvironmentSettings } from "~/hooks/useSettings";
 import { newMessageId, newThreadId } from "~/lib/utils";
 import { deriveProviderInstanceEntries } from "../../providerInstances";
-import { appAtomRegistry } from "../../rpc/atomRegistry";
 import { EMPTY_SERVER_PROVIDERS, serverEnvironment } from "../../state/server";
 import { threadEnvironment } from "../../state/threads";
+import { useAtomCommand } from "../../state/use-atom-command";
 import { useOrchestrationCommand } from "../../state/use-orchestration-command";
 import { vcsEnvironment } from "../../state/vcs";
 import { buildThreadRouteParams } from "../../threadRoutes";
@@ -53,6 +53,7 @@ export function StartTaskButton({ task, project, newWorktree }: StartTaskButtonP
   const providers =
     useAtomValue(serverEnvironment.providersValueAtom(environmentId)) ?? EMPTY_SERVER_PROVIDERS;
   const startTurn = useOrchestrationCommand(threadEnvironment.startTurn, { reportFailure: false });
+  const readRefs = useAtomCommand(vcsEnvironment.readRefs, { reportFailure: false });
   const [starting, setStarting] = useState(false);
 
   const fail = (description: string) => {
@@ -73,16 +74,15 @@ export function StartTaskButton({ task, project, newWorktree }: StartTaskButtonP
     const projectSettings = resolveProjectSettings(settings, project.id, project).settings;
     let baseBranch: string | null = null;
     if (newWorktree) {
-      const refs = await executeAtomQuery(
-        appAtomRegistry,
-        vcsEnvironment.listRefs({ environmentId, input: { cwd: project.workspaceRoot } }),
-        { refresh: true, signal: AbortSignal.timeout(15_000) },
-      );
-      const isRepo = refs._tag !== "Success" || refs.value.isRepo;
-      const list = refs._tag === "Success" ? refs.value.refs : [];
+      const refs = await readRefs({ environmentId, input: { cwd: project.workspaceRoot } });
+      if (refs._tag === "Failure") {
+        fail(thrownErrorMessage(squashAtomCommandFailure(refs), m) ?? gt`An error occurred.`);
+        return;
+      }
+      const list = refs.value.refs;
       baseBranch =
         (list.find((ref) => ref.current) ?? list.find((ref) => ref.isDefault))?.name ?? null;
-      if (isRepo && baseBranch === null) {
+      if (refs.value.isRepo && baseBranch === null) {
         fail(gt`No branch found to start a worktree from. Turn off the new worktree option.`);
         return;
       }

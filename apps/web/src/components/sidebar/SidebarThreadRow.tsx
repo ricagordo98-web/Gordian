@@ -1341,6 +1341,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
     resolveThreadWorkState(thread) === "standby";
   const [manualDropEdge, setManualDropEdge] = useState<"before" | "after" | null>(null);
   const manualScope = props.manualOrderScope;
+  const [manualDragging, setManualDragging] = useState(false);
   const workState = resolveThreadWorkState(thread);
   const workStateDecor = useThreadWorkStateDecor(thread, {
     tintBackground: !props.isActive && !isSelected && props.sweepAction === null,
@@ -1367,6 +1368,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       (status === "preparing" || status === "working") &&
       "opacity-70 transition-opacity hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none",
     workStateDecor.surfaceClassName,
+    manualDragging && "opacity-40",
     manualDropEdge === "before" &&
       "before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-0.5 before:bg-primary",
     manualDropEdge === "after" &&
@@ -2137,8 +2139,24 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
                   event.dataTransfer.effectAllowed = "move";
                   event.dataTransfer.setData("text/plain", "");
                   startManualDrag(manualScope, threadKey);
+                  // The handle alone is too small to follow, so the whole row travels with the pointer.
+                  const row =
+                    event.currentTarget.closest("li") ?? event.currentTarget.parentElement;
+                  if (row) {
+                    const rect = row.getBoundingClientRect();
+                    event.dataTransfer.setDragImage(
+                      row,
+                      event.clientX - rect.left,
+                      event.clientY - rect.top,
+                    );
+                  }
+                  // Faded a frame later, after the browser has taken its picture of the row.
+                  requestAnimationFrame(() => setManualDragging(true));
                 }}
-                onDragEnd={endManualDrag}
+                onDragEnd={() => {
+                  setManualDragging(false);
+                  endManualDrag();
+                }}
               >
                 <GripVerticalIcon aria-hidden className="size-3" />
               </span>
