@@ -25,6 +25,16 @@ const NO_THREADS: ReadonlyArray<LinkedThread> = [];
 const needsAttention = (branch: BranchInfo) =>
   branch.uncommitted > 0 || branch.unpushed > 0 || branch.behindRemote > 0;
 
+const withoutLocalBranch = (overview: BranchOverview, name: string): BranchOverview => ({
+  ...overview,
+  branches: overview.branches.flatMap((branch) => {
+    if (branch.name !== name) return [branch];
+    return branch.hasRemote
+      ? [{ ...branch, hasLocal: false, worktreePath: null, unpushed: 0, behindRemote: 0 }]
+      : [];
+  }),
+});
+
 function RepositoryBranches({
   project,
   projects,
@@ -88,11 +98,14 @@ function RepositoryBranches({
       if (result._tag === "Failure") {
         const failure = squashAtomCommandFailure(result);
         failed = `${branch}: ${failure instanceof Error ? failure.message : ""}`;
+      } else if (action === "delete") {
+        // Removing a worktree can take seconds, so each branch leaves the list as it goes.
+        setOverview((current) => current && withoutLocalBranch(current, branch));
       }
     }
     setBusy(false);
     await load(false);
-    setError(failed);
+    if (failed !== null) setError(failed);
   };
 
   const linked = threadsByBranch(project, projects, threads);

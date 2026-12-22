@@ -1,4 +1,5 @@
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import {
   type BranchActionResult,
   type BranchInfo,
@@ -166,6 +167,7 @@ const describeBranch = Effect.fn("BranchManager.describeBranch")(function* (
     readonly trees: ReadonlyMap<string, string>;
   },
 ) {
+  const fileSystem = yield* FileSystem.FileSystem;
   const fullRef = ref.local ? `refs/heads/${ref.name}` : `refs/remotes/origin/${ref.name}`;
   const contained = (base: string | null) =>
     base === null ? Effect.succeed(null) : isContained(cwd, fullRef, base);
@@ -180,7 +182,18 @@ const describeBranch = Effect.fn("BranchManager.describeBranch")(function* (
       ? yield* count(cwd, ["rev-list", "--count", `${fullRef}..refs/remotes/origin/${ref.name}`])
       : 0;
   const worktreePath = context.trees.get(ref.name) ?? null;
-  const uncommitted = worktreePath === null ? 0 : yield* uncommittedCount(worktreePath);
+  const uncommitted =
+    worktreePath === null
+      ? 0
+      : yield* uncommittedCount(worktreePath).pipe(
+          // Git still lists a worktree whose folder is being deleted, or already is.
+          Effect.catch((error) =>
+            fileSystem.exists(worktreePath).pipe(
+              Effect.orElseSucceed(() => true),
+              Effect.flatMap((exists) => (exists ? Effect.fail(error) : Effect.succeed(0))),
+            ),
+          ),
+        );
   return {
     name: ref.name,
     isCurrent: ref.name === context.current,
