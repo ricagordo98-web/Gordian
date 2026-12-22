@@ -639,6 +639,15 @@ export const ClientSettingsSchema = Schema.Struct({
   sidebarDailyReport: Schema.Struct({ date: Schema.String, text: Schema.String }).pipe(
     Schema.withDecodingDefault(Effect.succeed({ date: "", text: "" })),
   ),
+  // Keyed by "environmentId:projectId".
+  sidebarProjectOptions: Schema.Record(
+    Schema.String,
+    Schema.Struct({
+      pullRequests: Schema.optional(Schema.Boolean),
+      publish: Schema.optional(Schema.Boolean),
+      publishNote: Schema.optional(Schema.String),
+    }),
+  ).pipe(Schema.withDecodingDefault(Effect.succeed({}))),
   sidebarWorkingPulse: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   // Days a thread may wait on its pull request before the row calls it out; 0 turns it off.
   sidebarPrStaleDays: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(3))),

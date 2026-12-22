@@ -385,6 +385,8 @@ import { useSideChat } from "./chat/useSideChat";
 import { useProviderWorkspaceSnapshotRefresh } from "./chat/useProviderWorkspaceSnapshotRefresh";
 import { hasPrTitleSuffix } from "./sidebar/threadWorkState";
 import { settleAndAdvance } from "../settleAndAdvance";
+import { PublishDialog } from "./chat/PublishDialog";
+import { projectOptionsKey, resolveProjectOptions } from "../projectOptions";
 import { CloseThreadDialog } from "./chat/CloseThreadDialog";
 import { SkillsLauncherDialog } from "./skills/SkillsLauncherDialog";
 import { useSkillsLauncherStore } from "../skillsLauncherStore";
@@ -510,6 +512,14 @@ import type { CodexArtifactTemplate } from "@t3tools/shared/codexArtifactTemplat
 const EMPTY_FEEDBACK_SUBMISSIONS: ReadonlyArray<CodexFeedbackSubmission> = [];
 const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];
 // Sent in the thread so the user's PR skill validates the pull request and cleans up.
+function publishRequest(note: string): string {
+  const request =
+    "Publica este projeto agora, usando o processo de publicação do próprio projeto (script de publicação, pasta de deploy ou push para o repositório). Não abras pull request. Se não for claro como se publica, pergunta-me antes de fazer. No fim diz-me o que foi publicado e onde.";
+  const instructions = note.trim();
+  if (instructions === "") return request;
+  // oxlint-disable-next-line t3code/no-untranslated-copy -- instructions for the agent, not interface copy
+  return `${request}\n\nComo se publica este projeto: ${instructions}`;
+}
 const CREATE_PULL_REQUEST_REQUEST =
   "$pr-tfs-development Sincroniza com o development, faz commit e push do que está acordado e abre o pull request para development.";
 const CLOSE_THREAD_REQUEST =
@@ -2371,6 +2381,21 @@ export default function ChatView(props: ChatViewProps) {
   const closeWithoutPullRequestStable = useStableCallback(() => {
     if (activeThreadRef) settleAndAdvance(activeThreadRef);
   });
+  const savedProjectOptions = useClientSettings((settings) => settings.sidebarProjectOptions);
+  const projectOptions = resolveProjectOptions(
+    savedProjectOptions,
+    activeProject ? projectOptionsKey(activeProject.environmentId, activeProject.id) : null,
+  );
+  const publishStable = useStableCallback(() => {
+    void sendAppMessage(publishRequest(projectOptions.publishNote)).catch((error: unknown) => {
+      if (activeThread) {
+        setThreadError(
+          activeThread.id,
+          error instanceof Error ? error.message : gt`Could not ask to publish.`,
+        );
+      }
+    });
+  });
   const createPullRequestStable = useStableCallback(() => {
     void sendAppMessage(CREATE_PULL_REQUEST_REQUEST).catch((error: unknown) => {
       if (activeThread) {
@@ -4208,6 +4233,7 @@ export default function ChatView(props: ChatViewProps) {
             {inlineRightPanelOwnsTitleBar ? threadPanelHeaderControl : null}
             <ChatHeader
               showUsage={sidebarLook === "gordian"}
+              showCloseThread={projectOptions.pullRequests}
               usageCwd={gitCwd}
               usageProviderInstanceId={activeProviderInstanceId}
               usageModel={activeUsageModel}
@@ -4979,6 +5005,14 @@ export default function ChatView(props: ChatViewProps) {
           onClose={closeThreadStable}
           onCreatePullRequest={createPullRequestStable}
           onCloseWithoutPullRequest={closeWithoutPullRequestStable}
+        />
+      ) : null}
+      {!embedded && !poppedOut && isServerThread && projectOptions.publish && activeProject ? (
+        <PublishDialog
+          projectName={activeProject.title}
+          running={isWorking}
+          hasUncommittedChanges={gitStatusQuery.data?.hasWorkingTreeChanges === true}
+          onPublish={publishStable}
         />
       ) : null}
       {!embedded && !poppedOut ? (

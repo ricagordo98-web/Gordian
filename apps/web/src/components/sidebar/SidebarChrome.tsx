@@ -4,8 +4,10 @@ import {
   ChartNoAxesColumnIcon,
   ListChecksIcon,
   SettingsIcon,
+  UploadIcon,
   ZapIcon,
 } from "lucide-react";
+import { usePublishStore } from "../../publishStore";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { useTodoPanelStore } from "../../todoPanelStore";
 import { useClientSettings } from "../../hooks/useSettings";
@@ -242,6 +244,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
   const navigateToMainApp = useNavigateToMainApp();
   const gt = useGT();
   const hasSkillsHost = useSkillsLauncherStore((state) => state.hosts > 0);
+  const canPublish = usePublishStore((state) => state.hosts > 0);
   const openTaskCount = useClientSettings(
     (settings) => settings.sidebarTodos.filter((todo) => !todo.done).length,
   );
@@ -355,6 +358,13 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             label={gt`Tasks`}
             onClick={() => useTodoPanelStore.getState().setOpen(true)}
           />
+          {canPublish ? (
+            <SidebarUtilityItem
+              icon={<UploadIcon />}
+              label={gt`Publish`}
+              onClick={() => usePublishStore.getState().setOpen(true)}
+            />
+          ) : null}
           {hasSkillsHost ? (
             <SidebarUtilityItem
               icon={<ZapIcon />}

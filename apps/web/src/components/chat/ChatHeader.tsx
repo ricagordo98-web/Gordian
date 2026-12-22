@@ -16,7 +16,7 @@ import {
   squashAtomCommandFailure,
 } from "@t3tools/client-runtime/state/runtime";
 import { T, useGT, Var } from "gt-react";
-import { CheckCheckIcon, ChevronDownIcon, ZapIcon } from "lucide-react";
+import { CheckCheckIcon, ChevronDownIcon } from "lucide-react";
 import {
   memo,
   useEffect,
@@ -56,7 +56,6 @@ import { GuestShareIndicator } from "./GuestShareControls";
 import { ChatHeaderUsage } from "./ChatHeaderUsage";
 import { ChatHeaderNav } from "./ChatHeaderNav";
 import type { ThreadDetailsUsageInput } from "./ThreadDetailsUsage";
-import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { useCloseThreadStore } from "../../closeThreadStore";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 
@@ -75,6 +74,8 @@ interface ChatHeaderProps {
   onOpenProjectSettings?: (() => void) | undefined;
   onFindInThread?: ((threadRef: ScopedThreadRef) => void) | undefined;
   /** Usage limits and context window shown at the right of the top bar. */
+  /** Offers the close-out flow; off for projects that do not use pull requests. */
+  showCloseThread?: boolean | undefined;
   showUsage?: boolean | undefined;
   usageCwd?: string | null | undefined;
   usageProviderInstanceId?: ThreadDetailsUsageInput["providerInstanceId"] | undefined;
@@ -106,6 +107,7 @@ export const ChatHeader = memo(function ChatHeader({
   onNewThreadInProject,
   onOpenProjectSettings,
   onFindInThread,
+  showCloseThread,
   showUsage,
   usageCwd,
   usageProviderInstanceId,
@@ -484,7 +486,7 @@ export const ChatHeader = memo(function ChatHeader({
         />
       ) : null}
       {showUsage ? <ChatHeaderNav /> : null}
-      {isServerThread ? (
+      {isServerThread && showCloseThread ? (
         <SharedTooltipTrigger
           render={
             <button
@@ -497,21 +499,6 @@ export const ChatHeader = memo(function ChatHeader({
           label={gt`Close thread`}
         >
           <CheckCheckIcon aria-hidden className="size-4" />
-        </SharedTooltipTrigger>
-      ) : null}
-      {isServerThread ? (
-        <SharedTooltipTrigger
-          render={
-            <button
-              type="button"
-              aria-label={gt`Skills`}
-              onClick={() => useSkillsLauncherStore.getState().setOpen(true)}
-              className="inline-flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [-webkit-app-region:no-drag]"
-            />
-          }
-          label={gt`Skills`}
-        >
-          <ZapIcon aria-hidden className="size-4" />
         </SharedTooltipTrigger>
       ) : null}
     </div>

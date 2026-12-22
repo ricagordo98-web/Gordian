@@ -39,12 +39,22 @@ function SkillsLauncherBody({
   onSaved,
 }: SkillsLauncherDialogProps) {
   const gt = useGT();
+  const insert = useSkillsLauncherStore((state) => state.insert);
   const [editing, setEditing] = useState<{ skill: ServerProviderSkill | null } | null>(null);
   const [query, setQuery] = useState("");
   const [activeIndex, setActiveIndex] = useState(0);
   const results = searchProviderSkills(skills, query);
   const active = Math.min(activeIndex, Math.max(results.length - 1, 0));
-  const launchable = disabledReason === null;
+  // A composer only adds the skill to its message, so it needs no side chat.
+  const launchable = insert !== null || disabledReason === null;
+  const launch = (skill: ServerProviderSkill) => {
+    if (insert === null) {
+      onLaunch(skill);
+      return;
+    }
+    useSkillsLauncherStore.getState().setOpen(false);
+    insert(`$${skill.name} `);
+  };
 
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLInputElement>) => {
     if (event.key === "ArrowDown") {
@@ -57,7 +67,7 @@ function SkillsLauncherBody({
       const skill = results[active];
       if (skill && launchable) {
         event.preventDefault();
-        onLaunch(skill);
+        launch(skill);
       }
     }
   };
@@ -108,7 +118,7 @@ function SkillsLauncherBody({
           </button>
         ) : null}
       </div>
-      {disabledReason ? (
+      {disabledReason && insert === null ? (
         <p className="border-b bg-muted/40 px-4 py-2 text-xs text-muted-foreground">
           {disabledReason}
         </p>
@@ -134,7 +144,7 @@ function SkillsLauncherBody({
               type="button"
               disabled={!launchable}
               onMouseEnter={() => setActiveIndex(index)}
-              onClick={() => onLaunch(skill)}
+              onClick={() => launch(skill)}
               className={cn(
                 "flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60",
                 index === active ? "bg-accent text-accent-foreground" : "hover:bg-accent/50",
@@ -175,7 +185,11 @@ function SkillsLauncherBody({
         ))}
       </ul>
       <div className="flex items-center justify-between border-t px-4 py-2 text-xs text-muted-foreground">
-        <span>{gt`Opens in a side chat beside this thread.`}</span>
+        <span>
+          {insert === null
+            ? gt`Opens in a side chat beside this thread.`
+            : gt`Adds the skill to your message.`}
+        </span>
         <span>{gt`↑ ↓ to move · Enter to launch`}</span>
       </div>
     </>

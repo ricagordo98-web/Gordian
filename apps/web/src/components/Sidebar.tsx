@@ -145,7 +145,7 @@ import { isCommandPaletteOpen, openCommandPalette } from "../commandPaletteBus";
 import { registerAdvanceToNextThread } from "../advanceToNextThread";
 import { registerSettleAndAdvance, registerSnoozeAndAdvance } from "../settleAndAdvance";
 import { resolveThreadActionProjectRef, startNewThreadFromContext } from "../lib/chatThreadActions";
-import { updateClientSettings, useClientSettings } from "../hooks/useSettings";
+import { getClientSettings, updateClientSettings, useClientSettings } from "../hooks/useSettings";
 import { useCopyToClipboard } from "../hooks/useCopyToClipboard";
 import { useLocalStorage } from "../hooks/useLocalStorage";
 import {
@@ -377,6 +377,7 @@ export const sidebarProviderEntriesAtom = Atom.make((get) => {
 
 // Most sidebar renders, such as each environment's reconnect, leave a row's props unchanged.
 import { useCloseThreadStore } from "../closeThreadStore";
+import { projectOptionsKey, resolveProjectOptions } from "../projectOptions";
 import { useDailyReportStore } from "../dailyReportStore";
 import { DailyReportDialog } from "./sidebar/DailyReportDialog";
 import { SidebarProjectFilter, type ProjectFilterEntry } from "./sidebar/SidebarProjectFilter";
@@ -3454,7 +3455,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                 canTurnIntoProject: canTurnThreadIntoProject(threadRef),
                 canRename: !fromSearch,
                 canEditProject: threadProjectGroup !== undefined,
-                canCloseThread: threadKey === routeThreadKey,
+                canCloseThread:
+                  threadKey === routeThreadKey &&
+                  resolveProjectOptions(
+                    getClientSettings().sidebarProjectOptions,
+                    projectOptionsKey(thread.environmentId, thread.projectId),
+                  ).pullRequests,
                 // With Labs off, an open window still offers its way back.
                 canPopout: threadPopoutsSupported && (threadPopoutWindowsEnabled || wasPoppedOut),
                 isPoppedOut: wasPoppedOut,

@@ -2,7 +2,10 @@ import { create } from "zustand";
 
 interface SkillsLauncherState {
   readonly open: boolean;
+  /** Set when a composer asked for a skill: it is added to that message instead of a side chat. */
+  readonly insert: ((text: string) => void) | null;
   readonly setOpen: (open: boolean) => void;
+  readonly openForComposer: (insert: (text: string) => void) => void;
   /** How many chat views can show the launcher; entry points hide when none can. */
   readonly hosts: number;
   readonly registerHost: () => () => void;
@@ -10,7 +13,9 @@ interface SkillsLauncherState {
 
 export const useSkillsLauncherStore = create<SkillsLauncherState>((set) => ({
   open: false,
-  setOpen: (open) => set({ open }),
+  insert: null,
+  setOpen: (open) => set(open ? { open, insert: null } : { open }),
+  openForComposer: (insert) => set({ open: true, insert }),
   hosts: 0,
   registerHost: () => {
     set((state) => ({ hosts: state.hosts + 1 }));

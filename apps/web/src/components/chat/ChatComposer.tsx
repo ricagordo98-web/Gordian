@@ -1,3 +1,4 @@
+import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { copySnapshot } from "./copySnapshot";
 import { composerRequiresModifier } from "@t3tools/client-runtime/composer-shortcut-context";
 import { voiceMessageDuration } from "@t3tools/shared/speech";
@@ -4796,7 +4797,13 @@ export const ChatComposer = memo(function ChatComposer(props: ChatComposerProps)
     ) : null;
   const composerSkillsButton =
     showComposerAttachAction && !speechInput.freezesEditor ? (
-      <ComposerSkillsButton onClick={() => insertComposerTextAtEndStable("$")} />
+      <ComposerSkillsButton
+        onClick={() => {
+          const launcher = useSkillsLauncherStore.getState();
+          if (launcher.hosts > 0) launcher.openForComposer(insertComposerTextAtEndStable);
+          else insertComposerTextAtEndStable("$");
+        }}
+      />
     ) : null;
   // Resolved outside the footer's JSX: inline, the prompt becomes a dependency of the whole footer and every typed character rebuilds it.
   const alternateSendShortcutLabel = shortcutLabelForCommand(
