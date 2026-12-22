@@ -648,6 +648,9 @@ export const ClientSettingsSchema = Schema.Struct({
       publishNote: Schema.optional(Schema.String),
     }),
   ).pipe(Schema.withDecodingDefault(Effect.succeed({}))),
+  sidebarSyncScope: Schema.Literals(["current", "all"]).pipe(
+    Schema.withDecodingDefault(Effect.succeed("current" as const)),
+  ),
   sidebarWorkingPulse: Schema.Boolean.pipe(Schema.withDecodingDefault(Effect.succeed(true))),
   // Days a thread may wait on its pull request before the row calls it out; 0 turns it off.
   sidebarPrStaleDays: Schema.Number.pipe(Schema.withDecodingDefault(Effect.succeed(3))),

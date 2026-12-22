@@ -2,11 +2,14 @@ import {
   ArrowLeftIcon,
   ArrowRightIcon,
   ChartNoAxesColumnIcon,
+  GitBranchIcon,
   ListChecksIcon,
   SettingsIcon,
   UploadIcon,
   ZapIcon,
 } from "lucide-react";
+import { useBranchManagerStore } from "../../branchManagerStore";
+import { BranchManagerDialog } from "../branches/BranchManagerDialog";
 import { usePublishStore } from "../../publishStore";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { useTodoPanelStore } from "../../todoPanelStore";
@@ -358,6 +361,11 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
             label={gt`Tasks`}
             onClick={() => useTodoPanelStore.getState().setOpen(true)}
           />
+          <SidebarUtilityItem
+            icon={<GitBranchIcon />}
+            label={gt`Branches`}
+            onClick={() => useBranchManagerStore.getState().openFor(null)}
+          />
           {canPublish ? (
             <SidebarUtilityItem
               icon={<UploadIcon />}
@@ -376,6 +384,7 @@ const SidebarUtilityMenu = memo(function SidebarUtilityMenu() {
       )}
       <SidebarThreadUndoNotice />
       <TaskListDialog />
+      <BranchManagerDialog />
       <SidebarUpdatePill />
       <SidebarHostPressureWarning />
     </SidebarMenu>

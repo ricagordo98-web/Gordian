@@ -53,6 +53,7 @@ import { cn } from "../../lib/utils";
 import { SlidersHorizontalIcon } from "lucide-react";
 import { ThreadDetailsControl } from "./ThreadDetailsControl";
 import { ThreadDetailsPullRequestsRow } from "./ThreadDetailsPullRequestsRow";
+import { ThreadDetailsBranchRows } from "./ThreadDetailsBranchRows";
 import {
   THREAD_DETAILS_PANEL_ICON_CLASS,
   THREAD_DETAILS_PANEL_LABEL_CLASS,
@@ -273,6 +274,9 @@ export function ThreadDetailsPanel(props: ThreadDetailsPanelProps) {
                 />
               ) : null}
               {usageInHeader ? <ThreadDetailsPullRequestsRow /> : null}
+              {project && project.isScratch !== true ? (
+                <ThreadDetailsBranchRows project={project} />
+              ) : null}
             </>
           ),
           branch:
