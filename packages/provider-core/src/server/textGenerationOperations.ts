@@ -12,6 +12,7 @@ import {
   buildCommitMessagePrompt,
   buildPrContentPrompt,
   buildReviewGuidePrompt,
+  buildTaskListPrompt,
   buildThreadTitlePrompt,
 } from "./textGenerationPrompts.ts";
 import {
@@ -244,7 +245,19 @@ export function fromRunner(
     });
   });
 
+  const generateTaskList: NonNullable<ProviderTextGeneration["generateTaskList"]> = Effect.fn(
+    `${name}.generateTaskList`,
+  )(function* (input) {
+    return yield* run({
+      operation: "generateTaskList",
+      cwd: input.cwd,
+      modelSelection: input.modelSelection,
+      ...buildTaskListPrompt(input),
+    });
+  });
+
   return {
+    generateTaskList,
     generateCommitMessage,
     generatePrContent,
     generateBranchName,

@@ -108,6 +108,7 @@ import {
   ProjectSearchContentsError,
   ProjectSearchEntriesError,
   ProjectWriteFileError,
+  TaskExtractError,
   ProjectMutationError,
   ProviderUploadFeedbackError,
   ProviderSetupError,
@@ -326,6 +327,7 @@ import * as PullRequestSyncReactor from "./orchestration-v2/PullRequestSyncReact
 import * as SourceControlDiscovery from "./sourceControl/SourceControlDiscovery.ts";
 import * as OtlpEndpointCheck from "./observability/OtlpEndpointCheck.ts";
 import * as TextGenerators from "./textGeneration/TextGenerators.ts";
+import * as TextGeneration from "./textGeneration/TextGeneration.ts";
 import * as SourceControlRepositoryService from "./sourceControl/SourceControlRepositoryService.ts";
 import * as SourceControlSignIn from "./sourceControl/SourceControlSignIn.ts";
 import * as SourceControlBuiltInDrivers from "./sourceControl/builtInDrivers.ts";
@@ -3450,6 +3452,7 @@ const layerWsRpc = (
         const layoutCommandApprovalWrites =
           yield* LayoutCommandApprovalWrites.LayoutCommandApprovalWrites;
         const workspaceFileSystem = yield* WorkspaceFileSystem.WorkspaceFileSystem;
+        const textGeneration = yield* TextGeneration.TextGeneration;
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
         const usageLimitSources = yield* UsageLimitSources.UsageLimitSources;
         const sourceControlDiscovery = yield* SourceControlDiscovery.SourceControlDiscovery;
@@ -4669,6 +4672,16 @@ const layerWsRpc = (
               ),
             ),
           [WS_METHODS.projectsWriteSkill]: (input) => writeUserSkillFile(input),
+          [WS_METHODS.tasksExtract]: (input) =>
+            textGeneration.generateTaskList
+              ? textGeneration
+                  .generateTaskList({ ...input, cwd: config.cwd })
+                  .pipe(
+                    Effect.mapError(
+                      (cause) => new TaskExtractError({ message: cause.message, cause }),
+                    ),
+                  )
+              : Effect.fail(new TaskExtractError({ message: "Creating tasks is not available." })),
           [WS_METHODS.projectsMutate]: (mutation) =>
             startup.enqueueCommand(mutateProject(mutation)).pipe(
               Effect.mapError(

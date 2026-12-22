@@ -18,6 +18,7 @@ import {
 } from "../ui/dialog";
 import { Switch } from "../ui/switch";
 import { ProjectPicker } from "./ProjectPicker";
+import { TaskAssistant } from "./TaskAssistant";
 import { TaskCard } from "./TaskCard";
 import {
   saveTasks,
@@ -35,6 +36,7 @@ function TaskListBody() {
   const projects = useProjects().filter(
     (project) => project.isScratch !== true && project.archivedAt == null,
   );
+  const [mode, setMode] = useState<"quick" | "claude">("quick");
   const [draft, setDraft] = useState("");
   const [draftProject, setDraftProject] = useState<EnvironmentProject | null>(null);
   const [filter, setFilter] = useState<TaskStatus | null>(null);
@@ -114,23 +116,57 @@ function TaskListBody() {
         )}
       </DialogHeader>
       <DialogPanel>
-        <div className="flex flex-col gap-3 rounded-xl border bg-muted/40 p-3 transition-colors focus-within:border-ring">
-          <input
-            autoFocus
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={handleKeyDown}
-            placeholder={gt`What needs to be done?`}
-            aria-label={gt`Add a task`}
-            className="min-w-0 bg-transparent px-1 py-1 text-sm outline-none placeholder:text-muted-foreground"
-          />
-          <div className="flex items-center justify-between gap-2">
-            <ProjectPicker projects={projects} selected={project} onSelect={setDraftProject} />
-            <Button size="xs" disabled={draft.trim().length === 0} onClick={add}>
-              {gt`Add task`}
-            </Button>
-          </div>
+        <div className="flex gap-4 border-b text-xs font-medium">
+          {(
+            [
+              ["quick", gt`Quick add`],
+              ["claude", gt`Ask Claude`],
+            ] as const
+          ).map(([value, label]) => (
+            <button
+              key={value}
+              type="button"
+              aria-pressed={mode === value}
+              onClick={() => setMode(value)}
+              className={cn(
+                "-mb-px cursor-pointer border-b-2 pb-2 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                mode === value
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {label}
+            </button>
+          ))}
         </div>
+
+        {mode === "claude" ? (
+          <TaskAssistant
+            projects={projects}
+            onAdd={(added) => {
+              saveTasks([...added, ...tasks]);
+              setFilter(null);
+            }}
+          />
+        ) : (
+          <div className="flex flex-col gap-3 rounded-xl border bg-muted/40 p-3 transition-colors focus-within:border-ring">
+            <input
+              autoFocus
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              onKeyDown={handleKeyDown}
+              placeholder={gt`What needs to be done?`}
+              aria-label={gt`Add a task`}
+              className="min-w-0 bg-transparent px-1 py-1 text-sm outline-none placeholder:text-muted-foreground"
+            />
+            <div className="flex items-center justify-between gap-2">
+              <ProjectPicker projects={projects} selected={project} onSelect={setDraftProject} />
+              <Button size="xs" disabled={draft.trim().length === 0} onClick={add}>
+                {gt`Add task`}
+              </Button>
+            </div>
+          </div>
+        )}
 
         <div
           role="tablist"

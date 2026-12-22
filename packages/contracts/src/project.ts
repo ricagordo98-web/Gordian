@@ -592,6 +592,26 @@ export class ProjectWriteSkillError extends Schema.TaggedError<ProjectWriteSkill
   },
 ) {}
 
+export const TaskListItem = Schema.Struct({ text: Schema.String, project: Schema.String });
+
+export const TaskExtractInput = Schema.Struct({
+  messages: Schema.Array(Schema.String.check(Schema.isMaxLength(20_000))).check(
+    Schema.isMaxLength(20),
+  ),
+  proposal: Schema.Array(TaskListItem),
+  projects: Schema.Array(Schema.String),
+  modelSelection: ModelSelection,
+});
+export type TaskExtractInput = typeof TaskExtractInput.Type;
+
+export const TaskExtractResult = Schema.Struct({ tasks: Schema.Array(TaskListItem) });
+export type TaskExtractResult = typeof TaskExtractResult.Type;
+
+export class TaskExtractError extends Schema.TaggedError<TaskExtractError>()("TaskExtractError", {
+  message: TrimmedNonEmptyString,
+  cause: Schema.optional(Schema.Defect()),
+}) {}
+
 export const ProjectEnsureScratchResult = Schema.Struct({
   projectId: ProjectId,
 });

@@ -47,7 +47,8 @@ type TextGenerationOp =
   | "generateBranchName"
   | "generateThreadTitle"
   | "generateReviewGuide"
-  | "generateTranscriptionPostProcessing";
+  | "generateTranscriptionPostProcessing"
+  | "generateTaskList";
 
 const resolveInstance = (
   registry: ProviderInstanceRegistry.ProviderInstanceRegistry["Service"],
@@ -174,6 +175,18 @@ export const make = Effect.gen(function* () {
     );
   });
   return TextGeneration.of({
+    generateTaskList: Effect.fn("TextGeneration.generateTaskList")(function (input) {
+      return generate("generateTaskList", input.modelSelection, null, (service, modelSelection) =>
+        service.generateTaskList
+          ? service.generateTaskList({ ...input, modelSelection })
+          : Effect.fail(
+              new TextGenerationError({
+                operation: "generateTaskList",
+                detail: "This model cannot create tasks. Pick a Claude model.",
+              }),
+            ),
+      );
+    }),
     generateCommitMessage: Effect.fn("TextGeneration.generateCommitMessage")(function (input) {
       return generate(
         "generateCommitMessage",

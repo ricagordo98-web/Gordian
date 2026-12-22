@@ -121,7 +121,32 @@ export interface TranscriptionPostProcessingResult {
   transcription: string;
 }
 
+export interface TaskListItem {
+  text: string;
+  /** One of the offered project names, or empty when none fits. */
+  project: string;
+}
+
+export interface TaskListGenerationInput {
+  cwd: string;
+  /** What the user wrote so far, oldest first. */
+  messages: ReadonlyArray<string>;
+  /** The list the user is reviewing, which a follow-up message changes. */
+  proposal: ReadonlyArray<TaskListItem>;
+  projects: ReadonlyArray<string>;
+  modelSelection: ModelSelection;
+}
+
+export interface TaskListGenerationResult {
+  tasks: ReadonlyArray<TaskListItem>;
+}
+
 export interface ProviderTextGeneration {
+  /** Missing on providers that cannot turn free text into tasks. */
+  readonly generateTaskList?: (
+    input: TaskListGenerationInput,
+  ) => Effect.Effect<TaskListGenerationResult, TextGenerationError>;
+
   readonly generateTranscriptionPostProcessing: (
     input: TranscriptionPostProcessingInput,
   ) => Effect.Effect<TranscriptionPostProcessingResult, TextGenerationError>;

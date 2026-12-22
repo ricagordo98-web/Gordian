@@ -250,6 +250,10 @@ export function createProjectEnvironmentAtoms<R, E>(
       scheduler: projectScheduler,
       concurrency: { mode: "serial", key: ({ environmentId }) => environmentId },
     }),
+    extractTasks: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:tasks:extract",
+      tag: WS_METHODS.tasksExtract,
+    }),
     writeSkill: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:projects:write-skill",
       tag: WS_METHODS.projectsWriteSkill,

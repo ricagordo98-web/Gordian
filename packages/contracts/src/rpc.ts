@@ -345,6 +345,9 @@ import {
   ProjectWriteFileInput,
   ProjectWriteFileResult,
   ProjectWriteSkillError,
+  TaskExtractError,
+  TaskExtractInput,
+  TaskExtractResult,
   ProjectWriteSkillInput,
   ProjectWriteSkillResult,
 } from "./project.ts";
@@ -549,6 +552,7 @@ export const WS_METHODS = {
   projectsSearchEntries: "projects.searchEntries",
   projectsWriteFile: "projects.writeFile",
   projectsWriteSkill: "projects.writeSkill",
+  tasksExtract: "tasks.extract",
   projectsMutate: "projects.mutate",
   projectsEnsureScratch: "projects.ensureScratch",
   projectsCreateNew: "projects.createNew",
@@ -1859,6 +1863,12 @@ const WsProjectsWriteSkillRpc = Rpc.make(WS_METHODS.projectsWriteSkill, {
   error: Schema.Union([ProjectWriteSkillError, EnvironmentAuthorizationError]),
 });
 
+const WsTasksExtractRpc = Rpc.make(WS_METHODS.tasksExtract, {
+  payload: TaskExtractInput,
+  success: TaskExtractResult,
+  error: Schema.Union([TaskExtractError, EnvironmentAuthorizationError]),
+});
+
 const WsProjectsMutateRpc = Rpc.make(WS_METHODS.projectsMutate, {
   payload: ProjectMutation,
   success: Project,
@@ -2958,6 +2968,7 @@ export const WsRpcGroup = RpcGroup.make(
   WsThreadsMoveWorkspaceRpc,
   WsProjectsWriteFileRpc,
   WsProjectsWriteSkillRpc,
+  WsTasksExtractRpc,
   WsProjectsMutateRpc,
   WsShellOpenInEditorRpc,
   WsFilesystemBrowseRpc,
