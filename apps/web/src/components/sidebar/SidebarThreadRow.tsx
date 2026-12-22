@@ -1322,6 +1322,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   // Closing here, not just masking, keeps the menu from reopening when the button returns.
   if (snoozeMenuOpenRaw && !showSnoozeButton) setSnoozeMenuOpen(false);
   const snoozeMenuOpen = snoozeMenuOpenRaw && showSnoozeButton;
+  // A row tinted by its state keeps that color with a draft; the pencil icon already marks it.
+  const stateColorsEnabled = useClientSettings((settings) => settings.sidebarWorkStateTint);
   const hasStatusSlotControls = props.settlementSupported || showSnoozeButton || hasUnsentDraft;
   const jumpHintLabel = snoozeMenuOpen ? null : props.jumpLabel;
   const handlePrClick = (event: ReactMouseEvent<HTMLElement>, targetUrl?: string) => {
@@ -1341,7 +1343,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const manualScope = props.manualOrderScope;
   const workState = resolveThreadWorkState(thread);
   const workStateDecor = useThreadWorkStateDecor(thread, {
-    tintBackground: !props.isActive && !isSelected && props.sweepAction === null && !hasUnsentDraft,
+    tintBackground: !props.isActive && !isSelected && props.sweepAction === null,
     // The flat list keeps every title at full strength.
     dimWhenIdle: !props.isActive && !props.projectColumn,
     selected: props.isActive || isSelected,
@@ -1356,7 +1358,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       ? "bg-sidebar-row-active text-sidebar-foreground light:ring-1 light:ring-inset light:ring-sidebar-border/70 forced-colors:outline-2 forced-colors:outline-solid forced-colors:-outline-offset-2"
       : isSelected || props.sweepAction !== null
         ? "bg-sidebar-row-selected text-sidebar-foreground light:ring-1 light:ring-inset light:ring-sidebar-border/70"
-        : hasUnsentDraft
+        : hasUnsentDraft && !stateColorsEnabled
           ? cn(draftSurfaceClassName, "text-sidebar-foreground")
           : shouldRecede
             ? "text-sidebar-muted-foreground/75 hover:bg-sidebar-row-hover hover:text-sidebar-foreground"
