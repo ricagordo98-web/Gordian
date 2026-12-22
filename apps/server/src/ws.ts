@@ -18,6 +18,7 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as AgentMcpServers from "./mcp/AgentMcpServers.ts";
 import { listAgentTools } from "./mcp/resolveAgentTools.ts";
 import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
+import { readBranchOverview, readCheckoutState, runBranchAction } from "./git/branchManager.ts";
 import { writeUserSkillFile } from "./skills/writeUserSkillFile.ts";
 import { CanRememberProjectApproval } from "./orchestration-v2/CommandPolicy.ts";
 import * as PeerClientPairing from "./peer/PeerClientPairing.ts";
@@ -3453,6 +3454,7 @@ const layerWsRpc = (
           yield* LayoutCommandApprovalWrites.LayoutCommandApprovalWrites;
         const workspaceFileSystem = yield* WorkspaceFileSystem.WorkspaceFileSystem;
         const textGeneration = yield* TextGeneration.TextGeneration;
+        const gitVcs = yield* GitVcsDriver.GitVcsDriver;
         const serverAuth = yield* EnvironmentAuth.EnvironmentAuth;
         const usageLimitSources = yield* UsageLimitSources.UsageLimitSources;
         const sourceControlDiscovery = yield* SourceControlDiscovery.SourceControlDiscovery;
@@ -4672,6 +4674,17 @@ const layerWsRpc = (
               ),
             ),
           [WS_METHODS.projectsWriteSkill]: (input) => writeUserSkillFile(input),
+          [WS_METHODS.branchesOverview]: (input) =>
+            readBranchOverview(input).pipe(
+              Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
+            ),
+          [WS_METHODS.branchesCheckoutState]: (input) =>
+            readCheckoutState(input).pipe(Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs)),
+          [WS_METHODS.branchesAction]: (input) =>
+            runBranchAction(input).pipe(
+              Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
+              Effect.tap(() => refreshStatusForCwd(input.cwd).pipe(Effect.ignore({ log: true }))),
+            ),
           [WS_METHODS.tasksExtract]: (input) =>
             textGeneration.generateTaskList
               ? textGeneration

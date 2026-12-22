@@ -1,6 +1,11 @@
+import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
+import type { CheckoutState, EnvironmentId } from "@t3tools/contracts";
 import { useGT } from "gt-react";
+import { useState } from "react";
 
 import { useCloseThreadStore } from "../../closeThreadStore";
+import { projectEnvironment } from "../../state/projects";
+import { useAtomCommand } from "../../state/use-atom-command";
 import {
   AlertDialog,
   AlertDialogClose,
@@ -23,8 +28,12 @@ interface CloseThreadDialogProps {
   readonly neverPushed: boolean;
   readonly onClose: () => void;
   readonly onCreatePullRequest: () => void;
+  /** Where the thread works; null when there is no folder to check. */
+  readonly checkout: { readonly environmentId: EnvironmentId; readonly cwd: string } | null;
   /** Marks the thread Done and keeps its branch and worktree. */
   readonly onCloseWithoutPullRequest: () => void;
+  /** Asks the agent to commit and push everything, then close. */
+  readonly onSaveAndClose: (deleteBranch: boolean) => void;
 }
 
 export function CloseThreadDialog(props: CloseThreadDialogProps) {
@@ -34,8 +43,93 @@ export function CloseThreadDialog(props: CloseThreadDialogProps) {
   const unsavedWork = props.hasUncommittedChanges || props.unpushedCommits > 0 || props.neverPushed;
   // Closing deletes the branch and worktree, so only what is saved and pushed may go.
   const closeBlocked = props.running || unsavedWork;
+  const readCheckout = useAtomCommand(projectEnvironment.checkoutState, { reportFailure: false });
+  const [checking, setChecking] = useState(false);
+  const [pending, setPending] = useState<CheckoutState | null>(null);
+  const [checkError, setCheckError] = useState<string | null>(null);
+
+  const changeOpen = (next: boolean) => {
+    setOpen(next);
+    if (!next) {
+      setPending(null);
+      setCheckError(null);
+    }
+  };
+
+  // A thread never closes without proof that its work is committed and pushed.
+  const closeWithoutPullRequest = async () => {
+    const checkout = props.checkout;
+    if (checkout === null) {
+      changeOpen(false);
+      props.onCloseWithoutPullRequest();
+      return;
+    }
+    setChecking(true);
+    setCheckError(null);
+    const result = await readCheckout({
+      environmentId: checkout.environmentId,
+      input: { cwd: checkout.cwd },
+    });
+    setChecking(false);
+    if (result._tag === "Failure") {
+      const failure = squashAtomCommandFailure(result);
+      setCheckError(failure instanceof Error ? failure.message : gt`Could not check the folder.`);
+      return;
+    }
+    if (result.value.uncommitted > 0 || result.value.unpushed > 0) {
+      setPending(result.value);
+      return;
+    }
+    changeOpen(false);
+    props.onCloseWithoutPullRequest();
+  };
+
+  if (pending) {
+    const saveAndClose = (deleteBranch: boolean) => {
+      changeOpen(false);
+      props.onSaveAndClose(deleteBranch);
+    };
+    return (
+      <AlertDialog open={open} onOpenChange={changeOpen}>
+        <AlertDialogPopup>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{gt`This work is not saved yet`}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {gt`The thread stays open until everything is committed and pushed. Claude can do it now and then close the thread.`}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <dl className="mx-6 mb-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border bg-muted/40 p-3 text-sm">
+            <dt className="text-muted-foreground">{gt`Branch`}</dt>
+            <dd className="truncate font-medium">{pending.branch ?? gt`Detached`}</dd>
+            <dt className="text-muted-foreground">{gt`Files not committed`}</dt>
+            <dd className="font-medium tabular-nums text-warning-foreground">
+              {pending.uncommitted}
+            </dd>
+            <dt className="text-muted-foreground">{gt`Commits not pushed`}</dt>
+            <dd className="font-medium tabular-nums text-warning-foreground">{pending.unpushed}</dd>
+          </dl>
+          <AlertDialogFooter>
+            <AlertDialogClose render={<Button variant="outline" />}>{gt`Cancel`}</AlertDialogClose>
+            {pending.isSeparateBranch ? (
+              <Button
+                variant="destructive"
+                disabled={props.running}
+                onClick={() => saveAndClose(true)}
+              >
+                {gt`Commit, push and delete branch`}
+              </Button>
+            ) : null}
+            <Button disabled={props.running} onClick={() => saveAndClose(false)}>
+              {pending.isSeparateBranch ? gt`Commit, push and keep branch` : gt`Commit and push`}
+            </Button>
+          </AlertDialogFooter>
+        </AlertDialogPopup>
+      </AlertDialog>
+    );
+  }
+
   return (
-    <AlertDialog open={open} onOpenChange={setOpen}>
+    <AlertDialog open={open} onOpenChange={changeOpen}>
       <AlertDialogPopup>
         <AlertDialogHeader>
           <AlertDialogTitle>
@@ -62,6 +156,9 @@ export function CloseThreadDialog(props: CloseThreadDialogProps) {
             {gt`There are commits that were not pushed yet. Push them before closing.`}
           </p>
         ) : null}
+        {checkError ? (
+          <p className="px-6 text-sm text-destructive-foreground">{checkError}</p>
+        ) : null}
         <AlertDialogFooter>
           <AlertDialogClose render={<Button variant="outline" />}>{gt`Cancel`}</AlertDialogClose>
           {props.hasPullRequest ? (
@@ -79,13 +176,10 @@ export function CloseThreadDialog(props: CloseThreadDialogProps) {
             <>
               <Button
                 variant="outline"
-                disabled={props.running}
-                onClick={() => {
-                  setOpen(false);
-                  props.onCloseWithoutPullRequest();
-                }}
+                disabled={props.running || checking}
+                onClick={() => void closeWithoutPullRequest()}
               >
-                {gt`Close without pull request`}
+                {checking ? gt`Checking…` : gt`Close without pull request`}
               </Button>
               <Button
                 disabled={props.running}

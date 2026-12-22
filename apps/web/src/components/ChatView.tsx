@@ -520,6 +520,10 @@ function publishRequest(note: string): string {
   // oxlint-disable-next-line t3code/no-untranslated-copy -- instructions for the agent, not interface copy
   return `${request}\n\nComo se publica este projeto: ${instructions}`;
 }
+const SAVE_CLOSE_REQUEST =
+  'Antes de fechar este thread: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto). Mantém o branch e o worktree. Só depois de confirmares que não fica nada por gravar nem por enviar, marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não marques e diz-me.';
+const SAVE_DELETE_CLOSE_REQUEST =
+  'Antes de fechar este thread: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto) e confirma que ficou no remoto. Só depois apaga o worktree (sem --force) e o branch local; o branch remoto fica. Sem remoto, não apagues o branch. No fim marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não apagues nem marques e diz-me.';
 const CREATE_PULL_REQUEST_REQUEST =
   "$pr-tfs-development Sincroniza com o development, faz commit e push do que está acordado e abre o pull request para development.";
 const CLOSE_THREAD_REQUEST =
@@ -2395,6 +2399,18 @@ export default function ChatView(props: ChatViewProps) {
         );
       }
     });
+  });
+  const saveAndCloseStable = useStableCallback((deleteBranch: boolean) => {
+    void sendAppMessage(deleteBranch ? SAVE_DELETE_CLOSE_REQUEST : SAVE_CLOSE_REQUEST).catch(
+      (error: unknown) => {
+        if (activeThread) {
+          setThreadError(
+            activeThread.id,
+            error instanceof Error ? error.message : gt`Could not close the thread.`,
+          );
+        }
+      },
+    );
   });
   const createPullRequestStable = useStableCallback(() => {
     void sendAppMessage(CREATE_PULL_REQUEST_REQUEST).catch((error: unknown) => {
@@ -5005,6 +5021,8 @@ export default function ChatView(props: ChatViewProps) {
           onClose={closeThreadStable}
           onCreatePullRequest={createPullRequestStable}
           onCloseWithoutPullRequest={closeWithoutPullRequestStable}
+          checkout={gitCwd ? { environmentId, cwd: gitCwd } : null}
+          onSaveAndClose={saveAndCloseStable}
         />
       ) : null}
       {!embedded && !poppedOut && isServerThread && projectOptions.publish && activeProject ? (

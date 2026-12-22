@@ -352,6 +352,15 @@ import {
   ProjectWriteSkillResult,
 } from "./project.ts";
 import {
+  BranchActionInput,
+  BranchActionResult,
+  BranchManagerError,
+  BranchOverview,
+  BranchOverviewInput,
+  CheckoutState,
+  CheckoutStateInput,
+} from "./branches.ts";
+import {
   TerminalAttachInput,
   TerminalObserveInput,
   TerminalAttachStreamEvent,
@@ -553,6 +562,9 @@ export const WS_METHODS = {
   projectsWriteFile: "projects.writeFile",
   projectsWriteSkill: "projects.writeSkill",
   tasksExtract: "tasks.extract",
+  branchesOverview: "branches.overview",
+  branchesCheckoutState: "branches.checkoutState",
+  branchesAction: "branches.action",
   projectsMutate: "projects.mutate",
   projectsEnsureScratch: "projects.ensureScratch",
   projectsCreateNew: "projects.createNew",
@@ -1863,6 +1875,24 @@ const WsProjectsWriteSkillRpc = Rpc.make(WS_METHODS.projectsWriteSkill, {
   error: Schema.Union([ProjectWriteSkillError, EnvironmentAuthorizationError]),
 });
 
+const WsBranchesOverviewRpc = Rpc.make(WS_METHODS.branchesOverview, {
+  payload: BranchOverviewInput,
+  success: BranchOverview,
+  error: Schema.Union([BranchManagerError, EnvironmentAuthorizationError]),
+});
+
+const WsBranchesCheckoutStateRpc = Rpc.make(WS_METHODS.branchesCheckoutState, {
+  payload: CheckoutStateInput,
+  success: CheckoutState,
+  error: Schema.Union([BranchManagerError, EnvironmentAuthorizationError]),
+});
+
+const WsBranchesActionRpc = Rpc.make(WS_METHODS.branchesAction, {
+  payload: BranchActionInput,
+  success: BranchActionResult,
+  error: Schema.Union([BranchManagerError, EnvironmentAuthorizationError]),
+});
+
 const WsTasksExtractRpc = Rpc.make(WS_METHODS.tasksExtract, {
   payload: TaskExtractInput,
   success: TaskExtractResult,
@@ -2969,6 +2999,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsProjectsWriteFileRpc,
   WsProjectsWriteSkillRpc,
   WsTasksExtractRpc,
+  WsBranchesOverviewRpc,
+  WsBranchesCheckoutStateRpc,
+  WsBranchesActionRpc,
   WsProjectsMutateRpc,
   WsShellOpenInEditorRpc,
   WsFilesystemBrowseRpc,

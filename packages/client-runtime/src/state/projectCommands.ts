@@ -250,6 +250,18 @@ export function createProjectEnvironmentAtoms<R, E>(
       scheduler: projectScheduler,
       concurrency: { mode: "serial", key: ({ environmentId }) => environmentId },
     }),
+    branchOverview: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:branches:overview",
+      tag: WS_METHODS.branchesOverview,
+    }),
+    checkoutState: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:branches:checkout-state",
+      tag: WS_METHODS.branchesCheckoutState,
+    }),
+    branchAction: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:branches:action",
+      tag: WS_METHODS.branchesAction,
+    }),
     extractTasks: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:tasks:extract",
       tag: WS_METHODS.tasksExtract,
