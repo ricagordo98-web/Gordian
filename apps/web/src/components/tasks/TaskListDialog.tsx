@@ -8,7 +8,14 @@ import { cn, randomUUID } from "~/lib/utils";
 import { useProjects } from "../../state/entities";
 import { useTodoPanelStore } from "../../todoPanelStore";
 import { Button } from "../ui/button";
-import { Dialog, DialogPopup, DialogTitle } from "../ui/dialog";
+import {
+  Dialog,
+  DialogFooter,
+  DialogHeader,
+  DialogPanel,
+  DialogPopup,
+  DialogTitle,
+} from "../ui/dialog";
 import { Switch } from "../ui/switch";
 import { ProjectPicker } from "./ProjectPicker";
 import { TaskCard } from "./TaskCard";
@@ -84,79 +91,98 @@ function TaskListBody() {
   ];
 
   return (
-    <div className="flex flex-col gap-3">
-      <div className="flex items-center gap-3">
-        <span className="flex size-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-          <ListChecksIcon aria-hidden className="size-4.5" />
-        </span>
-        <div className="min-w-0">
-          <h3 className="text-base font-semibold">{gt`Tasks`}</h3>
-          <p className="text-xs text-muted-foreground tabular-nums">
-            {gt`${{ done: String(doneCount) }} of ${{ total: String(tasks.length) }} done`}
-          </p>
+    <>
+      <DialogHeader>
+        <div className="flex items-center gap-3">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+            <ListChecksIcon aria-hidden className="size-5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <DialogTitle>{gt`Tasks`}</DialogTitle>
+            <p className="text-xs text-muted-foreground tabular-nums">
+              {gt`${{ done: String(doneCount) }} of ${{ total: String(tasks.length) }} done`}
+            </p>
+          </div>
         </div>
-      </div>
-
-      <div className="flex flex-col gap-2 rounded-lg border bg-card p-2.5 focus-within:border-ring">
-        <input
-          autoFocus
-          value={draft}
-          onChange={(event) => setDraft(event.target.value)}
-          onKeyDown={handleKeyDown}
-          placeholder={gt`What needs to be done?`}
-          aria-label={gt`Add a task`}
-          className="min-w-0 bg-transparent px-1 text-sm outline-none placeholder:text-muted-foreground"
-        />
-        <div className="flex items-center justify-between gap-2">
-          <ProjectPicker projects={projects} selected={project} onSelect={setDraftProject} />
-          <Button size="xs" disabled={draft.trim().length === 0} onClick={add}>
-            {gt`Add task`}
-          </Button>
-        </div>
-      </div>
-
-      <div role="tablist" className="flex flex-wrap items-center gap-1 rounded-lg bg-muted/40 p-1">
-        {tabs.map((tab) => (
-          <button
-            key={tab.value ?? "all"}
-            type="button"
-            role="tab"
-            aria-selected={filter === tab.value}
-            onClick={() => setFilter(tab.value)}
-            className={cn(
-              "flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
-              filter === tab.value
-                ? "bg-background text-foreground shadow-xs"
-                : "text-muted-foreground hover:text-foreground",
-            )}
-          >
-            {tab.label}
-            <span className="tabular-nums opacity-60">{tab.count}</span>
-          </button>
-        ))}
-      </div>
-
-      <ul className="flex max-h-[min(26rem,48vh)] flex-col gap-2 overflow-y-auto">
-        {visible.length === 0 ? (
-          <li className="list-none rounded-lg border border-dashed px-2 py-10 text-center text-sm text-muted-foreground">
-            {tasks.length === 0
-              ? gt`Nothing to do. Add your first task above.`
-              : gt`No tasks here.`}
-          </li>
-        ) : null}
-        {visible.map((task) => (
-          <TaskCard
-            key={task.id}
-            task={task}
-            projects={projects}
-            newWorktree={newWorktree}
-            onDelete={() => saveTasks(tasks.filter((item) => item.id !== task.id))}
+        {tasks.length === 0 ? null : (
+          <div aria-hidden className="h-1 overflow-hidden rounded-full bg-muted">
+            <div
+              className="h-full rounded-full bg-primary transition-[width]"
+              style={{ width: `${(doneCount / tasks.length) * 100}%` }}
+            />
+          </div>
+        )}
+      </DialogHeader>
+      <DialogPanel>
+        <div className="flex flex-col gap-3 rounded-xl border bg-muted/40 p-3 transition-colors focus-within:border-ring">
+          <input
+            autoFocus
+            value={draft}
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={handleKeyDown}
+            placeholder={gt`What needs to be done?`}
+            aria-label={gt`Add a task`}
+            className="min-w-0 bg-transparent px-1 py-1 text-sm outline-none placeholder:text-muted-foreground"
           />
-        ))}
-      </ul>
+          <div className="flex items-center justify-between gap-2">
+            <ProjectPicker projects={projects} selected={project} onSelect={setDraftProject} />
+            <Button size="xs" disabled={draft.trim().length === 0} onClick={add}>
+              {gt`Add task`}
+            </Button>
+          </div>
+        </div>
 
-      <div className="flex items-center justify-between gap-3 border-t pt-3">
-        <label className="flex items-center gap-2 text-xs text-muted-foreground">
+        <div
+          role="tablist"
+          className="flex flex-wrap items-center gap-1 rounded-lg border bg-muted/40 p-1"
+        >
+          {tabs.map((tab) => (
+            <button
+              key={tab.value ?? "all"}
+              type="button"
+              role="tab"
+              aria-selected={filter === tab.value}
+              onClick={() => setFilter(tab.value)}
+              className={cn(
+                "flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                filter === tab.value
+                  ? "bg-background text-foreground shadow-xs"
+                  : "text-muted-foreground hover:text-foreground",
+              )}
+            >
+              {tab.label}
+              <span className="tabular-nums opacity-60">{tab.count}</span>
+            </button>
+          ))}
+        </div>
+
+        <ul className="flex flex-col gap-2">
+          {visible.length === 0 ? (
+            <li className="flex list-none flex-col items-center gap-2 px-4 py-8 text-center">
+              <ListChecksIcon aria-hidden className="size-7 text-muted-foreground/50" />
+              <span className="text-sm font-medium">
+                {tasks.length === 0 ? gt`Nothing to do yet` : gt`No tasks here`}
+              </span>
+              {tasks.length === 0 ? (
+                <span className="max-w-xs text-xs text-muted-foreground">
+                  {gt`Write a task, pick its project and let Claude work on it.`}
+                </span>
+              ) : null}
+            </li>
+          ) : null}
+          {visible.map((task) => (
+            <TaskCard
+              key={task.id}
+              task={task}
+              projects={projects}
+              newWorktree={newWorktree}
+              onDelete={() => saveTasks(tasks.filter((item) => item.id !== task.id))}
+            />
+          ))}
+        </ul>
+      </DialogPanel>
+      <DialogFooter>
+        <label className="me-auto flex items-center gap-2 text-xs text-muted-foreground">
           <Switch
             checked={newWorktree}
             onCheckedChange={(checked) => setNewWorktree(Boolean(checked))}
@@ -173,23 +199,19 @@ function TaskListBody() {
             {gt`Clear done`}
           </Button>
         ) : null}
-      </div>
-    </div>
+      </DialogFooter>
+    </>
   );
 }
 
 export function TaskListDialog() {
-  const gt = useGT();
   const open = useTodoPanelStore((state) => state.open);
   const setOpen = useTodoPanelStore((state) => state.setOpen);
   return (
     <>
       <TaskStatusSync />
       <Dialog open={open} onOpenChange={setOpen}>
-        <DialogPopup className="max-w-2xl">
-          <DialogTitle className="sr-only">{gt`Tasks`}</DialogTitle>
-          {open ? <TaskListBody /> : null}
-        </DialogPopup>
+        <DialogPopup className="max-w-2xl">{open ? <TaskListBody /> : null}</DialogPopup>
       </Dialog>
     </>
   );
