@@ -54,6 +54,7 @@ import { textDirection } from "~/textDirection";
 import { useClientSettings } from "../../hooks/useSettings";
 import { GuestShareIndicator } from "./GuestShareControls";
 import { ChatHeaderUsage } from "./ChatHeaderUsage";
+import { ChatHeaderNav } from "./ChatHeaderNav";
 import type { ThreadDetailsUsageInput } from "./ThreadDetailsUsage";
 import { useSkillsLauncherStore } from "../../skillsLauncherStore";
 import { useCloseThreadStore } from "../../closeThreadStore";
@@ -482,6 +483,7 @@ export const ChatHeader = memo(function ChatHeader({
           contextWindow={usageContextWindow ?? null}
         />
       ) : null}
+      {showUsage ? <ChatHeaderNav /> : null}
       {isServerThread ? (
         <SharedTooltipTrigger
           render={
