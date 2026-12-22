@@ -1342,7 +1342,8 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const workState = resolveThreadWorkState(thread);
   const workStateDecor = useThreadWorkStateDecor(thread, {
     tintBackground: !props.isActive && !isSelected && props.sweepAction === null && !hasUnsentDraft,
-    dimWhenIdle: !props.isActive,
+    // The flat list keeps every title at full strength.
+    dimWhenIdle: !props.isActive && !props.projectColumn,
     selected: props.isActive || isSelected,
     glow: props.projectColumn === true,
   });
@@ -1447,32 +1448,34 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       className={cn(
         "min-w-0 text-start text-sm transition-opacity motion-reduce:transition-none",
         sidebarRowItemFlexClassName({ id: "title", form: null, key: "title" }, titleStretches),
-        shouldRecede ? "font-normal" : props.projectColumn ? "font-semibold" : "font-medium",
+        props.projectColumn ? "font-semibold" : shouldRecede ? "font-normal" : "font-medium",
         isRegeneratingTitle
           ? "relative truncate text-muted-foreground"
-          : variant !== "slim"
-            ? cn(
-                titleWraps ? "line-clamp-2 break-words whitespace-normal" : "truncate",
-                shouldRecede
-                  ? "text-sidebar-foreground/75 group-hover/sidebar-row:text-sidebar-foreground group-focus-visible/sidebar-row:text-sidebar-foreground"
-                  : status === "failed" && !isUnread && !isWoke
-                    ? "text-sidebar-foreground/95"
-                    : "text-sidebar-foreground",
-              )
-            : cn(
-                "truncate group-focus-within/sidebar-row:text-foreground group-hover/sidebar-row:text-foreground",
-                shouldRecede
-                  ? "text-secondary-label"
-                  : props.isActive ||
-                      isWoke ||
-                      status === "input" ||
-                      status === "action" ||
-                      status === "request"
-                    ? "text-foreground"
-                    : isUnread
-                      ? "text-muted-foreground"
-                      : "text-secondary-label/70",
-              ),
+          : props.projectColumn
+            ? "truncate text-foreground"
+            : variant !== "slim"
+              ? cn(
+                  titleWraps ? "line-clamp-2 break-words whitespace-normal" : "truncate",
+                  shouldRecede
+                    ? "text-sidebar-foreground/75 group-hover/sidebar-row:text-sidebar-foreground group-focus-visible/sidebar-row:text-sidebar-foreground"
+                    : status === "failed" && !isUnread && !isWoke
+                      ? "text-sidebar-foreground/95"
+                      : "text-sidebar-foreground",
+                )
+              : cn(
+                  "truncate group-focus-within/sidebar-row:text-foreground group-hover/sidebar-row:text-foreground",
+                  shouldRecede
+                    ? "text-secondary-label"
+                    : props.isActive ||
+                        isWoke ||
+                        status === "input" ||
+                        status === "action" ||
+                        status === "request"
+                      ? "text-foreground"
+                      : isUnread
+                        ? "text-muted-foreground"
+                        : "text-secondary-label/70",
+                ),
       )}
       dir={textDirection(thread.title)}
     >
@@ -2078,7 +2081,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             {props.projectColumn ? (
               <span
                 data-testid="sidebar-thread-project"
-                className="flex w-24 shrink-0 items-center gap-1.5 border-e border-sidebar-border pe-2 text-xs text-sidebar-muted-foreground opacity-70"
+                className="flex w-24 shrink-0 items-center gap-1.5 border-e border-sidebar-border pe-2 text-xs text-sidebar-muted-foreground"
               >
                 <span className="flex size-5 shrink-0 items-center justify-center rounded-md bg-sidebar-row-hover">
                   {props.project ? (

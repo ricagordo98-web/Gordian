@@ -514,7 +514,7 @@ const EMPTY_PROVIDER_SKILLS: ServerProvider["skills"] = [];
 // Sent in the thread so the user's PR skill validates the pull request and cleans up.
 function publishRequest(note: string): string {
   const request =
-    "Publica este projeto agora, usando o processo de publicação do próprio projeto (script de publicação, pasta de deploy ou push para o repositório). Não abras pull request. Se não for claro como se publica, pergunta-me antes de fazer. No fim diz-me o que foi publicado e onde.";
+    "Publica este projeto agora, usando o processo de publicação do próprio projeto (script de publicação, pasta de deploy, push para o repositório ou, numa aplicação instalável, compilar e instalar a versão nova). Se a instalação reiniciar uma aplicação em uso, avisa e espera pelo meu OK antes de instalar. Não abras pull request. Se não for claro como se publica, pergunta-me antes de fazer. No fim diz-me o que foi publicado e onde.";
   const instructions = note.trim();
   if (instructions === "") return request;
   // oxlint-disable-next-line t3code/no-untranslated-copy -- instructions for the agent, not interface copy

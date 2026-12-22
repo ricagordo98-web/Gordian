@@ -34,7 +34,7 @@ export function PublishDialog(props: PublishDialogProps) {
         <AlertDialogHeader>
           <AlertDialogTitle>{gt`Publish ${{ project: props.projectName }}?`}</AlertDialogTitle>
           <AlertDialogDescription>
-            {gt`Claude publishes this project from this thread, using the project's own publish process, and reports what went out. No pull request is opened.`}
+            {gt`Claude publishes this project from this thread, using the project's own publish process (which can mean installing the new version), and reports what went out. No pull request is opened.`}
           </AlertDialogDescription>
         </AlertDialogHeader>
         {props.running ? (
