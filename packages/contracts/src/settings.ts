@@ -622,7 +622,18 @@ export const ClientSettingsSchema = Schema.Struct({
   ),
   // The personal task list in the sidebar footer.
   sidebarTodos: Schema.Array(
-    Schema.Struct({ id: Schema.String, text: Schema.String, done: Schema.Boolean }),
+    Schema.Struct({
+      id: Schema.String,
+      text: Schema.String,
+      done: Schema.Boolean,
+      project: Schema.optional(
+        Schema.Struct({ environmentId: EnvironmentId, projectId: ProjectId }),
+      ),
+      // The thread working on the task; its state drives `status`.
+      thread: Schema.optional(Schema.Struct({ environmentId: EnvironmentId, threadId: ThreadId })),
+      // Last state seen, kept for when the thread is not loaded.
+      status: Schema.optional(Schema.Literals(["todo", "ongoing", "pr", "done"])),
+    }),
   ).pipe(Schema.withDecodingDefault(Effect.succeed([]))),
   // The day's report as last edited, so a refresh keeps the user's changes.
   sidebarDailyReport: Schema.Struct({ date: Schema.String, text: Schema.String }).pipe(
