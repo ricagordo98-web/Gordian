@@ -219,31 +219,20 @@ export const readBranchOverview = Effect.fn("BranchManager.overview")(function* 
   return { isRepo, hasRemote, fetchError, branches } satisfies BranchOverview;
 });
 
-/** What would be lost by closing a thread that works in `cwd`. */
-export const readCheckoutState = Effect.fn("BranchManager.checkoutState")(function* (input: {
-  readonly cwd: string;
-}) {
-  const { isRepo, hasRemote } = yield* repository(input.cwd);
-  if (!isRepo) {
-    return {
-      isRepo,
-      hasRemote,
-      branch: null,
-      isSeparateBranch: false,
-      uncommitted: 0,
-      unpushed: 0,
-    } satisfies CheckoutState;
-  }
-  const branch = (yield* read(input.cwd, ["branch", "--show-current"])) || null;
-  const uncommitted = yield* uncommittedCount(input.cwd);
+const readRepositoryState = Effect.fn("BranchManager.repositoryState")(function* (cwd: string) {
+  const { isRepo, hasRemote } = yield* repository(cwd);
+  if (!isRepo) return null;
+  const root = (yield* read(cwd, ["rev-parse", "--show-toplevel"])) ?? cwd;
+  const branch = (yield* read(cwd, ["branch", "--show-current"])) || null;
+  const uncommitted = yield* uncommittedCount(cwd);
   let unpushed = 0;
   if (hasRemote) {
-    yield* fetchRemote(input.cwd);
-    unpushed = yield* count(input.cwd, ["rev-list", "--count", "HEAD", "--not", "--remotes"]);
+    yield* fetchRemote(cwd);
+    unpushed = yield* count(cwd, ["rev-list", "--count", "HEAD", "--not", "--remotes"]);
     if (unpushed > 0) {
-      const bases = yield* baseRefs(input.cwd);
+      const bases = yield* baseRefs(cwd);
       for (const base of [bases.development, bases.main]) {
-        if (base?.startsWith("refs/remotes/") && (yield* isContained(input.cwd, "HEAD", base))) {
+        if (base?.startsWith("refs/remotes/") && (yield* isContained(cwd, "HEAD", base))) {
           unpushed = 0;
           break;
         }
@@ -251,12 +240,28 @@ export const readCheckoutState = Effect.fn("BranchManager.checkoutState")(functi
     }
   }
   return {
-    isRepo,
-    hasRemote,
+    root,
+    name: root.split("/").at(-1) ?? root,
     branch,
     isSeparateBranch: branch !== null && !isProtected(branch),
     uncommitted,
     unpushed,
+  };
+});
+
+/** What would be lost by closing a thread that works in these folders. */
+export const readCheckoutState = Effect.fn("BranchManager.checkoutState")(function* (
+  folders: ReadonlyArray<string>,
+) {
+  const states = yield* Effect.forEach(folders, readRepositoryState, {
+    concurrency: CONCURRENCY,
+  });
+  const byRoot = new Map<string, NonNullable<(typeof states)[number]>>();
+  for (const state of states) if (state !== null) byRoot.set(state.root.toLowerCase(), state);
+  return {
+    pending: [...byRoot.values()]
+      .filter((state) => state.uncommitted > 0 || state.unpushed > 0)
+      .map(({ root: _root, ...state }) => state),
   } satisfies CheckoutState;
 });
 

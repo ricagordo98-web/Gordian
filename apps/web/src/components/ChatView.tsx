@@ -521,9 +521,9 @@ function publishRequest(note: string): string {
   return `${request}\n\nComo se publica este projeto: ${instructions}`;
 }
 const SAVE_CLOSE_REQUEST =
-  'Antes de fechar este thread: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto). Mantém o branch e o worktree. Só depois de confirmares que não fica nada por gravar nem por enviar, marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não marques e diz-me.';
+  'Antes de fechar este thread, em todos os repositórios em que trabalha: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto). Mantém o branch e o worktree. Só depois de confirmares que não fica nada por gravar nem por enviar, marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não marques e diz-me.';
 const SAVE_DELETE_CLOSE_REQUEST =
-  'Antes de fechar este thread: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto) e confirma que ficou no remoto. Só depois apaga o worktree (sem --force) e o branch local; o branch remoto fica. Sem remoto, não apagues o branch. No fim marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não apagues nem marques e diz-me.';
+  'Antes de fechar este thread, em todos os repositórios em que trabalha: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto) e confirma que ficou no remoto. Só depois apaga o worktree (sem --force) e o branch local; o branch remoto fica. Sem remoto, não apagues o branch. No fim marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não apagues nem marques e diz-me.';
 const CREATE_PULL_REQUEST_REQUEST =
   "$pr-tfs-development Sincroniza com o development, faz commit e push do que está acordado e abre o pull request para development.";
 const CLOSE_THREAD_REQUEST =
@@ -5021,7 +5021,16 @@ export default function ChatView(props: ChatViewProps) {
           onClose={closeThreadStable}
           onCreatePullRequest={createPullRequestStable}
           onCloseWithoutPullRequest={closeWithoutPullRequestStable}
-          checkout={gitCwd ? { environmentId, cwd: gitCwd } : null}
+          checkout={
+            gitCwd
+              ? {
+                  environmentId,
+                  cwd: gitCwd,
+                  projectId: activeProject?.id ?? null,
+                  worktreePath: activeThread?.worktreePath ?? null,
+                }
+              : null
+          }
           onSaveAndClose={saveAndCloseStable}
         />
       ) : null}

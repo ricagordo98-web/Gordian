@@ -110,6 +110,8 @@ import {
   ProjectSearchEntriesError,
   ProjectWriteFileError,
   TaskExtractError,
+  BranchManagerError,
+  type CheckoutStateInput,
   ProjectMutationError,
   ProviderUploadFeedbackError,
   ProviderSetupError,
@@ -4678,8 +4680,35 @@ const layerWsRpc = (
             readBranchOverview(input).pipe(
               Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
             ),
-          [WS_METHODS.branchesCheckoutState]: (input) =>
-            readCheckoutState(input).pipe(Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs)),
+          [WS_METHODS.branchesCheckoutState]: Effect.fn("ws.branchesCheckoutState")(
+            function* (input: CheckoutStateInput) {
+              // Every repository the thread reaches counts, not only the folder it starts in.
+              const where = {
+                projectId: input.projectId,
+                worktreePath: input.worktreePath,
+              };
+              let folders: ReadonlyArray<string> = [input.cwd];
+              if (where.projectId !== null) {
+                const reached = yield* workspaceFolders.forThread({
+                  ...where,
+                  projectId: where.projectId,
+                });
+                const submodules = yield* workspaceFolders.submodules({
+                  ...where,
+                  projectId: where.projectId,
+                  folders: reached.folders,
+                });
+                folders = [
+                  input.cwd,
+                  ...[...reached.folders, ...submodules].map((folder) => folder.path),
+                ];
+              }
+              return yield* readCheckoutState(folders);
+            },
+
+            Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
+            Effect.mapError((cause) => new BranchManagerError({ message: cause.message, cause })),
+          ),
           [WS_METHODS.branchesAction]: (input) =>
             runBranchAction(input).pipe(
               Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
