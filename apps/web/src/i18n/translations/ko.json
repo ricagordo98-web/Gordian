@@ -6172,6 +6172,7 @@
   "271a3606de81e9f3": "앱의 메시지를 받으려면 시작된 스레드가 필요합니다.",
   "94dd8557c6472b2a": "앱의 메시지를 보낼 수 없습니다.",
   "f337c6ac0158cac5": "Could not ask to publish.",
+  "70e56ff3a35ee2f5": "Could not ask to commit and push.",
   "4fc732a949946b5e": "Could not ask for the pull request.",
   "b7b50ba297473592": "Could not delete the branch.",
   "103cca99c4dd5aec": "Could not close the thread.",
@@ -10728,8 +10729,8 @@
     ["base"],
     ", the local branch is deleted and the thread is marked Done."
   ],
-  "412802f74cf95205": "Commit, push and delete branch",
   "d060e58d4df2e285": "Commit and push",
+  "45ced384a0ef0779": "Commit, push and create pull request",
   "6af40c294f45bbbf": "Closing…",
   "d391fe44a2ec2875": "Ask Claude to verify",
   "91b69e5db28d7050": "Close this thread?",

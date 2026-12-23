@@ -523,10 +523,8 @@ function publishRequest(note: string): string {
   // oxlint-disable-next-line t3code/no-untranslated-copy -- instructions for the agent, not interface copy
   return `${request}\n\nComo se publica este projeto: ${instructions}`;
 }
-const SAVE_CLOSE_REQUEST =
-  'Antes de fechar este thread, apenas no repositório e branch onde ele está: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto). Mantém o branch e o worktree. Só depois de confirmares que não fica nada por gravar nem por enviar, marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não marques e diz-me.';
-const SAVE_DELETE_CLOSE_REQUEST =
-  'Antes de fechar este thread, apenas no repositório e branch onde ele está: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto) e confirma que ficou no remoto. Só depois apaga o worktree (sem --force) e o branch local; o branch remoto fica. Sem remoto, não apagues o branch. No fim marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não apagues nem marques e diz-me.';
+const PUSH_TO_PULL_REQUEST_REQUEST =
+  "Faz commit do que está por gravar neste thread e push para o branch de onde sai o pull request. Não marques o thread como Done nem apagues o branch ou o worktree.";
 const CREATE_PULL_REQUEST_REQUEST =
   "$pr-tfs-development Sincroniza com o development, faz commit e push do que está acordado e abre o pull request para development.";
 const CLOSE_THREAD_REQUEST =
@@ -2411,17 +2409,15 @@ export default function ChatView(props: ChatViewProps) {
       }
     });
   });
-  const saveAndCloseStable = useStableCallback((deleteBranch: boolean) => {
-    void sendAppMessage(deleteBranch ? SAVE_DELETE_CLOSE_REQUEST : SAVE_CLOSE_REQUEST).catch(
-      (error: unknown) => {
-        if (activeThread) {
-          setThreadError(
-            activeThread.id,
-            error instanceof Error ? error.message : gt`Could not close the thread.`,
-          );
-        }
-      },
-    );
+  const pushToPullRequestStable = useStableCallback(() => {
+    void sendAppMessage(PUSH_TO_PULL_REQUEST_REQUEST).catch((error: unknown) => {
+      if (activeThread) {
+        setThreadError(
+          activeThread.id,
+          error instanceof Error ? error.message : gt`Could not ask to commit and push.`,
+        );
+      }
+    });
   });
   const createPullRequestStable = useStableCallback((usesTfs: boolean) => {
     void sendAppMessage(
@@ -5074,7 +5070,7 @@ export default function ChatView(props: ChatViewProps) {
           onCreatePullRequest={createPullRequestStable}
           onCloseWithoutPullRequest={closeWithoutPullRequestStable}
           checkout={gitCwd ? { environmentId, cwd: gitCwd } : null}
-          onSaveAndClose={saveAndCloseStable}
+          onPushToPullRequest={pushToPullRequestStable}
         />
       ) : null}
       {!embedded && !poppedOut && isServerThread && projectOptions.publish && activeProject ? (

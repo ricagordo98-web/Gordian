@@ -36,8 +36,8 @@ interface CloseThreadDialogProps {
   readonly onCreatePullRequest: (usesTfs: boolean) => void;
   /** Marks the thread Done and keeps its branch and worktree. */
   readonly onCloseWithoutPullRequest: () => void;
-  /** Asks the agent to commit and push everything, then close. */
-  readonly onSaveAndClose: (deleteBranch: boolean) => void;
+  /** Asks the agent to commit and push into the open pull request; the thread stays open. */
+  readonly onPushToPullRequest: () => void;
 }
 
 export function CloseThreadDialog(props: CloseThreadDialogProps) {
@@ -104,11 +104,6 @@ function CloseThreadContent(
   // Without a repository there is nothing that closing could lose.
   const nothingToLose = check.status === "done" && !unsaved;
 
-  const saveAndClose = (deleteBranch: boolean) => {
-    props.close();
-    props.onSaveAndClose(deleteBranch);
-  };
-
   const closeIntegrated = async (target: RepositoryState) => {
     setClosing(true);
     setCloseError(null);
@@ -128,7 +123,7 @@ function CloseThreadContent(
           {props.hasPullRequest || integrated ? gt`Close this thread?` : gt`No pull request yet`}
         </AlertDialogTitle>
         <AlertDialogDescription>
-          {props.hasPullRequest || integrated
+          {props.hasPullRequest || integrated || unsaved
             ? gt`The thread closes once its branch is part of ${{ base }}.`
             : gt`This thread has no pull request in its title. Create one now, or close without it: the thread is marked Done and its branch is kept.`}
         </AlertDialogDescription>
@@ -203,20 +198,16 @@ function CloseThreadContent(
       <AlertDialogFooter>
         <AlertDialogClose render={<Button variant="outline" />}>{gt`Cancel`}</AlertDialogClose>
         {unsaved ? (
-          <>
-            {repository.isSeparateBranch && !props.hasPullRequest ? (
-              <Button
-                variant="destructive"
-                disabled={props.running}
-                onClick={() => saveAndClose(true)}
-              >
-                {gt`Commit, push and delete branch`}
-              </Button>
-            ) : null}
-            <Button disabled={props.running} onClick={() => saveAndClose(false)}>
-              {gt`Commit and push`}
-            </Button>
-          </>
+          <Button
+            disabled={props.running}
+            onClick={() => {
+              props.close();
+              if (props.hasPullRequest) props.onPushToPullRequest();
+              else props.onCreatePullRequest(usesTfs);
+            }}
+          >
+            {props.hasPullRequest ? gt`Commit and push` : gt`Commit, push and create pull request`}
+          </Button>
         ) : integrated ? (
           <Button
             variant="destructive"
