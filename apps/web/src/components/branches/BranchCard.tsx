@@ -23,6 +23,7 @@ import { ProjectFavicon } from "../ProjectFavicon";
 import { WORK_STATE_LABELS } from "../sidebar/SidebarWorkState";
 import { useWorkStateColorClasses } from "../sidebar/workStateColors";
 import { Button } from "../ui/button";
+import { Spinner } from "../ui/spinner";
 import { isSafeToDelete, type LinkedThread } from "./branchThreads";
 
 function Pill(props: { readonly tone: "good" | "warn" | "muted"; readonly children: ReactNode }) {
@@ -86,6 +87,8 @@ interface BranchCardProps {
   readonly threads: ReadonlyArray<LinkedThread>;
   readonly hasRemote: boolean;
   readonly busy: boolean;
+  /** What the running action is doing to this branch, if it is one of its targets. */
+  readonly activity: "push" | "delete" | "queued" | null;
   readonly onPush: () => void;
   readonly onDelete: () => void;
 }
@@ -95,7 +98,7 @@ export function BranchCard(props: BranchCardProps) {
   const m = useMessages();
   const nowIso = useNowMinute();
   const [confirming, setConfirming] = useState(false);
-  const { branch, project, threads } = props;
+  const { activity, branch, project, threads } = props;
   const saved = branch.inDevelopment === true || branch.inMain === true;
   const canPush = props.hasRemote && branch.hasLocal && !branch.isProtected && branch.unpushed > 0;
   const canDelete =
@@ -107,7 +110,12 @@ export function BranchCard(props: BranchCardProps) {
   return (
     <li
       data-testid="branch-card"
-      className="flex list-none flex-col gap-2 rounded-xl border bg-card p-3 transition-colors [contain-intrinsic-block-size:auto_88px] [content-visibility:auto] hover:border-foreground/20"
+      aria-busy={activity === "push" || activity === "delete"}
+      className={cn(
+        "flex list-none flex-col gap-2 rounded-xl border bg-card p-3 transition-colors [contain-intrinsic-block-size:auto_88px] [content-visibility:auto] hover:border-foreground/20",
+        activity === "delete" && "border-destructive/40 bg-destructive/5",
+        activity === "queued" && "opacity-60",
+      )}
     >
       <div className="flex items-start gap-2.5">
         <span
@@ -144,13 +152,21 @@ export function BranchCard(props: BranchCardProps) {
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-1.5">
-          {canPush ? (
+          {activity === "queued" ? (
+            <span className="text-xs text-muted-foreground">{gt`Waiting…`}</span>
+          ) : activity !== null ? (
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium">
+              <Spinner size="xs" aria-hidden />
+              {activity === "delete" ? gt`Deleting…` : gt`Pushing…`}
+            </span>
+          ) : null}
+          {activity === null && canPush ? (
             <Button size="xs" variant="outline" disabled={props.busy} onClick={props.onPush}>
               <ArrowUpIcon aria-hidden className="size-3" />
               {gt`Push`}
             </Button>
           ) : null}
-          {canDelete ? (
+          {activity === null && canDelete ? (
             confirming ? (
               <>
                 <Button size="xs" variant="ghost" onClick={() => setConfirming(false)}>

@@ -19,6 +19,7 @@ import { Dialog, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "../
 import { Input } from "../ui/input";
 import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { BranchCard } from "./BranchCard";
+import { type BranchRun, BranchRunStatus } from "./BranchRunStatus";
 import { isSafeToDelete, type LinkedThread, threadsByBranch } from "./branchThreads";
 import { uniqueByFolder, useSyncBranches } from "./useSyncBranches";
 
@@ -121,9 +122,8 @@ function BranchList({
   const { sync, syncing } = useSyncBranches();
   const [overviews, setOverviews] = useState<ReadonlyMap<string, BranchOverview>>(new Map());
   const [readErrors, setReadErrors] = useState<ReadonlyMap<string, string>>(new Map());
-  const [actionError, setActionError] = useState<string | null>(null);
   const [pending, setPending] = useState(1);
-  const [busy, setBusy] = useState(false);
+  const [branchRun, setBranchRun] = useState<BranchRun | null>(null);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [confirmingCleanup, setConfirmingCleanup] = useState(false);
@@ -193,10 +193,16 @@ function BranchList({
   }, []);
 
   const run = async (targets: ReadonlyArray<BranchEntry>, action: "push" | "delete") => {
-    setBusy(true);
-    setActionError(null);
     const failed: string[] = [];
-    for (const { project, branch } of targets) {
+    const report = (done: number) =>
+      setBranchRun({
+        action,
+        targets: targets.map(({ key, branch }) => ({ key, name: branch.name })),
+        done,
+        failed: [...failed],
+      });
+    report(0);
+    for (const [index, { project, branch }] of targets.entries()) {
       const result = await act({
         environmentId: project.environmentId,
         input: { cwd: project.workspaceRoot, action, branch: branch.name },
@@ -216,9 +222,9 @@ function BranchList({
           return next;
         });
       }
+      report(index + 1);
     }
-    setBusy(false);
-    if (failed.length > 0) setActionError(failed.join("\n"));
+    if (action === "push" && failed.length === 0) setBranchRun(null);
     const touched = targets.map(({ project }) => overviews.get(folderKeyOf(project)));
     await load(
       uniqueByFolder(scope).filter((project) => {
@@ -249,19 +255,24 @@ function BranchList({
         entry.threads.some((linked) => linked.thread.title.toLowerCase().includes(needle)),
     );
   const loading = pending > 0;
+  const busy = branchRun !== null && branchRun.done < branchRun.targets.length;
+  const deleting = busy && branchRun.action === "delete";
+  const activityOf = (key: string) => {
+    if (!busy) return null;
+    const index = branchRun.targets.findIndex((target) => target.key === key);
+    if (index < branchRun.done) return null;
+    return index === branchRun.done ? branchRun.action : "queued";
+  };
   const loaded = [...overviews.values()];
   const hasRemote = loaded.some((overview) => overview.hasRemote);
   const searchLabel = localOnly
     ? gt`Search branches, threads or projects`
     : gt`Search branches or threads`;
-  const errors = [
-    ...scope.flatMap((project) => {
-      const message = readErrors.get(folderKeyOf(project));
-      if (message === undefined) return [];
-      return [localOnly ? `${project.title}: ${message}` : message];
-    }),
-    ...(actionError === null ? [] : [actionError]),
-  ];
+  const errors = scope.flatMap((project) => {
+    const message = readErrors.get(folderKeyOf(project));
+    if (message === undefined) return [];
+    return [localOnly ? `${project.title}: ${message}` : message];
+  });
   const tiles: ReadonlyArray<{ value: Filter; label: string }> = [
     { value: "all", label: gt`All branches` },
     { value: "threads", label: gt`With threads` },
@@ -342,6 +353,7 @@ function BranchList({
             threads={entry.threads}
             hasRemote={entry.hasRemote}
             busy={busy}
+            activity={activityOf(entry.key)}
             onPush={() => void run([entry], "push")}
             onDelete={() => void run([entry], "delete")}
           />
@@ -357,7 +369,10 @@ function BranchList({
         ) : null}
       </ul>
 
-      {safe.length > 0 ? (
+      {branchRun !== null && (deleting || !busy) ? (
+        <BranchRunStatus run={branchRun} onDismiss={() => setBranchRun(null)} />
+      ) : null}
+      {safe.length > 0 && !deleting ? (
         <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-success/30 bg-success/10 px-3 py-2">
           <span className="text-xs">
             {gt`${{ count: String(safe.length) }} merged branches have nothing left to lose.`}

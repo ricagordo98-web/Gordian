@@ -10366,6 +10366,7 @@
   "08570ee0982df89d": "Сопряжение...",
   "3bbae7c96b6cbfc3": "Открыть приложение",
   "fa8b82a342f63f95": "Current",
+  "79c76abeed1d8415": "Waiting…",
   "eb4b4bdfec9dbb03": "Push",
   "df3c8c88bd143d78": "Delete local branch",
   "7747231df23348fe": ["Delete ", ["branch"]],
@@ -21754,6 +21755,7 @@
   "9672487a555c8e95": "Очистка",
   "412ef0a0a8c7d228": "Включите правило очистки, чтобы использовать это.",
   "78b926809086135f": "Удаление…",
+  "e9341742b524995d": "Pushing…",
   "4ab89742724caf26": "Delete without saving",
   "13d078f8b571281a": "Удалить сейчас",
   "658e08b27c9e0eeb": "Последний запуск",
@@ -22620,6 +22622,21 @@
   "332e9d791482e439": "По проекту",
   "dc9701291c412055": "Все локальные",
   "8a911530c3f27d8c": "No projects yet.",
+  "6f0785a933e8426a": ["Deleting ", ["branch"], "…"],
+  "7e2cb6af05789efe": "The branch could not be pushed",
+  "ae71cdc5c853e413": [["deleted"], " of ", ["total"], " local branches deleted"],
+  "3307071787c7a8de": [
+    [
+      "count",
+      "plural",
+      {
+        "one": [["count"], " local branch deleted"],
+        "other": [["count"], " local branches deleted"]
+      }
+    ]
+  ],
+  "2d73953823ca7484": [["position"], " of ", ["total"]],
+  "4a1f64b8fa00c1f7": "Branch cleanup progress",
   "79a3b35573a45f64": ["Updated ", ["branches"]],
   "29d0d0858071de57": "Branches are already up to date",
   "9ab6ea10203262b8": "No branches to sync",
