@@ -352,6 +352,22 @@ const leave = Effect.fn("BranchManager.leave")(function* (cwd: string, branch: s
   if (switched.exitCode !== 0) return yield* refuse(switched.stderr.trim().slice(0, 300));
 });
 
+/** The driver's removal outlasts a large `node_modules` and never leaves a folder half deleted. */
+const removeWorktree = Effect.fn("BranchManager.removeWorktree")(function* (
+  cwd: string,
+  path: string,
+  force: boolean,
+) {
+  const git = yield* GitVcsDriver.GitVcsDriver;
+  yield* git
+    .removeWorktree({ cwd, path, force })
+    .pipe(
+      Effect.mapError(
+        (cause) => new BranchManagerError({ message: cause.detail.slice(0, 300), cause }),
+      ),
+    );
+});
+
 /** Deletes a local branch and its worktree, only when nothing would be lost. */
 const remove = Effect.fn("BranchManager.delete")(function* (cwd: string, branch: string) {
   const overview = yield* readBranchOverview({ cwd, fetch: false, localOnly: true });
@@ -365,10 +381,7 @@ const remove = Effect.fn("BranchManager.delete")(function* (cwd: string, branch:
     return yield* refuse("It has commits that are not on the remote.");
   }
   if (info.worktreePath !== null) {
-    const removed = yield* run(cwd, ["worktree", "remove", info.worktreePath]);
-    if (removed.exitCode !== 0) {
-      return yield* refuse(removed.stderr.trim().slice(0, 300));
-    }
+    yield* removeWorktree(cwd, info.worktreePath, false);
   }
   const deleted = yield* run(cwd, ["branch", "-D", branch]);
   if (deleted.exitCode !== 0) return yield* refuse(deleted.stderr.trim().slice(0, 300));
@@ -383,8 +396,7 @@ const discard = Effect.fn("BranchManager.discard")(function* (cwd: string, branc
   if (isProtected(branch) || current === branch || path === undefined) {
     return yield* refuse("Only a branch in its own worktree can be discarded.");
   }
-  const removed = yield* run(cwd, ["worktree", "remove", "--force", path]);
-  if (removed.exitCode !== 0) return yield* refuse(removed.stderr.trim().slice(0, 300));
+  yield* removeWorktree(cwd, path, true);
   const deleted = yield* run(cwd, ["branch", "-D", branch]);
   if (deleted.exitCode !== 0) return yield* refuse(deleted.stderr.trim().slice(0, 300));
   return [result(branch, "deleted")];

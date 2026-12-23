@@ -2461,18 +2461,24 @@ export default function ChatView(props: ChatViewProps) {
       if (repository.isSeparateBranch && repository.branch && !shared) {
         // The session runs inside the worktree, which keeps the folder locked on Windows.
         await stopThreadSession({ environmentId, input: { threadId: activeThread.id } });
-        const removed = await runBranchCommand({
+        const branch = repository.branch;
+        // Deleting a large worktree takes minutes on Windows, so the thread closes without waiting.
+        void runBranchCommand({
           environmentId,
           input: {
             cwd: repository.mainPath,
             action: discard ? "discard" : repository.isWorktree ? "delete" : "close",
-            branch: repository.branch,
+            branch,
           },
-        });
-        if (removed._tag === "Failure") {
+        }).then((removed) => {
+          if (removed._tag !== "Failure") return;
           const error = squashAtomCommandFailure(removed);
-          return error instanceof Error ? error.message : gt`Could not delete the branch.`;
-        }
+          toastManager.add({
+            type: "error",
+            title: gt`Could not delete the branch.`,
+            description: error instanceof Error ? `${branch}: ${error.message}` : branch,
+          });
+        });
       }
       const title = activeThread.title.replace(/\s*\(PR\s*#?\d+\)\s*$/i, "");
       if (title !== activeThread.title) {
