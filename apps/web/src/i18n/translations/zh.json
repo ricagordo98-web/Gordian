@@ -1196,6 +1196,42 @@
       }
     ]
   ],
+  "ca322bf2a80a098f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已撰写 ", ["count"], " 份 Gordian 反馈"]
+      }
+    ]
+  ],
+  "c7c4943f944300bf": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试撰写 ", ["count"], " 份 Gordian 反馈"]
+      }
+    ]
+  ],
+  "eb87a7ddd8e28591": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["已搜索 Gordian 工具 ", ["count"], " 次"]
+      }
+    ]
+  ],
+  "e7419e5e9b3d6eca": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["尝试搜索 Gordian 工具 ", ["count"], " 次"]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -5094,6 +5130,34 @@
       }
     ]
   ],
+  "0e4b5fcfa794fd97": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已撰写 Gordian 反馈",
+        "declined": "已拒绝撰写 Gordian 反馈",
+        "failed": "撰写 Gordian 反馈失败",
+        "inProgress": "正在撰写 Gordian 反馈",
+        "other": "正在撰写 Gordian 反馈",
+        "stopped": "已停止撰写 Gordian 反馈"
+      }
+    ]
+  ],
+  "620ee4a69e0167c8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "已搜索 Gordian 工具",
+        "declined": "已拒绝搜索 Gordian 工具",
+        "failed": "搜索 Gordian 工具失败",
+        "inProgress": "正在搜索 Gordian 工具",
+        "other": "正在搜索 Gordian 工具",
+        "stopped": "已停止搜索 Gordian 工具"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "正在思考",
   "e9425ec49c42b470": "已思考",
   "547f96861c267f10": "已读取文件",
@@ -5227,10 +5291,10 @@
   "081d79896934015f": "This link names a pull request Gordian cannot read.",
   "7e2a2a42f64ae9aa": "此链接不包含提示词。",
   "5362cc444b5188f6": "This link names a repository Gordian cannot read.",
-  "f6dd82054d2c8b75": [
+  "1cf4ab24658ad5a9": [
     "停止录音后，",
     ["environment"],
-    " 会将录音发送至 OpenRouter。OpenRouter 决定由谁运行模型。T3 会请求不保留数据；你的 OpenRouter 账户可能允许出于安全目的保留数据。"
+    " 会将录音发送至 OpenRouter。OpenRouter 决定由谁运行模型。Gordian 会请求不保留数据；你的 OpenRouter 账户可能允许出于安全目的保留数据。"
   ],
   "3dddfb8a85fbfab9": [
     "停止后，",
@@ -7963,13 +8027,13 @@
   "5bbacca51fb6de81": ["无法准备 SSH 环境：", ["message"]],
   "7961921fa0027283": "SSH 环境没有签发配对凭据。",
   "5f186df546f1f73c": ["该主机连接到的是另一台机器 ", ["label"], "。请将其作为单独的环境添加。"],
-  "900dd70bf42baafa": [
+  "287a7e340ce2b877": [
     ["label"],
     " runs Gordian ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", and that server could not accept its pairing. Restart the Gordian server on ",
     ["label"],
     " so it runs ",
     ["appVersion"],
@@ -10897,7 +10961,7 @@
   "5f22769ea6e0ca23": "移动客户端",
   "e3fdf96d0915cc82": "从你的环境接收通知的移动设备。",
   "fe4e834cd36123fe": "没有移动客户端",
-  "3260726e13a6882b": "在手机上安装 T3 Code 并登录 T3 Connect，即可收到推送通知和实时活动。",
+  "c6bba43cf0634cf4": "在手机上安装 Gordian 并登录 T3 Connect，即可收到推送通知和实时活动。",
   "de111af2fe5653a6": "无法加载移动客户端",
   "789f6d23627d33da": "T3 Connect 设置",
   "095fd3460c161958": "它已不在你的 T3 Connect 账户中。",
@@ -14620,7 +14684,7 @@
   "20f3cb39c1f669d7": "无法停用 ACP 提供方",
   "47d6ece51d3ebbb2": "无法退出 ACP 智能体登录",
   "d625821545e3ae43": "原生运行实例",
-  "d92270ccb20ba9fd": "将智能体的原生运行实例导入 T3 会话并继续。",
+  "77eb64f4bcfe88f9": "将智能体的原生运行实例导入 Gordian 会话并继续。",
   "e516960215bf709e": "请先添加项目，再导入运行实例。",
   "8b3cdd5bc557db66": "正在退出登录",
   "5271f62a8c9e39ef": "退出登录",
@@ -16440,7 +16504,7 @@
   "7649181bd2173f19": "自动",
   "a0027242afc82925": "智能体不会向 T3 团队发送反馈。",
   "8211f62858a3cdb0": "When you ask, agents show you a short report about Gordian and send it to the T3 team if you approve.",
-  "446212ffe9fbcd76": "Agents also report Gordian problems they hit on their own, such as a T3 tool that failed.",
+  "8ed88e2a238f064c": "Agents also report Gordian problems they hit on their own, such as a Gordian tool that failed.",
   "9d32746c0e493ffb": "测试版",
   "305873990baf4738": "按项目文件夹对侧边栏的会话分组。置顶会话保留在顶部，“稍后处理”和“已搞定”分组显示在文件夹下方。",
   "36cb362e5532a52c": "关闭简洁侧边栏",
@@ -16460,8 +16524,8 @@
   "660ca0eba27a5291": "thread state colour color working waiting pr standby done needs you background tint pulse stale days sidebar",
   "53d1365efb943e75": "与访客共享会话，访客可在浏览器中实时查看，并发送需要你批准的消息。登录 T3 Connect 后即可使用访客链接。",
   "8d64869059ad6f90": "访客链接",
+  "19236ec8cfa8184b": "从此服务器 Gordian 主目录下 workflows 文件夹中的文件运行多步骤工作流。可从命令面板打开。关闭期间，该文件夹中的内容都不会运行；运行会等到重新开启后继续。",
   "1c1929d5704758d3": "关联环境",
-  "612cd1682e2c6ea7": "从此服务器 T3 主目录下 workflows 文件夹中的文件运行多步骤工作流。可从命令面板打开。关闭期间，该文件夹中的内容都不会运行；运行会等到重新开启后继续。",
   "b43641ed4dc3539a": "工作流",
   "1740c3938dd7faa9": "每个工作流在历史中保留的已跳过运行数量。较早的已跳过运行会被删除；执行过操作的运行始终保留。",
   "a8db80235fa5f820": "将保留的已跳过运行数重置为默认值",
@@ -16473,7 +16537,7 @@
   "39358a23baa0f42f": "Agents reach HTTP MCP servers through Gordian, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP 网关",
   "a9a30551ce8c448f": "Simlock 设备主机",
-  "852caba091be79ab": "在 Mac 上，从缓存在 T3 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
+  "115d57807188cd7d": "在 Mac 上，从缓存在 Gordian 主目录中的工作副本克隆新的工作树，无需逐个写入每个文件。无法使用时改为 Git 的常规检出。关闭后会删除缓存。",
   "eaa192350a5a77de": "快速创建工作树",
   "c883c4e2a030429c": "所选机器使用的智能体反馈模式不同。",
   "81db114dcfa23e26": "智能体反馈",
@@ -17454,7 +17518,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "按操作统计的逻辑字节数",
-  "1f9cf5bf4b81c465": "原生统计显示正在读写的进程。应用层统计标记已知的 T3 操作，帮助你找出进程占用骤增与哪些数据保存和日志写入操作有关。",
+  "652d2b16e81722ce": "原生统计显示正在读写的进程。应用层统计标记已知的 Gordian 操作，帮助你找出进程占用骤增与哪些数据保存和日志写入操作有关。",
   "e3349eb2353ee27c": "新设备审批未开启，因此已撤销但仍登录你的 T3 Connect 账号的设备可以自行重新连接。",
   "080160002915c666": "新设备连接需要审批",
   "73dd0f86f5363431": "设备必须在此获批后才能重新连接。",
@@ -17479,7 +17543,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [["label"], " 服务器"],
+  "6e8e03099f85a1ff": [["label"], " 服务器"],
   "7c16da895b8f6c2a": "更新",
   "b0c86b3130480d20": ["关闭 ", ["label"]],
   "84cc62623bcaa084": ["开启 ", ["label"]],
@@ -18998,7 +19062,7 @@
   "4d6851557ad60082": "未提交的更改",
   "768b9a26068535b1": "已编辑的跟踪文件",
   "80efb3b748eec039": ["每台机器均为 ", ["counts"]],
-  "a075d846d0c9faef": "新工作树的创建位置，可选择任意磁盘，例如 D:\\worktrees 或 ~/worktrees。现有工作树的位置不变。留空时使用 T3 主目录。",
+  "c49060f725e91887": "新工作树的创建位置，可选择任意磁盘，例如 D:\\worktrees 或 ~/worktrees。现有工作树的位置不变。留空时使用 Gordian 主目录。",
   "d8db23c37e3b4683": "重置工作树位置为默认值",
   "06488e13efb35ebc": "工作树位置",
   "95e2dbc011342486": ["减少 ", ["label"]],
@@ -22248,70 +22312,6 @@
   "f98a3eced4876b0c": "娱乐与生活",
   "99787fcc8906b220": "表情",
   "9f218771174cc38d": "字母图标",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已撰写 ", ["count"], " 份 T3 反馈"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试撰写 ", ["count"], " 份 T3 反馈"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "已撰写 T3 反馈",
-        "declined": "已拒绝撰写 T3 反馈",
-        "failed": "撰写 T3 反馈失败",
-        "inProgress": "正在撰写 T3 反馈",
-        "other": "正在撰写 T3 反馈",
-        "stopped": "已停止撰写 T3 反馈"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["已搜索 T3 工具 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["尝试搜索 T3 工具 ", ["count"], " 次"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "已搜索 T3 工具",
-        "declined": "已拒绝搜索 T3 工具",
-        "failed": "搜索 T3 工具失败",
-        "inProgress": "正在搜索 T3 工具",
-        "other": "正在搜索 T3 工具",
-        "stopped": "已停止搜索 T3 工具"
-      }
-    ]
-  ],
   "b4ed5e8267765416": [
     [
       "count",
