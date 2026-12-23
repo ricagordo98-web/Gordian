@@ -69,9 +69,10 @@ export type CheckoutState = typeof CheckoutState.Type;
 
 export const BranchActionInput = Schema.Struct({
   cwd: Schema.NonEmptyString,
-  /** "close" also leaves the branch first, when it is the one checked out in this folder. */
-  action: Schema.Literals(["sync", "push", "delete", "close"]),
-  /** The branch to push, delete or close; ignored when syncing. */
+  /** "close" also leaves the branch first, when it is the one checked out in this folder.
+   * "discard" removes a worktree and its branch, losing whatever was not pushed. */
+  action: Schema.Literals(["sync", "push", "delete", "close", "discard"]),
+  /** The branch to push, delete, close or discard; ignored when syncing. */
   branch: Schema.optional(Schema.NonEmptyString),
 });
 

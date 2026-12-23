@@ -360,9 +360,24 @@ const remove = Effect.fn("BranchManager.delete")(function* (cwd: string, branch:
   return [result(branch, "deleted")];
 });
 
+/** Removes a worktree and its branch without saving; never the main folder or a main branch. */
+const discard = Effect.fn("BranchManager.discard")(function* (cwd: string, branch: string) {
+  const refuse = (message: string) => Effect.fail(new BranchManagerError({ message }));
+  const path = (yield* worktrees(cwd)).get(branch);
+  const current = yield* read(cwd, ["branch", "--show-current"]);
+  if (isProtected(branch) || current === branch || path === undefined) {
+    return yield* refuse("Only a branch in its own worktree can be discarded.");
+  }
+  const removed = yield* run(cwd, ["worktree", "remove", "--force", path]);
+  if (removed.exitCode !== 0) return yield* refuse(removed.stderr.trim().slice(0, 300));
+  const deleted = yield* run(cwd, ["branch", "-D", branch]);
+  if (deleted.exitCode !== 0) return yield* refuse(deleted.stderr.trim().slice(0, 300));
+  return [result(branch, "deleted")];
+});
+
 export const runBranchAction = Effect.fn("BranchManager.action")(function* (input: {
   readonly cwd: string;
-  readonly action: "sync" | "push" | "delete" | "close";
+  readonly action: "sync" | "push" | "delete" | "close" | "discard";
   readonly branch?: string | undefined;
 }) {
   const { hasRemote } = yield* repository(input.cwd);
@@ -373,6 +388,9 @@ export const runBranchAction = Effect.fn("BranchManager.action")(function* (inpu
   const branch = input.branch;
   if (branch === undefined || branch.startsWith("-")) {
     return yield* new BranchManagerError({ message: "No branch was given." });
+  }
+  if (input.action === "discard") {
+    return { results: yield* discard(input.cwd, branch) } satisfies BranchActionResult;
   }
   if (input.action === "close") yield* leave(input.cwd, branch);
   const results =

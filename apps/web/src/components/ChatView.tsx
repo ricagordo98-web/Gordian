@@ -2443,45 +2443,48 @@ export default function ChatView(props: ChatViewProps) {
       },
     );
   });
-  const closeIntegratedStable = useStableCallback(async (repository: RepositoryState) => {
-    if (!activeThreadRef || !activeThread) return null;
-    const worktreePath = activeThread.worktreePath;
-    // Another open thread on the same worktree, or on the same branch, still needs it.
-    const shared = readThreadShells().some(
-      (other) =>
-        other.id !== activeThread.id &&
-        other.environmentId === environmentId &&
-        other.settledAt === null &&
-        (repository.isWorktree
-          ? other.worktreePath === worktreePath
-          : other.projectId === activeThread.projectId && other.branch === repository.branch),
-    );
-    if (repository.isSeparateBranch && repository.branch && !shared) {
-      // The session runs inside the worktree, which keeps the folder locked on Windows.
-      await stopThreadSession({ environmentId, input: { threadId: activeThread.id } });
-      const removed = await runBranchCommand({
-        environmentId,
-        input: {
-          cwd: repository.mainPath,
-          action: repository.isWorktree ? "delete" : "close",
-          branch: repository.branch,
-        },
-      });
-      if (removed._tag === "Failure") {
-        const error = squashAtomCommandFailure(removed);
-        return error instanceof Error ? error.message : gt`Could not delete the branch.`;
+  const closeIntegratedStable = useStableCallback(
+    async (repository: RepositoryState, discard: boolean) => {
+      if (!activeThreadRef || !activeThread) return null;
+      const worktreePath = activeThread.worktreePath;
+      // Another open thread on the same worktree, or on the same branch, still needs it.
+      const shared = readThreadShells().some(
+        (other) =>
+          other.id !== activeThread.id &&
+          other.environmentId === environmentId &&
+          other.settledAt === null &&
+          (repository.isWorktree
+            ? other.worktreePath === worktreePath
+            : other.projectId === activeThread.projectId && other.branch === repository.branch),
+      );
+      if (discard && shared) return gt`Another open thread uses this worktree.`;
+      if (repository.isSeparateBranch && repository.branch && !shared) {
+        // The session runs inside the worktree, which keeps the folder locked on Windows.
+        await stopThreadSession({ environmentId, input: { threadId: activeThread.id } });
+        const removed = await runBranchCommand({
+          environmentId,
+          input: {
+            cwd: repository.mainPath,
+            action: discard ? "discard" : repository.isWorktree ? "delete" : "close",
+            branch: repository.branch,
+          },
+        });
+        if (removed._tag === "Failure") {
+          const error = squashAtomCommandFailure(removed);
+          return error instanceof Error ? error.message : gt`Could not delete the branch.`;
+        }
       }
-    }
-    const title = activeThread.title.replace(/\s*\(PR\s*#?\d+\)\s*$/i, "");
-    if (title !== activeThread.title) {
-      await updateThreadMetadata({
-        environmentId,
-        input: { threadId: activeThread.id, title },
-      });
-    }
-    settleAndAdvance(activeThreadRef);
-    return null;
-  });
+      const title = activeThread.title.replace(/\s*\(PR\s*#?\d+\)\s*$/i, "");
+      if (title !== activeThread.title) {
+        await updateThreadMetadata({
+          environmentId,
+          input: { threadId: activeThread.id, title },
+        });
+      }
+      settleAndAdvance(activeThreadRef);
+      return null;
+    },
+  );
   const queuedRunsControlRef = useRef<QueuedRunsControlHandle>(null);
   const steerNextQueuedMessage = (repeat = false) =>
     routeKind !== "draft" && queuedRunsControlRef.current?.steerNext(repeat) === true;
