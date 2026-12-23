@@ -202,6 +202,7 @@
   "f5d52ecc6e4e824d": ["Zaloguj się do ", ["product"], ", aby zobaczyć agentów"],
   "48e19f09d546191b": ["Nie udało się połączyć z ", ["product"]],
   "46031a631d8ffd36": "Ładowanie agentów…",
+  "0b8d26e48ab73b45": "Poproś agenta w Gordian o utworzenie widżetu",
   "715f10c75e69c6df": "Konto",
   "018f9e5edf0f7b0a": ["Otwórz ", ["app"], ", aby odświeżyć"],
   "b41df0905d0e909e": "Brak zgłoszonego limitu sesji",
@@ -291,12 +292,12 @@
   "82bcca755b3375da": "Tunel podglądu jest tam wyłączony, więc jego lokalne serwery otwierają się tylko w przesyłanej przeglądarce.",
   "02149a5e94cf92b9": "To urządzenie nie może otwierać stron localhost",
   "01e9eeba94f16e47": [["reason"], " Nadal możesz używać przesyłanej przeglądarki dla tej karty."],
-  "dfeb121b3d5b58c6": ["Zaktualizuj T3 Code na ", ["environment"]],
+  "fd5028b7f4fa801e": ["Zaktualizuj Gordian na ", ["environment"]],
   "75468727bc97f171": ["Brak połączenia z ", ["environment"]],
   "ef0966762e0bc8a2": ["Nie można połączyć się z ", ["host"]],
-  "af5b12bdf2165f3d": [
+  "a66d6f06796b9133": [
     ["environment"],
-    " uruchamia wersję T3 Code, która nie może otwierać swoich stron localhost na tym urządzeniu. Zaktualizuj ją tam, a następnie spróbuj ponownie."
+    " uruchamia wersję Gordian, która nie może otwierać swoich stron localhost na tym urządzeniu. Zaktualizuj ją tam, a następnie spróbuj ponownie."
   ],
   "e0024a2eaf9b5531": [
     "Strony na localhoście ",
@@ -355,13 +356,13 @@
       }
     ]
   ],
-  "dc169b011b0738a6": [
+  "58629693dd66683a": [
     ["device"],
     " połączyło się przez ",
     ["product"],
-    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w T3 Code na tym komputerze."
+    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w Gordian na tym komputerze."
   ],
-  "c8b9648b261cadc6": [
+  "72d6695e41ce1db9": [
     [
       "count",
       "plural",
@@ -374,15 +375,15 @@
     ],
     " przez ",
     ["product"],
-    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w T3 Code na tym komputerze."
+    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w Gordian na tym komputerze."
   ],
-  "264a434905bff2fe": [
+  "430824735dee0dcf": [
     ["device"],
     " połączyło się przez ",
     ["product"],
-    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w T3 Code na każdym komputerze."
+    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w Gordian na każdym komputerze."
   ],
-  "6d9f3fb9c7f97392": [
+  "f44e9d280e7e2b4b": [
     [
       "count",
       "plural",
@@ -395,7 +396,7 @@
     ],
     " przez ",
     ["product"],
-    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w T3 Code na każdym komputerze."
+    ". Jeśli to nie ty, usuń je w Ustawienia → Dostęp w Gordian na każdym komputerze."
   ],
   "1b724aa461039271": "Odmów",
   "24cb27df6ff1c9fc": "Zatwierdź",
@@ -472,6 +473,7 @@
   "803b8be95bc84f86": ["Zapisano w ", ["folder"]],
   "adf5b34fa8c2558e": "Nie udało się zapisać filmu",
   "5d9ec13a4496fad2": "Nie udało się zapisać obrazu",
+  "3489f1450479348e": "Zezwól aplikacji Gordian na dodawanie zdjęć w Ustawieniach.",
   "02a856cd05be1a3a": "Udostępnij",
   "a2abf7c762846f68": "Obraz",
   "0b303b3ba7026e1f": "Pliki",
@@ -904,6 +906,7 @@
   "a8fc51f0b2663813": "Wątek uśpiony",
   "01d4c303ea0528cd": "Wątek odpięty",
   "c9d86f68f5e2e61f": "Cofnij",
+  "ae338e35b8872cc8": "Trwało to zbyt długo, więc Gordian tego nie zrobił. Spróbuj ponownie.",
   "dd633616606eb095": "Szukaj etykiet",
   "fc859072a76ba3d6": "Szukaj osób",
   "07c70cd83e3aa30c": "Nie udało się wczytać etykiet",
@@ -983,7 +986,7 @@
   "06f372b474ad4cc7": "Środowisko offline",
   "d499607681259951": "Połącz ponownie, aby wczytać zgłoszenia.",
   "9d4dd7d1d3c2c1bf": "Zgłoszenia niedostępne",
-  "129754340233135d": "Zaktualizuj serwer T3 Code środowiska, aby przeglądać zgłoszenia.",
+  "6ee867be67a4bc25": "Zaktualizuj serwer Gordian środowiska, aby przeglądać zgłoszenia.",
   "a20baba0c6f9c47f": "Połącz środowisko",
   "6302509a41c43566": "Dodaj środowisko w Ustawieniach, aby przeglądać jego zgłoszenia.",
   "ee07a37a7d4fa36f": "Pobranie następnej strony nie powiodło się.",
@@ -2459,7 +2462,11 @@
   "4453bd64f3953ed4": ["Folder konfiguracji, np. ", ["path"]],
   "200b118f02777c45": "Dodaj",
   "a7ddc2e3231f2462": "Odśwież środowiska",
-  "b7a9f45c51f95881": ["Zaloguj się do swojego konta T3, aby skonfigurować ", ["product"], "."],
+  "6232d8e7472317ad": [
+    "Zaloguj się do swojego konta Gordian, aby skonfigurować ",
+    ["product"],
+    "."
+  ],
   "ec88a8212d95fe67": "Nie pokazuj tego ponownie",
   "f340e3b7ed882d90": [
     "Pozostaje na Twoim koncie ",
@@ -2561,10 +2568,10 @@
   "67b629d0f2dcabdb": "Gdy zapytam",
   "0c642bfe7530bfda": "Gdy zapytasz, widzisz krótki raport i wysyłasz go po zatwierdzeniu.",
   "7649181bd2173f19": "Automatycznie",
-  "1c3550ca6f3e631a": "Agenci zgłaszają też samodzielnie problemy T3 Code, na które trafiają.",
+  "842dd8535659c8d4": "Agenci zgłaszają też samodzielnie problemy Gordian, na które trafiają.",
   "7f4410b72f4ab572": ["Beta: ", ["feature"]],
   "eaa192350a5a77de": "Szybki checkout worktree",
-  "852caba091be79ab": "Na Macu klonuj nowe worktree z checkoutu zapisanego w pamięci podręcznej w folderze domowym T3 zamiast zapisywać każdy plik. Używa normalnego checkoutu Gita, gdy się nie da. Wyłączenie usuwa pamięć podręczną.",
+  "115d57807188cd7d": "Na Macu klonuj nowe worktree z checkoutu zapisanego w pamięci podręcznej w folderze domowym Gordian zamiast zapisywać każdy plik. Używa normalnego checkoutu Gita, gdy się nie da. Wyłączenie usuwa pamięć podręczną.",
   "bfe8496c33b2169d": "Kompaktowanie w tle",
   "6bcab932555ed08c": "Raporty trafiają do zespołu T3. Raport, o który poprosisz, jest najpierw pokazywany Tobie w karcie, wraz ze zarysami ostatnich tur. Włącz tam Dołącz rozmowę, aby dodać wiadomości tur, których dotyczy raport.",
   "e16a9dad2a2b646f": "Connect an environment to try its betas.",
@@ -3463,6 +3470,7 @@
   ],
   "5b811fe10c8da6b8": "Not available yet",
   "fc230b458d2e6847": ["Nie znaleziono wydania ", ["channel"], "."],
+  "3e62e883d592a99c": "Poproś agenta o widżet, np. „widżet z moimi otwartymi PR-ami”. Następnie dodaj widżet Gordian do ekranu początkowego i wybierz go.",
   "eef2e73fa6620cea": "pinned by the markdown fork",
   "5da8957fc626070a": ["vendored in ", ["module"]],
   "eb98e651a49c646d": "bundled native library",
@@ -3800,7 +3808,6 @@
   "08ace06c89b1257e": "Dokończ logowanie",
   "702686f194689cec": "Nie pytaj ponownie",
   "688280f8a1e75025": "Wyłącz",
-  "6a8ce5846e51d3bd": ["Wyłącz ", ["server"], " dla agentów w T3 Code"],
   "2f534072153fe558": "Wyłączony",
   "a10f79215faceff5": [["preview"], ", wyłączony"],
   "9fe86c1eda93d28b": ["Obraz niedostępny. ", ["detail"]],
@@ -3821,7 +3828,7 @@
   "6d49600afc9dede2": "Brak wiadomości czekających w tej kolejce.",
   "509a461bc24d0107": "Załączniki",
   "7ac271fd763812bc": "Wiadomość w kolejce",
-  "202218c66cf95127": "Wysłane przez T3 Code",
+  "d5dd83e4daefd10e": "Wysłane przez Gordian",
   "79dc8f0e03d92a29": "Edytowanie",
   "a4a5a4c55a65e00d": ["Działania dla wiadomości w kolejce ", ["number"]],
   "30acc752519ca54c": "Wyślij teraz",
@@ -6174,6 +6181,54 @@
         "many": ["Próbowano wysłać ", ["count"], " wiadomości"],
         "one": ["Próbowano wysłać ", ["count"], " wiadomość"],
         "other": ["Próbowano wysłać ", ["count"], " wiadomości"]
+      }
+    ]
+  ],
+  "ca322bf2a80a098f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Napisano ", ["count"], " raport opinii Gordian"],
+        "few": ["Napisano ", ["count"], " raporty opinii Gordian"],
+        "many": ["Napisano ", ["count"], " raportów opinii Gordian"],
+        "other": ["Napisano ", ["count"], " raportu opinii Gordian"]
+      }
+    ]
+  ],
+  "c7c4943f944300bf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano napisać ", ["count"], " raport opinii Gordian"],
+        "few": ["Próbowano napisać ", ["count"], " raporty opinii Gordian"],
+        "many": ["Próbowano napisać ", ["count"], " raportów opinii Gordian"],
+        "other": ["Próbowano napisać ", ["count"], " raportu opinii Gordian"]
+      }
+    ]
+  ],
+  "eb87a7ddd8e28591": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Przeszukano narzędzia Gordian ", ["count"], " raz"],
+        "few": ["Przeszukano narzędzia Gordian ", ["count"], " razy"],
+        "many": ["Przeszukano narzędzia Gordian ", ["count"], " razy"],
+        "other": ["Przeszukano narzędzia Gordian ", ["count"], " razy"]
+      }
+    ]
+  ],
+  "e7419e5e9b3d6eca": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Próbowano przeszukać narzędzia Gordian ", ["count"], " raz"],
+        "few": ["Próbowano przeszukać narzędzia Gordian ", ["count"], " razy"],
+        "many": ["Próbowano przeszukać narzędzia Gordian ", ["count"], " razy"],
+        "other": ["Próbowano przeszukać narzędzia Gordian ", ["count"], " razy"]
       }
     ]
   ],
@@ -10885,6 +10940,34 @@
       }
     ]
   ],
+  "0e4b5fcfa794fd97": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Napisano opinię Gordian",
+        "declined": "Odrzucono pisanie opinii Gordian",
+        "failed": "Nie udało się napisać opinii Gordian",
+        "inProgress": "Pisanie opinii Gordian",
+        "other": "Pisanie opinii Gordian",
+        "stopped": "Zatrzymano pisanie opinii Gordian"
+      }
+    ]
+  ],
+  "620ee4a69e0167c8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Przeszukano narzędzia Gordian",
+        "declined": "Odrzucono przeszukiwanie narzędzi Gordian",
+        "failed": "Nie udało się przeszukać narzędzi Gordian",
+        "inProgress": "Przeszukiwanie narzędzi Gordian",
+        "other": "Przeszukiwanie narzędzi Gordian",
+        "stopped": "Zatrzymano przeszukiwanie narzędzi Gordian"
+      }
+    ]
+  ],
   "e9425ec49c42b470": "Myśl",
   "547f96861c267f10": "Przeczytano plik",
   "7e2c9d593ebbeb07": [["path"], " +", ["count"], " więcej"],
@@ -11042,10 +11125,10 @@
   "081d79896934015f": "This link names a pull request Gordian cannot read.",
   "7e2a2a42f64ae9aa": "Ten link nie ma promptu.",
   "5362cc444b5188f6": "This link names a repository Gordian cannot read.",
-  "f6dd82054d2c8b75": [
+  "1cf4ab24658ad5a9": [
     "Po zatrzymaniu ",
     ["environment"],
-    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. T3 żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
+    " wysyła nagranie do OpenRouter. OpenRouter wybiera, kto uruchamia Twój model. Gordian żąda zerowego przechowywania danych; Twoje konto OpenRouter może zezwalać na przechowywanie ze względów bezpieczeństwa."
   ],
   "3dddfb8a85fbfab9": [
     "Po zatrzymaniu ",
@@ -11336,7 +11419,7 @@
   "359a378d204fef31": "Dev",
   "5d4dcc8a1fbee6bf": "Podgląd",
   "72204cfcf2944f48": "Mobilna powierzchnia sterowania dla Twoich środowisk kodowania na żywo",
-  "4dff75c6cde64b6e": "T3 Code, Wątki",
+  "5d062013ad9f3b3e": "Gordian, Wątki",
   "fef8fba3d31d6e90": ["Ponów wysyłanie ", ["name"]],
   "c487d01b5d9e8bf4": ["Wysyłanie ", ["name"], ", ", ["percent"], "%"],
   "b7fc3c8b11777d62": ["Otwórz ", ["name"]],
@@ -12227,7 +12310,6 @@
       "t": "s"
     }
   },
-  "bb42e5259b4a0da4": "Pomaga zespołowi T3 Code naprawiać problemy z połączeniami. Ślady zawierają czasy, typy błędów, identyfikator tej sesji aplikacji i wersję aplikacji, nigdy Twoje wątki, prompty ani kod. Możesz to zmienić w Ustawienia > O T3 Code > Diagnostyka.",
   "303f9e0e53a6ce33": ["Akcje dla ", ["environment"]],
   "380ac33a4ff9f22e": "Wczytywanie środowisk",
   "5db99c0d6e154509": "Połączenia na tym urządzeniu są zarządzane w Ustawieniach.",
@@ -12244,6 +12326,7 @@
       }
     ]
   ],
+  "c50572eece8c7957": "Pomaga zespołowi Gordian naprawiać problemy z połączeniami. Ślady zawierają czasy, typy błędów, identyfikator tej sesji aplikacji i wersję aplikacji, nigdy Twoje wątki, prompty ani kod. Możesz to zmienić w Ustawienia > O Gordian > Diagnostyka.",
   "8895876176426e1e": "Współrzędna klucza DPoP nie składa się z 32 bajtów kanonicznych.",
   "f45d8b49e274c62e": "Wygenerowany klucz publiczny DPoP nie jest nieskompresowanym punktem P-256.",
   "ca1fe70966326619": "Nie udało się wygenerować pary kluczy DPoP.",
@@ -12390,14 +12473,14 @@
   "7464b878a45eda77": "Zapisy awarii przy uruchamianiu są przechowywane tylko w wersjach ze sklepu i TestFlight.",
   "b769ecfb64585798": "Raporty awarii",
   "dc7bb245682702c3": "Wysyłaj raporty awarii",
-  "e98d7b1583b5057c": [
+  "06a923339d2391d3": [
     "Gdy aplikacja łączy się z komputerem przez ",
     ["product"],
-    ", wysyła zespołowi T3 Code czas trwania każdego kroku, typy błędów, identyfikator tej sesji aplikacji i wersję aplikacji. Ślady nigdy nie zawierają Twoich wątków, promptów ani kodu."
+    ", wysyła zespołowi Gordian czas trwania każdego kroku, typy błędów, identyfikator tej sesji aplikacji i wersję aplikacji. Ślady nigdy nie zawierają Twoich wątków, promptów ani kodu."
   ],
   "93eb8ae0bf209025": "Odczytywanie dziennika awarii…",
   "4429ccae147b2b2f": "Wklej raport do zgłoszenia na GitHubie. Zawiera wersję aplikacji, komunikat błędu JavaScript i stos komponentów. Komunikaty błędów mogą cytować wartości z aplikacji, więc przeczytaj go przed udostępnieniem.",
-  "58df920ec2681250": "Gdy aplikacja ulega awarii albo napotyka błąd, wysyła komunikat błędu, ślad stosu, wersję aplikacji oraz model urządzenia i wersję systemu operacyjnego do zespołu T3 Code. Każde uruchomienie wysyła też czasy startu. Raporty zawierają losowy identyfikator tej instalacji.",
+  "596e3f95e6a12942": "Gdy aplikacja ulega awarii albo napotyka błąd, wysyła komunikat błędu, ślad stosu, wersję aplikacji oraz model urządzenia i wersję systemu operacyjnego do zespołu Gordian. Każde uruchomienie wysyła też czasy startu. Raporty zawierają losowy identyfikator tej instalacji.",
   "1dd993097b000338": "Nie udało się wyświetlić diffu",
   "9f5803fbf9c4c9f2": "Spróbuj ponownie wczytać widok diffu.",
   "6303d25312581389": "Ponów diff",
@@ -13701,6 +13784,7 @@
     " na tym urządzeniu"
   ],
   "22061afc7cad5f74": "Adres strony, którą otworzyła przeglądarka",
+  "cacdb306c03e9fbe": ["Wyłącz ", ["server"], " dla agentów w Gordian"],
   "8aecbd38f1facf71": "Zatwierdź dostęp w przeglądarce. Następnie otworzy się strona, która może się nie wczytać: skopiuj adres tej strony i wklej go tutaj.",
   "4740c38b2edd194d": "Tylko do odczytu. Te subagenty nie mogą odbierać wiadomości.",
   "5a0125dd9241cdec": "Ładowanie…",
@@ -14334,7 +14418,7 @@
   ],
   "1f8486f9b5a75976": "Nie udało się zapisać dostępu do użycia",
   "411d9136c9e0dae3": "Pokazać użycie agentów?",
-  "b8621dc367f22530": "T3 Code odczytuje te dane z każdego agenta w całym systemie. Wybierz, którym agentom na to pozwolić.",
+  "520577e4da2196ea": "Gordian odczytuje te dane z każdego agenta w całym systemie. Wybierz, którym agentom na to pozwolić.",
   "16d1331d666983ae": "Możesz to zmienić dla każdego agenta w wersji webowej lub desktopowej: Ustawienia → Dostawcy.",
   "20b2af0ee024aed5": [["environment"], " · ", ["detail"]],
   "a4620bf76d66be52": "Zezwól",
@@ -14489,7 +14573,7 @@
   "7b24d6356be51736": "Rozpocznij dyktowanie",
   "6cd19936ba9f9f89": "Ponów dyktowanie",
   "136e886dfbe5951a": "Rejestrator głosu nie jest gotowy. Spróbuj ponownie.",
-  "8aa3e3ac3bbc5255": "Zaktualizuj T3 Code, aby transkrybować na środowisku.",
+  "34e25ac332c96557": "Zaktualizuj Gordian, aby transkrybować na środowisku.",
   "60fbd9ca94b40a70": ["Powód dla ", ["title"]],
   "5609160185fd6322": [
     "zapytano",
@@ -14986,7 +15070,7 @@
   "06159fe223ae0433": "Pomijaj bloki kodu",
   "95be9183d2878d55": "Zatrzymaj podgląd",
   "92d17671e6a4dff8": "Odtwórz podgląd",
-  "184c28e16922152d": "To jest T3 Code. Odpowiedź Twojego agenta jest gotowa do przeczytania na głos.",
+  "1a715aa53df92d9e": "To jest Gordian. Odpowiedź Twojego agenta jest gotowa do przeczytania na głos.",
   "8ed56457c94b3078": "Działa w wybranym środowisku, więc odpowiedzi są czytane bez opuszczania go.",
   "635dac88b4f0e978": ["Anuluj pobieranie ", ["name"]],
   "f3df412f1662e110": ["Pobrano ", ["percent"], "%"],
@@ -15258,7 +15342,6 @@
   "3191668c53a48a74": "Zatrzymaj nagrywanie wideo",
   "b3e9819921187846": "Nie udało się otworzyć aparatu.",
   "ee904ce2d9eb12e8": "Nie udało się wczytać tego obrazu.",
-  "3b4425712658dc07": "Zezwól aplikacji T3 Code na dodawanie zdjęć w Ustawieniach.",
   "9cbfb8fc9be6b579": ["Obserwowanie pull requestów ", ["references"]],
   "8aa9ad39cfb09049": "Relay ogranicza aktualizacje aktywności agenta z tego środowiska.",
   "a00650204a67f954": "Bezpośrednio można sparować tylko adres znaleziony przez T3 Connect.",
@@ -15458,87 +15541,9 @@
   "3b2d9ef9d4799c03": "Otwieranie wątków",
   "a4b4399b75cd2179": "Pokazuje Twoją ostatnią wiadomość u góry, a odpowiedź pod nią, zamiast przewijać na koniec.",
   "b7a6a8d6c37949f6": ["Przenieś ", ["name"], " na inną maszynę"],
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Napisano ", ["count"], " raport opinii T3"],
-        "few": ["Napisano ", ["count"], " raporty opinii T3"],
-        "many": ["Napisano ", ["count"], " raportów opinii T3"],
-        "other": ["Napisano ", ["count"], " raportu opinii T3"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Próbowano napisać ", ["count"], " raport opinii T3"],
-        "few": ["Próbowano napisać ", ["count"], " raporty opinii T3"],
-        "many": ["Próbowano napisać ", ["count"], " raportów opinii T3"],
-        "other": ["Próbowano napisać ", ["count"], " raportu opinii T3"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Napisano opinię T3",
-        "declined": "Odrzucono pisanie opinii T3",
-        "failed": "Nie udało się napisać opinii T3",
-        "inProgress": "Pisanie opinii T3",
-        "other": "Pisanie opinii T3",
-        "stopped": "Zatrzymano pisanie opinii T3"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Przeszukano narzędzia T3 ", ["count"], " raz"],
-        "few": ["Przeszukano narzędzia T3 ", ["count"], " razy"],
-        "many": ["Przeszukano narzędzia T3 ", ["count"], " razy"],
-        "other": ["Przeszukano narzędzia T3 ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Próbowano przeszukać narzędzia T3 ", ["count"], " raz"],
-        "few": ["Próbowano przeszukać narzędzia T3 ", ["count"], " razy"],
-        "many": ["Próbowano przeszukać narzędzia T3 ", ["count"], " razy"],
-        "other": ["Próbowano przeszukać narzędzia T3 ", ["count"], " razy"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Przeszukano narzędzia T3",
-        "declined": "Odrzucono przeszukiwanie narzędzi T3",
-        "failed": "Nie udało się przeszukać narzędzi T3",
-        "inProgress": "Przeszukiwanie narzędzi T3",
-        "other": "Przeszukiwanie narzędzi T3",
-        "stopped": "Zatrzymano przeszukiwanie narzędzi T3"
-      }
-    ]
-  ],
-  "5743338afcf5b9ca": "Poproś agenta w T3 Code o utworzenie widżetu",
   "16c8e9fab922a117": "Ten widżet został usunięty",
   "78ec8705c8d14b46": "Zaktualizowano {time}",
   "90edb9eecfedfd91": "Widżety na ekranie początkowym",
-  "ae51556a21bc11d2": "Poproś agenta o widżet, np. „widżet z moimi otwartymi PR-ami”. Następnie dodaj widżet T3 Code do ekranu początkowego i wybierz go.",
   "c543325e531ea56f": "Połączenie zostało przerwane przed załadowaniem widżetów.",
   "4d7489f5c0d58939": "Serwer tego środowiska nie obsługuje jeszcze widżetów na ekranie początkowym.",
   "1a6d5148c6afc7b2": "Ładowanie widżetów…",
@@ -15622,6 +15627,7 @@
   "25bccb6a4e3571f5": "Nie udało się wczytać tego wątku. Sprawdź, czy jego środowisko jest połączone.",
   "159da61a487ae4d0": ["Wysłano do ", ["title"], "."],
   "200b4b8a0e780bff": "Nie udało się wczytać tego projektu. Sprawdź, czy jego środowisko jest połączone.",
+  "fdccff4ca94dc919": "Gordian nie mógł odczytać gałęzi projektu. Spróbuj ponownie.",
   "bde35a67a94a3e42": [
     "Zapisano czat w ",
     ["project"],
@@ -15629,26 +15635,24 @@
   ],
   "6310de4b0aa9e385": ["Rozpoczęto czat w ", ["project"], "."],
   "af14d98ea14638ce": ["Uruchomiono ", ["title"], "."],
-  "96443cf98fb8d972": "T3 Code nie mógł tego zrobić.",
-  "d1ff4e050cceab22": "Trwało to zbyt długo, więc T3 Code tego nie zrobił. Spróbuj ponownie.",
-  "62fbb03140bb2a52": "T3 Code nie mógł odczytać gałęzi projektu. Spróbuj ponownie.",
+  "3b2618263715e258": "Gordian nie mógł tego zrobić.",
   "f4b11cba3f95acdb": "Widżet ekranu głównego",
   "3de27c47288a73e8": "Wczytywanie widżetu…",
   "79660b93d914e497": "Ten widżet został usunięty.",
   "c9dfe145a351c5d0": "Widżet ekranu głównego",
   "2c8c9a369371dbc7": "Widżety ekranu głównego nie są obsługiwane w tej aplikacji.",
   "6759f4c70136add9": "Dodaj do ekranu głównego",
-  "24efeff49e81ac53": [
-    "Przytrzymaj puste miejsce na ekranie głównym, stuknij Edytuj, a potem Dodaj widżet. Wyszukaj T3 Code i dodaj Custom Widget. Następnie przytrzymaj go, stuknij Edytuj widżet i wybierz „",
+  "60b6b39aba894b47": [
+    "Przytrzymaj puste miejsce na ekranie głównym, stuknij Widżety i dodaj Custom Widget z Gordian. Następnie wybierz „",
+    ["title"],
+    "”."
+  ],
+  "95826d24a907dbe1": [
+    "Przytrzymaj puste miejsce na ekranie głównym, stuknij Edytuj, a potem Dodaj widżet. Wyszukaj Gordian i dodaj Custom Widget. Następnie przytrzymaj go, stuknij Edytuj widżet i wybierz „",
     ["title"],
     "”."
   ],
   "4db0f99622091c2c": "Nie udało się wczytać tego widżetu. Sprawdź, czy jego środowisko jest połączone.",
-  "443675ffe9650859": [
-    "Przytrzymaj puste miejsce na ekranie głównym, stuknij Widżety i dodaj Custom Widget z T3 Code. Następnie wybierz „",
-    ["title"],
-    "”."
-  ],
   "1d39176684bf17b3": "Nie udało się wstawić instrukcji umiejętności. Wybierz kompletny, czytelny lokalny plik umiejętności.",
   "184a922d82984a2b": "Te instrukcje umiejętności sprawiłyby, że wiadomość byłaby zbyt długa do wysłania. Skróć wersję roboczą lub wybierz krótszą umiejętność.",
   "0a0aefcbfebac904": [["hop"], " · Niepowodzenie"],

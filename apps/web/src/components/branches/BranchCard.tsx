@@ -1,4 +1,5 @@
 import { scopeThreadRef } from "@t3tools/client-runtime/environment";
+import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import type { BranchInfo } from "@t3tools/contracts";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
@@ -18,6 +19,7 @@ import { useNowMinute } from "~/hooks/useNowMinute";
 import { useBranchManagerStore } from "../../branchManagerStore";
 import { formatRelativeTimeLabel } from "../../timestampFormat";
 import { buildThreadRouteParams } from "../../threadRoutes";
+import { ProjectFavicon } from "../ProjectFavicon";
 import { WORK_STATE_LABELS } from "../sidebar/SidebarWorkState";
 import { useWorkStateColorClasses } from "../sidebar/workStateColors";
 import { Button } from "../ui/button";
@@ -79,6 +81,8 @@ function ThreadChip({ linked }: { readonly linked: LinkedThread }) {
 
 interface BranchCardProps {
   readonly branch: BranchInfo;
+  /** Named on the card when the list mixes projects. */
+  readonly project: EnvironmentProject | null;
   readonly threads: ReadonlyArray<LinkedThread>;
   readonly hasRemote: boolean;
   readonly busy: boolean;
@@ -91,7 +95,7 @@ export function BranchCard(props: BranchCardProps) {
   const m = useMessages();
   const nowIso = useNowMinute();
   const [confirming, setConfirming] = useState(false);
-  const { branch, threads } = props;
+  const { branch, project, threads } = props;
   const saved = branch.inDevelopment === true || branch.inMain === true;
   const canPush = props.hasRemote && branch.hasLocal && !branch.isProtected && branch.unpushed > 0;
   const canDelete =
@@ -103,7 +107,7 @@ export function BranchCard(props: BranchCardProps) {
   return (
     <li
       data-testid="branch-card"
-      className="flex list-none flex-col gap-2 rounded-xl border bg-card p-3 transition-colors hover:border-foreground/20"
+      className="flex list-none flex-col gap-2 rounded-xl border bg-card p-3 transition-colors [contain-intrinsic-block-size:auto_88px] [content-visibility:auto] hover:border-foreground/20"
     >
       <div className="flex items-start gap-2.5">
         <span
@@ -123,6 +127,17 @@ export function BranchCard(props: BranchCardProps) {
             ) : null}
           </div>
           <p className="truncate text-xs text-muted-foreground">
+            {project ? (
+              <span className="font-medium text-foreground/80">
+                <ProjectFavicon
+                  project={project}
+                  fallbackProjects={[]}
+                  className="me-1 inline-block size-3 align-[-2px]"
+                />
+                {project.title}
+                {" · "}
+              </span>
+            ) : null}
             {branch.lastCommitSubject}
             {" · "}
             {formatRelativeTimeLabel(branch.lastCommitAt, Date.parse(`${nowIso}:00Z`), m)}

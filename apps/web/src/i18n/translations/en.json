@@ -1332,6 +1332,46 @@
       }
     ]
   ],
+  "ca322bf2a80a098f": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Wrote ", ["count"], " Gordian feedback report"],
+        "other": ["Wrote ", ["count"], " Gordian feedback reports"]
+      }
+    ]
+  ],
+  "c7c4943f944300bf": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to write ", ["count"], " Gordian feedback report"],
+        "other": ["Tried to write ", ["count"], " Gordian feedback reports"]
+      }
+    ]
+  ],
+  "eb87a7ddd8e28591": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Searched Gordian tools ", ["count"], " time"],
+        "other": ["Searched Gordian tools ", ["count"], " times"]
+      }
+    ]
+  ],
+  "e7419e5e9b3d6eca": [
+    [
+      "count",
+      "plural",
+      {
+        "one": ["Tried to search Gordian tools ", ["count"], " time"],
+        "other": ["Tried to search Gordian tools ", ["count"], " times"]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -5527,6 +5567,34 @@
       }
     ]
   ],
+  "0e4b5fcfa794fd97": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Wrote Gordian feedback",
+        "declined": "Declined to write Gordian feedback",
+        "failed": "Failed to write Gordian feedback",
+        "inProgress": "Writing Gordian feedback",
+        "other": "Writing Gordian feedback",
+        "stopped": "Stopped writing Gordian feedback"
+      }
+    ]
+  ],
+  "620ee4a69e0167c8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Searched Gordian tools",
+        "declined": "Declined to search Gordian tools",
+        "failed": "Failed to search Gordian tools",
+        "inProgress": "Searching Gordian tools",
+        "other": "Searching Gordian tools",
+        "stopped": "Stopped searching Gordian tools"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "Thinking",
   "e9425ec49c42b470": "Thought",
   "547f96861c267f10": "Read file",
@@ -5661,10 +5729,10 @@
   "081d79896934015f": "This link names a pull request Gordian cannot read.",
   "7e2a2a42f64ae9aa": "This link has no prompt.",
   "5362cc444b5188f6": "This link names a repository Gordian cannot read.",
-  "f6dd82054d2c8b75": [
+  "1cf4ab24658ad5a9": [
     "After you stop, ",
     ["environment"],
-    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. T3 requests zero data retention; your OpenRouter account may allow safety retention."
+    " sends the recording to OpenRouter. OpenRouter chooses who runs your model. Gordian requests zero data retention; your OpenRouter account may allow safety retention."
   ],
   "3dddfb8a85fbfab9": [
     "After you stop, ",
@@ -8566,13 +8634,13 @@
     ["label"],
     ", a different machine. Add it as its own environment instead."
   ],
-  "900dd70bf42baafa": [
+  "287a7e340ce2b877": [
     ["label"],
     " runs Gordian ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", and that server could not accept its pairing. Restart the Gordian server on ",
     ["label"],
     " so it runs ",
     ["appVersion"],
@@ -9257,6 +9325,7 @@
   "ae4adf21c0ee3952": "In main",
   "b7a57782630a09f4": "Safe to delete",
   "a7a532a5f7679cec": "Could not read the branches.",
+  "4e1501010b51fa66": "Search branches, threads or projects",
   "6acb5afcb710edda": "All branches",
   "f667a9c07368f14f": "With threads",
   "f22baed9d4d03598": "Need attention",
@@ -11638,7 +11707,7 @@
   "5f22769ea6e0ca23": "Mobile clients",
   "e3fdf96d0915cc82": "Mobile devices that get notifications from your environments.",
   "fe4e834cd36123fe": "No mobile clients",
-  "3260726e13a6882b": "Install T3 Code on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
+  "c6bba43cf0634cf4": "Install Gordian on your phone and sign in to T3 Connect to get push notifications and Live Activities.",
   "de111af2fe5653a6": "Could not load mobile clients",
   "789f6d23627d33da": "T3 Connect settings",
   "095fd3460c161958": "It's no longer on your T3 Connect account.",
@@ -15591,7 +15660,7 @@
   "20f3cb39c1f669d7": "Could not disable ACP provider",
   "47d6ece51d3ebbb2": "Could not log out of ACP agent",
   "d625821545e3ae43": "Native sessions",
-  "d92270ccb20ba9fd": "Resume agent-owned conversations as T3 threads.",
+  "77eb64f4bcfe88f9": "Resume agent-owned conversations as Gordian threads.",
   "e516960215bf709e": "Add a project before importing sessions.",
   "8b3cdd5bc557db66": "Logging out",
   "5271f62a8c9e39ef": "Log out",
@@ -17470,7 +17539,7 @@
   "7649181bd2173f19": "Automatic",
   "a0027242afc82925": "Agents send no feedback to the T3 team.",
   "8211f62858a3cdb0": "When you ask, agents show you a short report about Gordian and send it to the T3 team if you approve.",
-  "446212ffe9fbcd76": "Agents also report Gordian problems they hit on their own, such as a T3 tool that failed.",
+  "8ed88e2a238f064c": "Agents also report Gordian problems they hit on their own, such as a Gordian tool that failed.",
   "9d32746c0e493ffb": "Beta",
   "305873990baf4738": "Group sidebar threads into project folders. Pinned threads stay on top, and Snoozed and Settled stay below the folders.",
   "36cb362e5532a52c": "Turn off boring sidebar",
@@ -17490,8 +17559,8 @@
   "660ca0eba27a5291": "thread state colour color working waiting pr standby done needs you background tint pulse stale days sidebar",
   "53d1365efb943e75": "Share a thread with a guest who watches it live in a browser and sends messages you approve. Sign in to T3 Connect to use guest links.",
   "8d64869059ad6f90": "Guest links",
+  "19236ec8cfa8184b": "Run multi-step workflows from files in the workflows folder of this server's Gordian home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "1c1929d5704758d3": "Linked environments",
-  "612cd1682e2c6ea7": "Run multi-step workflows from files in the workflows folder of this server's T3 home. Open them from the command palette. While off, nothing in that folder runs; runs wait until it is on again.",
   "b43641ed4dc3539a": "Workflows",
   "1740c3938dd7faa9": "How many skipped runs each workflow keeps in its history. Older skipped runs are deleted; runs that did something are always kept.",
   "a8db80235fa5f820": "Reset skipped runs kept to default",
@@ -17503,7 +17572,7 @@
   "39358a23baa0f42f": "Agents reach HTTP MCP servers through Gordian, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP gateway",
   "a9a30551ce8c448f": "Simlock device hosts",
-  "852caba091be79ab": "On a Mac, clone new worktrees from a checkout cached in the T3 home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
+  "115d57807188cd7d": "On a Mac, clone new worktrees from a checkout cached in the Gordian home folder instead of writing every file. Uses Git’s normal checkout when it can’t. Turning it off deletes the cache.",
   "eaa192350a5a77de": "Fast worktree checkout",
   "c883c4e2a030429c": "The selected machines use different agent feedback modes.",
   "81db114dcfa23e26": "Agent feedback",
@@ -18519,7 +18588,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "Logical bytes by operation",
-  "1f9cf5bf4b81c465": "Native counters identify which process is reading or writing. These application-level counters identify known T3 operations so process spikes can be correlated with specific persistence and logging paths.",
+  "652d2b16e81722ce": "Native counters identify which process is reading or writing. These application-level counters identify known Gordian operations so process spikes can be correlated with specific persistence and logging paths.",
   "e3349eb2353ee27c": "Approval for new devices is off, so a revoked device signed in to your T3 Connect account can connect again on its own.",
   "080160002915c666": "Require approval for new devices",
   "73dd0f86f5363431": "The device has to be approved here before it can connect again.",
@@ -18545,7 +18614,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [["label"], " server"],
+  "6e8e03099f85a1ff": [["label"], " server"],
   "7c16da895b8f6c2a": "Update",
   "b0c86b3130480d20": ["Switch off ", ["label"]],
   "84cc62623bcaa084": ["Switch on ", ["label"]],
@@ -20088,7 +20157,7 @@
   "4d6851557ad60082": "Uncommitted changes",
   "768b9a26068535b1": "Edited tracked files",
   "80efb3b748eec039": [["counts"], " on every machine"],
-  "a075d846d0c9faef": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the T3 home folder.",
+  "c49060f725e91887": "Folder where new worktrees are created, on any drive, such as D:\\worktrees or ~/worktrees. Existing worktrees stay where they are. Leave empty to use the Gordian home folder.",
   "d8db23c37e3b4683": "Reset worktree location to default",
   "06488e13efb35ebc": "Worktree location",
   "95e2dbc011342486": ["Decrease ", ["label"]],
@@ -20944,6 +21013,9 @@
   "f679a90b37c71003": "Creation",
   "c7dc5fc7033b8b8f": "Branches",
   "2c23e43c006869d5": "What each branch holds, where it already is and which threads use it.",
+  "eef58c8c71fc29bf": "Branches to show",
+  "332e9d791482e439": "By project",
+  "dc9701291c412055": "All local",
   "8a911530c3f27d8c": "No projects yet.",
   "79a3b35573a45f64": ["Updated ", ["branches"]],
   "29d0d0858071de57": "Branches are already up to date",
@@ -23525,74 +23597,6 @@
   "f98a3eced4876b0c": "Fun and life",
   "99787fcc8906b220": "Emoji",
   "9f218771174cc38d": "Monogram",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Wrote ", ["count"], " T3 feedback report"],
-        "other": ["Wrote ", ["count"], " T3 feedback reports"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to write ", ["count"], " T3 feedback report"],
-        "other": ["Tried to write ", ["count"], " T3 feedback reports"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Wrote T3 feedback",
-        "declined": "Declined to write T3 feedback",
-        "failed": "Failed to write T3 feedback",
-        "inProgress": "Writing T3 feedback",
-        "other": "Writing T3 feedback",
-        "stopped": "Stopped writing T3 feedback"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Searched T3 tools ", ["count"], " time"],
-        "other": ["Searched T3 tools ", ["count"], " times"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "one": ["Tried to search T3 tools ", ["count"], " time"],
-        "other": ["Tried to search T3 tools ", ["count"], " times"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "Searched T3 tools",
-        "declined": "Declined to search T3 tools",
-        "failed": "Failed to search T3 tools",
-        "inProgress": "Searching T3 tools",
-        "other": "Searching T3 tools",
-        "stopped": "Stopped searching T3 tools"
-      }
-    ]
-  ],
   "b4ed5e8267765416": [
     [
       "count",

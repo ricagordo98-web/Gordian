@@ -1266,6 +1266,42 @@
       }
     ]
   ],
+  "ca322bf2a80a098f": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の Gordian フィードバックを作成しました"]
+      }
+    ]
+  ],
+  "c7c4943f944300bf": [
+    [
+      "count",
+      "plural",
+      {
+        "other": [["count"], " 件の Gordian フィードバックの作成を試みました"]
+      }
+    ]
+  ],
+  "eb87a7ddd8e28591": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["Gordian ツールを ", ["count"], " 回検索しました"]
+      }
+    ]
+  ],
+  "e7419e5e9b3d6eca": [
+    [
+      "count",
+      "plural",
+      {
+        "other": ["Gordian ツールの検索を ", ["count"], " 回試みました"]
+      }
+    ]
+  ],
   "8c1d2bab52241228": [
     [
       "count",
@@ -5305,6 +5341,34 @@
       }
     ]
   ],
+  "0e4b5fcfa794fd97": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Gordian フィードバックを作成しました",
+        "declined": "Gordian フィードバックの作成は拒否されました",
+        "failed": "Gordian フィードバックを作成できませんでした",
+        "inProgress": "Gordian フィードバックを作成しています",
+        "other": "Gordian フィードバックを作成しています",
+        "stopped": "Gordian フィードバックの作成を中止しました"
+      }
+    ]
+  ],
+  "620ee4a69e0167c8": [
+    [
+      "status",
+      "select",
+      {
+        "completed": "Gordian ツールを検索しました",
+        "declined": "Gordian ツールの検索は拒否されました",
+        "failed": "Gordian ツールを検索できませんでした",
+        "inProgress": "Gordian ツールを検索しています",
+        "other": "Gordian ツールを検索しています",
+        "stopped": "Gordian ツールの検索を中止しました"
+      }
+    ]
+  ],
   "946012c2d263ccd3": "思考中",
   "e9425ec49c42b470": "思考",
   "547f96861c267f10": "ファイルを読み取りました",
@@ -5438,10 +5502,10 @@
   "081d79896934015f": "This link names a pull request Gordian cannot read.",
   "7e2a2a42f64ae9aa": "このリンクにはプロンプトがありません。",
   "5362cc444b5188f6": "This link names a repository Gordian cannot read.",
-  "f6dd82054d2c8b75": [
+  "1cf4ab24658ad5a9": [
     "停止すると、",
     ["environment"],
-    " が録音を OpenRouter に送信します。モデルを実行する事業者は OpenRouter が選びます。T3 はデータを保持しないよう求めていますが、OpenRouter アカウントの設定によっては安全のための保持が許可されている場合があります。"
+    " が録音を OpenRouter に送信します。モデルを実行する事業者は OpenRouter が選びます。Gordian はデータを保持しないよう求めていますが、OpenRouter アカウントの設定によっては安全のための保持が許可されている場合があります。"
   ],
   "3dddfb8a85fbfab9": [
     "停止すると、",
@@ -8223,13 +8287,13 @@
     ["label"],
     " に接続されます。代わりに独立した環境として追加してください。"
   ],
-  "900dd70bf42baafa": [
+  "287a7e340ce2b877": [
     ["label"],
     " runs Gordian ",
     ["serverVersion"],
     ", but this desktop is ",
     ["appVersion"],
-    ", and that server could not accept its pairing. Restart the T3 server on ",
+    ", and that server could not accept its pairing. Restart the Gordian server on ",
     ["label"],
     " so it runs ",
     ["appVersion"],
@@ -8897,6 +8961,7 @@
   "ae4adf21c0ee3952": "In main",
   "b7a57782630a09f4": "Safe to delete",
   "a7a532a5f7679cec": "Could not read the branches.",
+  "4e1501010b51fa66": "ブランチ、スレッド、プロジェクトを検索",
   "6acb5afcb710edda": "All branches",
   "f667a9c07368f14f": "With threads",
   "f22baed9d4d03598": "Need attention",
@@ -11280,7 +11345,7 @@
   "5f22769ea6e0ca23": "モバイルクライアント",
   "e3fdf96d0915cc82": "環境から通知を受け取るモバイルデバイスです。",
   "fe4e834cd36123fe": "モバイルクライアントはありません",
-  "3260726e13a6882b": "プッシュ通知とライブアクティビティを受け取るには、スマートフォンに T3 Code をインストールして T3 Connect にサインインしてください。",
+  "c6bba43cf0634cf4": "プッシュ通知とライブアクティビティを受け取るには、スマートフォンに Gordian をインストールして T3 Connect にサインインしてください。",
   "de111af2fe5653a6": "モバイルクライアントを読み込めませんでした",
   "789f6d23627d33da": "T3 Connect の設定",
   "095fd3460c161958": "T3 Connect アカウントにはもう登録されていません。",
@@ -14964,7 +15029,7 @@
   "20f3cb39c1f669d7": "ACP プロバイダーを無効にできませんでした",
   "47d6ece51d3ebbb2": "ACP エージェントからログアウトできませんでした",
   "d625821545e3ae43": "ネイティブセッション",
-  "d92270ccb20ba9fd": "エージェントが保持している会話を T3 のスレッドとして再開します。",
+  "77eb64f4bcfe88f9": "エージェントが保持している会話を Gordian のスレッドとして再開します。",
   "e516960215bf709e": "セッションをインポートする前にプロジェクトを追加してください。",
   "8b3cdd5bc557db66": "ログアウトしています",
   "5271f62a8c9e39ef": "ログアウト",
@@ -16824,7 +16889,7 @@
   "7649181bd2173f19": "自動",
   "a0027242afc82925": "エージェントは T3 チームにフィードバックを送信しません。",
   "8211f62858a3cdb0": "When you ask, agents show you a short report about Gordian and send it to the T3 team if you approve.",
-  "446212ffe9fbcd76": "Agents also report Gordian problems they hit on their own, such as a T3 tool that failed.",
+  "8ed88e2a238f064c": "Agents also report Gordian problems they hit on their own, such as a Gordian tool that failed.",
   "9d32746c0e493ffb": "ベータ",
   "305873990baf4738": "サイドバーのスレッドをプロジェクトフォルダーにまとめます。ピン留めしたスレッドは上部に残り、スヌーズ中と対応済みはフォルダーの下に表示されます。",
   "36cb362e5532a52c": "シンプルなサイドバーをオフにする",
@@ -16844,8 +16909,8 @@
   "660ca0eba27a5291": "thread state colour color working waiting pr standby done needs you background tint pulse stale days sidebar",
   "53d1365efb943e75": "スレッドをゲストと共有します。ゲストはブラウザーでライブで閲覧し、あなたが承認したメッセージを送信できます。ゲストリンクを使うには T3 Connect にサインインしてください。",
   "8d64869059ad6f90": "ゲストリンク",
+  "19236ec8cfa8184b": "このサーバーの Gordian ホームにある workflows フォルダーのファイルから、複数ステップのワークフローを実行します。コマンドパレットから開けます。オフの間はそのフォルダーの内容は実行されず、実行はオンに戻るまで待機します。",
   "1c1929d5704758d3": "リンクされた環境",
-  "612cd1682e2c6ea7": "このサーバーの T3 ホームにある workflows フォルダーのファイルから、複数ステップのワークフローを実行します。コマンドパレットから開けます。オフの間はそのフォルダーの内容は実行されず、実行はオンに戻るまで待機します。",
   "b43641ed4dc3539a": "ワークフロー",
   "1740c3938dd7faa9": "各ワークフローが履歴に残すスキップされた実行の数です。古いスキップされた実行は削除されます。何かを行った実行は常に残ります。",
   "a8db80235fa5f820": "保持するスキップされた実行をデフォルトに戻す",
@@ -16857,7 +16922,7 @@
   "39358a23baa0f42f": "Agents reach HTTP MCP servers through Gordian, which signs them in and keeps the sign-in out of the agent's config. Servers signed in elsewhere sign in again here. Open threads switch over when their agent restarts.",
   "889c35cc22f62748": "MCP ゲートウェイ",
   "a9a30551ce8c448f": "Simlock デバイスホスト",
-  "852caba091be79ab": "Mac では、すべてのファイルを書き込む代わりに、T3 ホームフォルダーにキャッシュしたチェックアウトから新しいワークツリーを複製します。できない場合は Git の通常のチェックアウトを使います。オフにするとキャッシュは削除されます。",
+  "115d57807188cd7d": "Mac では、すべてのファイルを書き込む代わりに、Gordian ホームフォルダーにキャッシュしたチェックアウトから新しいワークツリーを複製します。できない場合は Git の通常のチェックアウトを使います。オフにするとキャッシュは削除されます。",
   "eaa192350a5a77de": "高速ワークツリーチェックアウト",
   "c883c4e2a030429c": "選択したマシンでは、エージェントのフィードバックモードが異なります。",
   "81db114dcfa23e26": "エージェントのフィードバック",
@@ -17849,7 +17914,7 @@
     }
   ],
   "e3f32bcf2e8f7f4e": "操作別の論理バイト数",
-  "1f9cf5bf4b81c465": "ネイティブカウンターは、どのプロセスが読み書きしているかを特定します。これらのアプリケーションレベルのカウンターは既知の T3 の操作を特定するため、プロセスの急増を特定の永続化やログの処理と関連付けられます。",
+  "652d2b16e81722ce": "ネイティブカウンターは、どのプロセスが読み書きしているかを特定します。これらのアプリケーションレベルのカウンターは既知の Gordian の操作を特定するため、プロセスの急増を特定の永続化やログの処理と関連付けられます。",
   "e3349eb2353ee27c": "新しいデバイスの承認がオフになっているため、T3 Connect アカウントにサインインしている取り消し済みのデバイスは自動的に再接続できます。",
   "080160002915c666": "新しいデバイスに承認を要求",
   "73dd0f86f5363431": "再接続する前に、ここでデバイスを承認する必要があります。",
@@ -17877,7 +17942,7 @@
       }
     ]
   ],
-  "356a351409aa54b5": [["label"], " サーバー"],
+  "6e8e03099f85a1ff": [["label"], " サーバー"],
   "7c16da895b8f6c2a": "更新",
   "b0c86b3130480d20": [["label"], " をオフにする"],
   "84cc62623bcaa084": [["label"], " をオンにする"],
@@ -19416,7 +19481,7 @@
   "4d6851557ad60082": "コミットされていない変更",
   "768b9a26068535b1": "編集された追跡対象ファイル",
   "80efb3b748eec039": ["すべてのマシンで ", ["counts"]],
-  "a075d846d0c9faef": "新しいワークツリーを作成するフォルダーです (D:\\worktrees や ~/worktrees など、どのドライブでも可)。既存のワークツリーは移動しません。空のままにすると T3 ホームフォルダーを使用します。",
+  "c49060f725e91887": "新しいワークツリーを作成するフォルダーです (D:\\worktrees や ~/worktrees など、どのドライブでも可)。既存のワークツリーは移動しません。空のままにすると Gordian ホームフォルダーを使用します。",
   "d8db23c37e3b4683": "ワークツリーの場所をデフォルトにリセット",
   "06488e13efb35ebc": "ワークツリーの場所",
   "95e2dbc011342486": [["label"], " を減らす"],
@@ -20285,6 +20350,9 @@
   "f679a90b37c71003": "作成",
   "c7dc5fc7033b8b8f": "ブランチ",
   "2c23e43c006869d5": "What each branch holds, where it already is and which threads use it.",
+  "eef58c8c71fc29bf": "表示するブランチ",
+  "332e9d791482e439": "プロジェクト別",
+  "dc9701291c412055": "すべてのローカル",
   "8a911530c3f27d8c": "No projects yet.",
   "79a3b35573a45f64": ["Updated ", ["branches"]],
   "29d0d0858071de57": "Branches are already up to date",
@@ -22783,70 +22851,6 @@
   "f98a3eced4876b0c": "趣味と生活",
   "99787fcc8906b220": "絵文字",
   "9f218771174cc38d": "モノグラム",
-  "d181b3bad4079daa": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 件の T3 フィードバックを作成しました"]
-      }
-    ]
-  ],
-  "e7c9da1231bedb7a": [
-    [
-      "count",
-      "plural",
-      {
-        "other": [["count"], " 件の T3 フィードバックの作成を試みました"]
-      }
-    ]
-  ],
-  "99d5c1ebf7b55fa5": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3 フィードバックを作成しました",
-        "declined": "T3 フィードバックの作成は拒否されました",
-        "failed": "T3 フィードバックを作成できませんでした",
-        "inProgress": "T3 フィードバックを作成しています",
-        "other": "T3 フィードバックを作成しています",
-        "stopped": "T3 フィードバックの作成を中止しました"
-      }
-    ]
-  ],
-  "7691b8f075264bbf": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 ツールを ", ["count"], " 回検索しました"]
-      }
-    ]
-  ],
-  "8da6d26f2524bdc3": [
-    [
-      "count",
-      "plural",
-      {
-        "other": ["T3 ツールの検索を ", ["count"], " 回試みました"]
-      }
-    ]
-  ],
-  "0bbbf11cb77ddc50": [
-    [
-      "status",
-      "select",
-      {
-        "completed": "T3 ツールを検索しました",
-        "declined": "T3 ツールの検索は拒否されました",
-        "failed": "T3 ツールを検索できませんでした",
-        "inProgress": "T3 ツールを検索しています",
-        "other": "T3 ツールを検索しています",
-        "stopped": "T3 ツールの検索を中止しました"
-      }
-    ]
-  ],
   "b4ed5e8267765416": [
     [
       "count",

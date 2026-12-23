@@ -416,7 +416,10 @@ export const ProviderModelPicker = memo(function ProviderModelPicker(props: {
         }
       >
         <span
-          className={cn("flex min-w-0 flex-1 items-center", size === "xs" ? "gap-1" : "gap-1.5")}
+          className={cn(
+            "flex min-w-0 flex-1 items-center overflow-x-clip",
+            size === "xs" ? "gap-1" : "gap-1.5",
+          )}
         >
           {selectedEntries && props.triggerLabel === undefined ? (
             <span
