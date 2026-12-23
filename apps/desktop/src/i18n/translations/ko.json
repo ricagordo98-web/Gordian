@@ -1,6 +1,6 @@
 {
   "fd8c3353dbba770d": "Gordian failed to start",
-  "eb7a98801da6a8d7": "이 T3 홈을 사용할 수 없습니다",
+  "9d4cc915635b76f8": "이 Gordian 홈을 사용할 수 없습니다",
   "a296e790f9a214aa": [["requestedApp"], "(으)로 전환하시겠습니까?"],
   "0ce4afa127b42905": [
     "전환하면 ",
@@ -49,14 +49,14 @@
   "36c94b006e799ea8": "Gordian will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "WSL 백엔드를 시작할 수 없습니다",
   "68bcb519e2eb4b97": "Falling back to the Windows backend so Gordian can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "5763243e38a3fe74": "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "c00aef6fcdf9f56f": "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Gordian home to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server.",
   "6a85bd897f79eeb7": [
     "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `",
     ["flag"],
     "` to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "e8cb27de7395ce8a": [
-    "The Gordian background service is using this T3 home (PID ",
+  "d89a45ea36925918": [
+    "The Gordian background service is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -66,8 +66,8 @@
     ["command"],
     "` and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "481687878fa3302e": [
-    "The Gordian background service is using this T3 home (PID ",
+  "5053e08b54082c7d": [
+    "The Gordian background service is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -75,8 +75,8 @@
     ["command"],
     "` and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "43d3157b818fdde2": [
-    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "2ec5aaaf65436a29": [
+    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -84,8 +84,8 @@
     ["version"],
     "). If a Gordian app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "d316c5583e7e8235": [
-    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "842447dd8d9f5c4a": [
+    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -100,8 +100,8 @@
   "bec9cd92b8557fb9": "손쉬운 사용 설정",
   "b4083a48aa3b4572": "전체 디스크 접근 권한 설정",
   "399c67c8d01fcfa7": "권한 도우미 닫기",
-  "66f4021184b218f3": "↑ T3 Code를 위 목록으로 끌어 놓으세요",
-  "0ba0dfc92fae4ea6": "T3 Code를 시스템 설정으로 끌어 놓거나, 클릭하여 Finder에서 보기",
+  "631b070efa37c269": "↑ Gordian를 위 목록으로 끌어 놓으세요",
+  "a49558196ed99375": "Gordian를 시스템 설정으로 끌어 놓거나, 클릭하여 Finder에서 보기",
   "8930286b4c6e67d8": "신뢰할 수 있는 기관에서 발급한 인증서가 아닙니다.",
   "fafa28a9a0c86ad8": "이 주소용 인증서가 아닙니다.",
   "534feb3050ddeb82": "이 인증서는 만료되었거나 아직 유효하지 않습니다.",

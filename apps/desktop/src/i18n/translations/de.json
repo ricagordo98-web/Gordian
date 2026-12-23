@@ -1,6 +1,6 @@
 {
   "fd8c3353dbba770d": "Gordian failed to start",
-  "eb7a98801da6a8d7": "Dieses T3-Home ist nicht verfügbar",
+  "9d4cc915635b76f8": "Dieses Gordian-Home ist nicht verfügbar",
   "a296e790f9a214aa": ["Zu ", ["requestedApp"], " wechseln?"],
   "0ce4afa127b42905": [
     "Beim Wechsel wird ",
@@ -49,14 +49,14 @@
   "36c94b006e799ea8": "Gordian will use the Windows backend for this launch and retry WSL the next time the app starts.",
   "1d2cdba7f33a334f": "Das WSL-Backend konnte nicht starten",
   "68bcb519e2eb4b97": "Falling back to the Windows backend so Gordian can open. Re-enable the WSL backend from Settings > Sharing & access once the WSL distro is fixed.",
-  "5763243e38a3fe74": "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's T3 home to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server.",
+  "c00aef6fcdf9f56f": "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `--base-dir` with the service's Gordian home to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server.",
   "6a85bd897f79eeb7": [
     "Another Gordian server, such as the background service, is using this data directory, or an older background service is set up for it. Stop that server or try `t3 update`. If the older launcher cannot update, run `t3 service uninstall` and optionally reinstall with `t3 service install` from a current CLI. Use `npx t3@latest` if `t3` is missing or outdated, and pass `",
     ["flag"],
     "` to each command. Then reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "e8cb27de7395ce8a": [
-    "The Gordian background service is using this T3 home (PID ",
+  "d89a45ea36925918": [
+    "The Gordian background service is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -66,8 +66,8 @@
     ["command"],
     "` and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "481687878fa3302e": [
-    "The Gordian background service is using this T3 home (PID ",
+  "5053e08b54082c7d": [
+    "The Gordian background service is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -75,8 +75,8 @@
     ["command"],
     "` and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "43d3157b818fdde2": [
-    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "2ec5aaaf65436a29": [
+    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -84,8 +84,8 @@
     ["version"],
     "). If a Gordian app on another machine started it over SSH, that app restarts it: remove or disconnect that SSH environment there, or quit that app. Then stop the server, and reopen Gordian. You can also set a separate T3CODE_HOME and pair with the running server."
   ],
-  "d316c5583e7e8235": [
-    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this T3 home (PID ",
+  "842447dd8d9f5c4a": [
+    "Another Gordian server (for example `t3 serve`, or one started over SSH) is using this Gordian home (PID ",
     ["pid"],
     ", port ",
     ["port"],
@@ -100,8 +100,8 @@
   "bec9cd92b8557fb9": "Bedienungshilfen einrichten",
   "b4083a48aa3b4572": "Festplattenvollzugriff einrichten",
   "399c67c8d01fcfa7": "Berechtigungshilfe schließen",
-  "66f4021184b218f3": "↑ Ziehe T3 Code in die Liste oben",
-  "0ba0dfc92fae4ea6": "Ziehe T3 Code in die Systemeinstellungen oder klicke, um es im Finder anzuzeigen",
+  "631b070efa37c269": "↑ Ziehe Gordian in die Liste oben",
+  "a49558196ed99375": "Ziehe Gordian in die Systemeinstellungen oder klicke, um es im Finder anzuzeigen",
   "8930286b4c6e67d8": "Keine vertrauenswürdige Stelle hat dieses Zertifikat ausgestellt.",
   "fafa28a9a0c86ad8": "Dieses Zertifikat gilt nicht für diese Adresse.",
   "534feb3050ddeb82": "Dieses Zertifikat ist abgelaufen oder noch nicht gültig.",
