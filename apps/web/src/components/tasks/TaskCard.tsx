@@ -2,7 +2,8 @@ import { scopeThreadRef } from "@t3tools/client-runtime/environment";
 import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { useNavigate } from "@tanstack/react-router";
 import { useGT, useMessages } from "gt-react";
-import { ArrowUpRightIcon, CheckIcon, Trash2Icon, UnlinkIcon } from "lucide-react";
+import { ArrowUpRightIcon, CheckIcon, PencilIcon, Trash2Icon, UnlinkIcon } from "lucide-react";
+import { useRef, useState, type KeyboardEvent } from "react";
 
 import { cn } from "~/lib/utils";
 import { buildThreadRouteParams } from "../../threadRoutes";
@@ -42,6 +43,23 @@ export function TaskCard({ task, projects, newWorktree, onDelete }: TaskCardProp
         candidate.id === task.project.projectId,
     ) ?? null;
   const thread = task.thread;
+  const [editing, setEditing] = useState(false);
+  const editButtonRef = useRef<HTMLButtonElement>(null);
+
+  // Enter, Escape and the check button only move focus away; leaving the field is what saves.
+  const saveText = (value: string) => {
+    setEditing(false);
+    const text = value.trim().replace(/\s*\n\s*/g, " ");
+    if (text.length === 0 || text === task.text) return;
+    updateTask(task.id, (saved) => ({ ...saved, text }));
+  };
+  const handleEditKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
+    if (event.nativeEvent.isComposing || (event.key !== "Enter" && event.key !== "Escape")) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (event.key === "Escape") event.currentTarget.value = task.text;
+    editButtonRef.current?.focus();
+  };
 
   return (
     <li
@@ -72,14 +90,50 @@ export function TaskCard({ task, projects, newWorktree, onDelete }: TaskCardProp
         >
           {status === "done" ? <CheckIcon aria-hidden className="size-3" /> : null}
         </button>
-        <span
-          className={cn(
-            "min-w-0 flex-1 text-sm font-medium break-words",
-            status === "done" && "text-muted-foreground line-through",
-          )}
+        {editing ? (
+          <textarea
+            autoFocus
+            rows={1}
+            defaultValue={task.text}
+            aria-label={gt`Task`}
+            onFocus={(event) =>
+              event.currentTarget.setSelectionRange(task.text.length, task.text.length)
+            }
+            onKeyDown={handleEditKeyDown}
+            onBlur={(event) => saveText(event.currentTarget.value)}
+            className="field-sizing-content min-w-0 flex-1 resize-none rounded-sm bg-transparent text-sm font-medium wrap-break-word ring-1 ring-ring ring-offset-4 ring-offset-card outline-none"
+          />
+        ) : (
+          <span
+            onDoubleClick={() => setEditing(true)}
+            className={cn(
+              "min-w-0 flex-1 text-sm font-medium break-words",
+              status === "done" && "text-muted-foreground line-through",
+            )}
+          >
+            {task.text}
+          </span>
+        )}
+        <button
+          ref={editButtonRef}
+          type="button"
+          aria-label={editing ? gt({ context: "verb" })`Save` : gt`Edit task`}
+          // Keeps focus in the field until the click, so pressing the button does not save and reopen it.
+          onMouseDown={(event) => {
+            if (editing) event.preventDefault();
+          }}
+          onClick={(event) => {
+            if (editing) event.currentTarget.focus();
+            else setEditing(true);
+          }}
+          className={cn(ICON_BUTTON_CLASS_NAME, editing && "opacity-100")}
         >
-          {task.text}
-        </span>
+          {editing ? (
+            <CheckIcon aria-hidden className="size-3.5" />
+          ) : (
+            <PencilIcon aria-hidden className="size-3.5" />
+          )}
+        </button>
         {thread ? (
           <button
             type="button"
