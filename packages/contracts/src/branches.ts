@@ -1,7 +1,5 @@
 import * as Schema from "effect/Schema";
 
-import { ProjectId } from "./baseSchemas.ts";
-
 /** Branch names that are never deleted and that other branches are compared against. */
 export const PROTECTED_BRANCHES = ["development", "develop", "main", "master"] as const;
 
@@ -40,10 +38,8 @@ export const BranchOverview = Schema.Struct({
 export type BranchOverview = typeof BranchOverview.Type;
 
 export const CheckoutStateInput = Schema.Struct({
+  /** The thread's own checkout; no other repository is looked at. */
   cwd: Schema.NonEmptyString,
-  /** The thread's project, whose other repositories the thread works in too. */
-  projectId: Schema.NullOr(ProjectId),
-  worktreePath: Schema.NullOr(Schema.NonEmptyString),
 });
 
 export type CheckoutStateInput = typeof CheckoutStateInput.Type;
@@ -55,11 +51,18 @@ export const RepositoryState = Schema.Struct({
   isSeparateBranch: Schema.Boolean,
   uncommitted: Schema.Number,
   unpushed: Schema.Number,
+  /** The development (or main) branch looked into; null when there is none. */
+  base: Schema.NullOr(Schema.String),
+  /** Everything committed here is already part of the base branch. */
+  integrated: Schema.Boolean,
+  /** The repository's main folder, from which the thread's worktree can be removed. */
+  mainPath: Schema.String,
+  isWorktree: Schema.Boolean,
 });
 export type RepositoryState = typeof RepositoryState.Type;
 
-/** Only the repositories that still hold work which closing would leave behind. */
-export const CheckoutState = Schema.Struct({ pending: Schema.Array(RepositoryState) });
+/** Null when the thread's folder is not a repository. */
+export const CheckoutState = Schema.Struct({ repository: Schema.NullOr(RepositoryState) });
 export type CheckoutState = typeof CheckoutState.Type;
 
 export const BranchActionInput = Schema.Struct({

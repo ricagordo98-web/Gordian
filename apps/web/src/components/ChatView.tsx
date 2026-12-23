@@ -103,6 +103,7 @@ import {
   WORKSPACE_MISSING_ERROR_CODE,
   type AssistantCitation,
   type ResponseContextRecord,
+  type RepositoryState,
   type ChatFileAttachment,
   type EnvironmentId,
   type MessageId,
@@ -337,6 +338,7 @@ import {
 } from "../state/environments";
 import {
   readThreadShell,
+  readThreadShells,
   resolveThreadDetailRef,
   useEnvironmentSupportsServerBrowser,
   useProject,
@@ -353,6 +355,7 @@ import {
   useReopenedRemoteTasks,
   useThreadCheckpointSummaries,
 } from "../state/entities";
+import { projectEnvironment } from "../state/projects";
 import { useEnvironmentShellHasSnapshot } from "../state/shell";
 import { ChatComposer, type ChatComposerHandle } from "./chat/ChatComposer";
 import {
@@ -521,13 +524,13 @@ function publishRequest(note: string): string {
   return `${request}\n\nComo se publica este projeto: ${instructions}`;
 }
 const SAVE_CLOSE_REQUEST =
-  'Antes de fechar este thread, em todos os repositórios em que trabalha: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto). Mantém o branch e o worktree. Só depois de confirmares que não fica nada por gravar nem por enviar, marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não marques e diz-me.';
+  'Antes de fechar este thread, apenas no repositório e branch onde ele está: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto). Mantém o branch e o worktree. Só depois de confirmares que não fica nada por gravar nem por enviar, marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não marques e diz-me.';
 const SAVE_DELETE_CLOSE_REQUEST =
-  'Antes de fechar este thread, em todos os repositórios em que trabalha: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto) e confirma que ficou no remoto. Só depois apaga o worktree (sem --force) e o branch local; o branch remoto fica. Sem remoto, não apagues o branch. No fim marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não apagues nem marques e diz-me.';
+  'Antes de fechar este thread, apenas no repositório e branch onde ele está: faz commit de tudo o que está por gravar e push do branch atual (se o repositório tiver remoto) e confirma que ficou no remoto. Só depois apaga o worktree (sem --force) e o branch local; o branch remoto fica. Sem remoto, não apagues o branch. No fim marca o thread como Done (t3_thread_organize, action "settle"). Se algo falhar, não apagues nem marques e diz-me.';
 const CREATE_PULL_REQUEST_REQUEST =
   "$pr-tfs-development Sincroniza com o development, faz commit e push do que está acordado e abre o pull request para development.";
 const CLOSE_THREAD_REQUEST =
-  "$pr-tfs-development O PR foi aprovado, limpa o branch e o worktree e fecha este thread.";
+  "$pr-tfs-development Verifica se o PR deste thread foi concluído e integrado no development. Só se foi, limpa o branch e o worktree deste thread e marca-o como Done; se não, diz-me o estado.";
 const EMPTY_TURN_ITEMS: ThreadStructure["turnItems"] = [];
 const EMPTY_RUNS: ThreadStructure["runs"] = [];
 const EMPTY_AUTO_UPDATE_ENVIRONMENTS: ReadonlyArray<EnvironmentPresentation> = [];
@@ -668,6 +671,10 @@ export default function ChatView(props: ChatViewProps) {
     reportFailure: false,
   });
   const canWriteSourceControl = useEnvironmentScope(environmentId, AuthSourceControlWriteScope);
+  const stopThreadSession = useOrchestrationCommand(threadEnvironment.stopSession);
+  const runBranchCommand = useAtomCommand(projectEnvironment.branchAction, {
+    reportFailure: false,
+  });
   const setThreadRuntimeMode = useOrchestrationCommand(threadEnvironment.setRuntimeMode, {
     reportFailure: false,
   });
@@ -2431,6 +2438,38 @@ export default function ChatView(props: ChatViewProps) {
         );
       }
     });
+  });
+  const closeIntegratedStable = useStableCallback(async (repository: RepositoryState) => {
+    if (!activeThreadRef || !activeThread) return null;
+    const worktreePath = activeThread.worktreePath;
+    const shared = readThreadShells().some(
+      (other) =>
+        other.id !== activeThread.id &&
+        other.environmentId === environmentId &&
+        other.worktreePath === worktreePath &&
+        other.settledAt === null,
+    );
+    if (repository.isWorktree && repository.isSeparateBranch && repository.branch && !shared) {
+      // The session runs inside the worktree, which keeps the folder locked on Windows.
+      await stopThreadSession({ environmentId, input: { threadId: activeThread.id } });
+      const removed = await runBranchCommand({
+        environmentId,
+        input: { cwd: repository.mainPath, action: "delete", branch: repository.branch },
+      });
+      if (removed._tag === "Failure") {
+        const error = squashAtomCommandFailure(removed);
+        return error instanceof Error ? error.message : gt`Could not delete the worktree.`;
+      }
+    }
+    const title = activeThread.title.replace(/\s*\(PR\s*#?\d+\)\s*$/i, "");
+    if (title !== activeThread.title) {
+      await updateThreadMetadata({
+        environmentId,
+        input: { threadId: activeThread.id, title },
+      });
+    }
+    settleAndAdvance(activeThreadRef);
+    return null;
   });
   const queuedRunsControlRef = useRef<QueuedRunsControlHandle>(null);
   const steerNextQueuedMessage = (repeat = false) =>
@@ -5015,22 +5054,11 @@ export default function ChatView(props: ChatViewProps) {
         <CloseThreadDialog
           running={isWorking}
           hasPullRequest={hasPrTitleSuffix(activeThread?.title)}
-          hasUncommittedChanges={gitStatusQuery.data?.hasWorkingTreeChanges === true}
-          unpushedCommits={gitStatusQuery.data?.aheadCount ?? 0}
-          neverPushed={gitStatusQuery.data?.hasUpstream === false}
-          onClose={closeThreadStable}
+          onClose={closeIntegratedStable}
+          onAskToVerify={closeThreadStable}
           onCreatePullRequest={createPullRequestStable}
           onCloseWithoutPullRequest={closeWithoutPullRequestStable}
-          checkout={
-            gitCwd
-              ? {
-                  environmentId,
-                  cwd: gitCwd,
-                  projectId: activeProject?.id ?? null,
-                  worktreePath: activeThread?.worktreePath ?? null,
-                }
-              : null
-          }
+          checkout={gitCwd ? { environmentId, cwd: gitCwd } : null}
           onSaveAndClose={saveAndCloseStable}
         />
       ) : null}
