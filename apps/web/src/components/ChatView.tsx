@@ -531,6 +531,10 @@ const CREATE_PULL_REQUEST_REQUEST =
   "$pr-tfs-development Sincroniza com o development, faz commit e push do que está acordado e abre o pull request para development.";
 const CLOSE_THREAD_REQUEST =
   "$pr-tfs-development Verifica se o PR deste thread foi concluído e integrado no development. Só se foi, limpa o branch e o worktree deste thread e marca-o como Done; se não, diz-me o estado.";
+const CREATE_HOSTED_PULL_REQUEST_REQUEST =
+  "Sincroniza este branch com o development (ou dev; se não existir nenhum, o main), faz commit e push do que está acordado e abre o pull request para esse branch com pull_request_create. Não faças merge. Depois acrescenta (PR <número>) ao título do thread.";
+const VERIFY_HOSTED_PULL_REQUEST_REQUEST =
+  "Verifica se o PR deste thread foi concluído e integrado. Só se foi, limpa o branch e o worktree deste thread e marca-o como Done; se não, diz-me o estado.";
 const EMPTY_TURN_ITEMS: ThreadStructure["turnItems"] = [];
 const EMPTY_RUNS: ThreadStructure["runs"] = [];
 const EMPTY_AUTO_UPDATE_ENVIRONMENTS: ReadonlyArray<EnvironmentPresentation> = [];
@@ -2419,8 +2423,10 @@ export default function ChatView(props: ChatViewProps) {
       },
     );
   });
-  const createPullRequestStable = useStableCallback(() => {
-    void sendAppMessage(CREATE_PULL_REQUEST_REQUEST).catch((error: unknown) => {
+  const createPullRequestStable = useStableCallback((usesTfs: boolean) => {
+    void sendAppMessage(
+      usesTfs ? CREATE_PULL_REQUEST_REQUEST : CREATE_HOSTED_PULL_REQUEST_REQUEST,
+    ).catch((error: unknown) => {
       if (activeThread) {
         setThreadError(
           activeThread.id,
@@ -2429,36 +2435,45 @@ export default function ChatView(props: ChatViewProps) {
       }
     });
   });
-  const closeThreadStable = useStableCallback(() => {
-    void sendAppMessage(CLOSE_THREAD_REQUEST).catch((error: unknown) => {
-      if (activeThread) {
-        setThreadError(
-          activeThread.id,
-          error instanceof Error ? error.message : gt`Could not close the thread.`,
-        );
-      }
-    });
+  const closeThreadStable = useStableCallback((usesTfs: boolean) => {
+    void sendAppMessage(usesTfs ? CLOSE_THREAD_REQUEST : VERIFY_HOSTED_PULL_REQUEST_REQUEST).catch(
+      (error: unknown) => {
+        if (activeThread) {
+          setThreadError(
+            activeThread.id,
+            error instanceof Error ? error.message : gt`Could not close the thread.`,
+          );
+        }
+      },
+    );
   });
   const closeIntegratedStable = useStableCallback(async (repository: RepositoryState) => {
     if (!activeThreadRef || !activeThread) return null;
     const worktreePath = activeThread.worktreePath;
+    // Another open thread on the same worktree, or on the same branch, still needs it.
     const shared = readThreadShells().some(
       (other) =>
         other.id !== activeThread.id &&
         other.environmentId === environmentId &&
-        other.worktreePath === worktreePath &&
-        other.settledAt === null,
+        other.settledAt === null &&
+        (repository.isWorktree
+          ? other.worktreePath === worktreePath
+          : other.projectId === activeThread.projectId && other.branch === repository.branch),
     );
-    if (repository.isWorktree && repository.isSeparateBranch && repository.branch && !shared) {
+    if (repository.isSeparateBranch && repository.branch && !shared) {
       // The session runs inside the worktree, which keeps the folder locked on Windows.
       await stopThreadSession({ environmentId, input: { threadId: activeThread.id } });
       const removed = await runBranchCommand({
         environmentId,
-        input: { cwd: repository.mainPath, action: "delete", branch: repository.branch },
+        input: {
+          cwd: repository.mainPath,
+          action: repository.isWorktree ? "delete" : "close",
+          branch: repository.branch,
+        },
       });
       if (removed._tag === "Failure") {
         const error = squashAtomCommandFailure(removed);
-        return error instanceof Error ? error.message : gt`Could not delete the worktree.`;
+        return error instanceof Error ? error.message : gt`Could not delete the branch.`;
       }
     }
     const title = activeThread.title.replace(/\s*\(PR\s*#?\d+\)\s*$/i, "");

@@ -6173,7 +6173,7 @@
   "94dd8557c6472b2a": "앱의 메시지를 보낼 수 없습니다.",
   "f337c6ac0158cac5": "Could not ask to publish.",
   "4fc732a949946b5e": "Could not ask for the pull request.",
-  "e10c28231ec66082": "Could not delete the worktree.",
+  "b7b50ba297473592": "Could not delete the branch.",
   "103cca99c4dd5aec": "Could not close the thread.",
   "a3bf0c85c10be78d": "사이드 채팅에서는 사이드 채팅을 시작할 수 없습니다.",
   "809d0e3585ae77f9": "서브에이전트 스레드에서는 사이드 채팅을 시작할 수 없습니다.",
@@ -10721,8 +10721,13 @@
   "1a201cf762e11188": ["Integrated into ", ["base"]],
   "54c1e018bd5bfe94": ["Not in ", ["base"], " yet. The thread stays open."],
   "8b31c693e703233d": "Everything is committed and pushed",
+  "5d9f6cd0d094e5e0": "The thread is marked Done.",
   "14977a4438c22bed": "Its worktree and local branch are deleted and the thread is marked Done.",
-  "9f329f59312d74ff": "The thread is marked Done. The branch is kept, because this is not a worktree of its own.",
+  "ae67a2ae45d717f0": [
+    "The folder switches to ",
+    ["base"],
+    ", the local branch is deleted and the thread is marked Done."
+  ],
   "412802f74cf95205": "Commit, push and delete branch",
   "d060e58d4df2e285": "Commit and push",
   "6af40c294f45bbbf": "Closing…",

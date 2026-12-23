@@ -32,8 +32,8 @@ interface CloseThreadDialogProps {
   readonly checkout: Checkout | null;
   /** Cleans up after an integrated pull request; resolves to what went wrong, if anything. */
   readonly onClose: (repository: RepositoryState) => Promise<string | null>;
-  readonly onAskToVerify: () => void;
-  readonly onCreatePullRequest: () => void;
+  readonly onAskToVerify: (usesTfs: boolean) => void;
+  readonly onCreatePullRequest: (usesTfs: boolean) => void;
   /** Marks the thread Done and keeps its branch and worktree. */
   readonly onCloseWithoutPullRequest: () => void;
   /** Asks the agent to commit and push everything, then close. */
@@ -119,16 +119,16 @@ function CloseThreadContent(
   };
 
   const base = repository?.base ?? "development";
-  const removes = repository !== null && repository.isWorktree && repository.isSeparateBranch;
+  const usesTfs = repository?.usesTfs ?? true;
 
   return (
     <>
       <AlertDialogHeader>
         <AlertDialogTitle>
-          {props.hasPullRequest ? gt`Close this thread?` : gt`No pull request yet`}
+          {props.hasPullRequest || integrated ? gt`Close this thread?` : gt`No pull request yet`}
         </AlertDialogTitle>
         <AlertDialogDescription>
-          {props.hasPullRequest
+          {props.hasPullRequest || integrated
             ? gt`The thread closes once its branch is part of ${{ base }}.`
             : gt`This thread has no pull request in its title. Create one now, or close without it: the thread is marked Done and its branch is kept.`}
         </AlertDialogDescription>
@@ -165,29 +165,29 @@ function CloseThreadContent(
                   ) : null}
                 </span>
               </span>
+            ) : integrated ? (
+              <span className="flex items-center gap-2 text-success-foreground">
+                <CircleCheckIcon className="size-4 shrink-0" />
+                {gt`Integrated into ${{ base }}`}
+              </span>
             ) : props.hasPullRequest ? (
-              integrated ? (
-                <span className="flex items-center gap-2 text-success-foreground">
-                  <CircleCheckIcon className="size-4 shrink-0" />
-                  {gt`Integrated into ${{ base }}`}
-                </span>
-              ) : (
-                <span className="flex items-center gap-2 text-warning-foreground">
-                  <TriangleAlertIcon className="size-4 shrink-0" />
-                  {gt`Not in ${{ base }} yet. The thread stays open.`}
-                </span>
-              )
+              <span className="flex items-center gap-2 text-warning-foreground">
+                <TriangleAlertIcon className="size-4 shrink-0" />
+                {gt`Not in ${{ base }} yet. The thread stays open.`}
+              </span>
             ) : (
               <span className="flex items-center gap-2 text-success-foreground">
                 <CircleCheckIcon className="size-4 shrink-0" />
                 {gt`Everything is committed and pushed`}
               </span>
             )}
-            {props.hasPullRequest && integrated ? (
+            {integrated ? (
               <span className="text-xs text-muted-foreground">
-                {removes
-                  ? gt`Its worktree and local branch are deleted and the thread is marked Done.`
-                  : gt`The thread is marked Done. The branch is kept, because this is not a worktree of its own.`}
+                {!repository.isSeparateBranch
+                  ? gt`The thread is marked Done.`
+                  : repository.isWorktree
+                    ? gt`Its worktree and local branch are deleted and the thread is marked Done.`
+                    : gt`The folder switches to ${{ base }}, the local branch is deleted and the thread is marked Done.`}
               </span>
             ) : null}
           </>
@@ -217,32 +217,30 @@ function CloseThreadContent(
               {gt`Commit and push`}
             </Button>
           </>
+        ) : integrated ? (
+          <Button
+            variant="destructive"
+            disabled={props.running || closing}
+            onClick={() => void closeIntegrated(repository)}
+          >
+            {closing ? gt`Closing…` : gt`Close thread`}
+          </Button>
         ) : props.hasPullRequest ? (
-          integrated ? (
+          <>
             <Button
-              variant="destructive"
-              disabled={props.running || closing}
-              onClick={() => void closeIntegrated(repository)}
+              variant="outline"
+              disabled={props.running}
+              onClick={() => {
+                props.close();
+                props.onAskToVerify(usesTfs);
+              }}
             >
-              {closing ? gt`Closing…` : gt`Close thread`}
+              {gt`Ask Claude to verify`}
             </Button>
-          ) : (
-            <>
-              <Button
-                variant="outline"
-                disabled={props.running}
-                onClick={() => {
-                  props.close();
-                  props.onAskToVerify();
-                }}
-              >
-                {gt`Ask Claude to verify`}
-              </Button>
-              <Button disabled={check.status === "checking"} onClick={props.checkAgain}>
-                {gt`Check again`}
-              </Button>
-            </>
-          )
+            <Button disabled={check.status === "checking"} onClick={props.checkAgain}>
+              {gt`Check again`}
+            </Button>
+          </>
         ) : (
           <>
             <Button
@@ -256,10 +254,10 @@ function CloseThreadContent(
               {gt`Close without pull request`}
             </Button>
             <Button
-              disabled={props.running}
+              disabled={props.running || check.status === "checking"}
               onClick={() => {
                 props.close();
-                props.onCreatePullRequest();
+                props.onCreatePullRequest(usesTfs);
               }}
             >
               {gt`Create pull request`}

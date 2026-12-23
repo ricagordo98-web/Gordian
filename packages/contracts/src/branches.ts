@@ -1,7 +1,7 @@
 import * as Schema from "effect/Schema";
 
 /** Branch names that are never deleted and that other branches are compared against. */
-export const PROTECTED_BRANCHES = ["development", "develop", "main", "master"] as const;
+export const PROTECTED_BRANCHES = ["development", "develop", "dev", "main", "master"] as const;
 
 export const BranchInfo = Schema.Struct({
   name: Schema.String,
@@ -58,6 +58,8 @@ export const RepositoryState = Schema.Struct({
   /** The repository's main folder, from which the thread's worktree can be removed. */
   mainPath: Schema.String,
   isWorktree: Schema.Boolean,
+  /** The remote is a TFS or Azure DevOps repository. */
+  usesTfs: Schema.Boolean,
 });
 export type RepositoryState = typeof RepositoryState.Type;
 
@@ -67,8 +69,9 @@ export type CheckoutState = typeof CheckoutState.Type;
 
 export const BranchActionInput = Schema.Struct({
   cwd: Schema.NonEmptyString,
-  action: Schema.Literals(["sync", "push", "delete"]),
-  /** The branch to push or delete; ignored when syncing. */
+  /** "close" also leaves the branch first, when it is the one checked out in this folder. */
+  action: Schema.Literals(["sync", "push", "delete", "close"]),
+  /** The branch to push, delete or close; ignored when syncing. */
   branch: Schema.optional(Schema.NonEmptyString),
 });
 
