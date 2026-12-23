@@ -27,11 +27,15 @@ export const BranchOverviewInput = Schema.Struct({
   cwd: Schema.NonEmptyString,
   /** Fetch from the remote before reading. */
   fetch: Schema.Boolean,
+  /** Leave out branches that exist only on the remote. */
+  localOnly: Schema.optional(Schema.Boolean),
 });
 
 export const BranchOverview = Schema.Struct({
   isRepo: Schema.Boolean,
   hasRemote: Schema.Boolean,
+  /** The repository's shared Git folder, the same for all of its worktrees. */
+  gitDir: Schema.optional(Schema.String),
   fetchError: Schema.NullOr(Schema.String),
   branches: Schema.Array(BranchInfo),
 });

@@ -11,7 +11,7 @@ import {
 
 import * as GitVcsDriver from "../vcs/GitVcsDriver.ts";
 
-const MAX_BRANCHES = 100;
+const MAX_REMOTE_ONLY_BRANCHES = 100;
 const CONCURRENCY = 6;
 const NETWORK_TIMEOUT_MS = 90_000;
 
@@ -124,7 +124,7 @@ interface Ref {
   lastCommitSubject: string;
 }
 
-const listRefs = (cwd: string) =>
+const listRefs = (cwd: string, localOnly: boolean) =>
   read(cwd, [
     "for-each-ref",
     "--sort=-committerdate",
@@ -154,7 +154,10 @@ const listRefs = (cwd: string) =>
         } else ref.remote = true;
         refs.set(name, ref);
       }
-      return [...refs.values()].slice(0, MAX_BRANCHES);
+      let remoteOnly = 0;
+      return [...refs.values()].filter(
+        (ref) => ref.local || (!localOnly && ++remoteOnly <= MAX_REMOTE_ONLY_BRANCHES),
+      );
     }),
   );
 
@@ -214,6 +217,7 @@ const describeBranch = Effect.fn("BranchManager.describeBranch")(function* (
 export const readBranchOverview = Effect.fn("BranchManager.overview")(function* (input: {
   readonly cwd: string;
   readonly fetch: boolean;
+  readonly localOnly?: boolean | undefined;
 }) {
   const { isRepo, hasRemote } = yield* repository(input.cwd);
   if (!isRepo) {
@@ -225,11 +229,22 @@ export const readBranchOverview = Effect.fn("BranchManager.overview")(function* 
     bases: yield* baseRefs(input.cwd),
     trees: yield* worktrees(input.cwd),
   };
-  const refs = yield* listRefs(input.cwd);
+  const refs = yield* listRefs(input.cwd, input.localOnly === true);
   const branches = yield* Effect.forEach(refs, (ref) => describeBranch(input.cwd, ref, context), {
     concurrency: CONCURRENCY,
   });
-  return { isRepo, hasRemote, fetchError, branches } satisfies BranchOverview;
+  const gitDir = yield* read(input.cwd, [
+    "rev-parse",
+    "--path-format=absolute",
+    "--git-common-dir",
+  ]);
+  return {
+    isRepo,
+    hasRemote,
+    ...(gitDir === null ? {} : { gitDir }),
+    fetchError,
+    branches,
+  } satisfies BranchOverview;
 });
 
 /** What closing a thread that works in this folder would leave behind. */
@@ -339,7 +354,7 @@ const leave = Effect.fn("BranchManager.leave")(function* (cwd: string, branch: s
 
 /** Deletes a local branch and its worktree, only when nothing would be lost. */
 const remove = Effect.fn("BranchManager.delete")(function* (cwd: string, branch: string) {
-  const overview = yield* readBranchOverview({ cwd, fetch: false });
+  const overview = yield* readBranchOverview({ cwd, fetch: false, localOnly: true });
   const info = overview.branches.find((candidate) => candidate.name === branch);
   const refuse = (message: string) => Effect.fail(new BranchManagerError({ message }));
   if (!info?.hasLocal) return yield* refuse("This branch no longer exists locally.");
