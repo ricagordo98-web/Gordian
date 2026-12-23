@@ -1,5 +1,8 @@
 import { squashAtomCommandFailure } from "@t3tools/client-runtime/state/runtime";
-import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
+import type {
+  EnvironmentProject,
+  EnvironmentThreadShell,
+} from "@t3tools/client-runtime/state/shell";
 import type { BranchInfo, BranchOverview } from "@t3tools/contracts";
 import { useGT } from "gt-react";
 import { GitBranchIcon, RefreshCwIcon } from "lucide-react";
@@ -14,12 +17,15 @@ import { ProjectPicker } from "../tasks/ProjectPicker";
 import { Button } from "../ui/button";
 import { Dialog, DialogHeader, DialogPanel, DialogPopup, DialogTitle } from "../ui/dialog";
 import { Input } from "../ui/input";
+import { Toggle, ToggleGroup } from "../ui/toggle-group";
 import { BranchCard } from "./BranchCard";
 import { isSafeToDelete, type LinkedThread, threadsByBranch } from "./branchThreads";
-import { useSyncBranches } from "./useSyncBranches";
+import { uniqueByFolder, useSyncBranches } from "./useSyncBranches";
 
+type View = "project" | "local";
 type Filter = "all" | "threads" | "attention" | "safe";
 
+const PARALLEL_READS = 3;
 const NO_THREADS: ReadonlyArray<LinkedThread> = [];
 
 const needsAttention = (branch: BranchInfo) =>
@@ -35,99 +41,227 @@ const withoutLocalBranch = (overview: BranchOverview, name: string): BranchOverv
   }),
 });
 
-function RepositoryBranches({
+const folderKeyOf = (project: EnvironmentProject) =>
+  `${project.environmentId}:${project.id}:${project.workspaceRoot}`;
+
+/** Every folder of a project that can be a repository of its own, each as a project to read. */
+const foldersOf = (project: EnvironmentProject): ReadonlyArray<EnvironmentProject> => [
   project,
-  projects,
-}: {
+  ...(project.trackedFolders ?? []).map((folder) => ({
+    ...project,
+    title: `${project.title} · ${folder.name}`,
+    workspaceRoot: folder.path,
+  })),
+];
+
+interface BranchEntry {
+  readonly key: string;
   readonly project: EnvironmentProject;
+  readonly branch: BranchInfo;
+  readonly threads: ReadonlyArray<LinkedThread>;
+  readonly hasRemote: boolean;
+}
+
+const sharesRepository = (a: BranchOverview, b: BranchOverview | undefined) =>
+  a === b || (a.gitDir !== undefined && a.gitDir === b?.gitDir);
+
+/** One entry per branch, also when several projects are folders of the same repository. */
+function branchEntries(
+  scope: ReadonlyArray<EnvironmentProject>,
+  projects: ReadonlyArray<EnvironmentProject>,
+  overviews: ReadonlyMap<string, BranchOverview>,
+  threads: ReadonlyArray<EnvironmentThreadShell>,
+  localOnly: boolean,
+): ReadonlyArray<BranchEntry> {
+  const entries = new Map<string, BranchEntry>();
+  for (const project of scope) {
+    const overview = overviews.get(folderKeyOf(project));
+    if (overview === undefined) continue;
+    const linked = threadsByBranch(project, projects, threads);
+    const repository = `${project.environmentId}:${overview.gitDir ?? project.workspaceRoot}`;
+    for (const branch of overview.branches) {
+      if (localOnly && !branch.hasLocal) continue;
+      const key = `${repository}:${branch.name}`;
+      const known = entries.get(key);
+      if (known === undefined) {
+        entries.set(key, {
+          key,
+          project,
+          branch,
+          threads: linked.get(branch.name) ?? NO_THREADS,
+          hasRemote: overview.hasRemote,
+        });
+      } else if (branch.isCurrent && !known.branch.isCurrent) {
+        // The branch a project's folder is on belongs to that project, and must not be deleted.
+        entries.set(key, { ...known, project, branch });
+      }
+    }
+  }
+  return [...entries.values()].toSorted((a, b) =>
+    localOnly
+      ? Date.parse(b.branch.lastCommitAt) - Date.parse(a.branch.lastCommitAt)
+      : Number(b.branch.isProtected) - Number(a.branch.isProtected),
+  );
+}
+
+/** The branches of the projects in `scope`; `localOnly` leaves out those only on the remote. */
+function BranchList({
+  scope,
+  projects,
+  localOnly,
+}: {
+  readonly scope: ReadonlyArray<EnvironmentProject>;
   readonly projects: ReadonlyArray<EnvironmentProject>;
+  readonly localOnly: boolean;
 }) {
   const gt = useGT();
   const read = useAtomCommand(projectEnvironment.branchOverview, { reportFailure: false });
   const act = useAtomCommand(projectEnvironment.branchAction, { reportFailure: false });
   const threads = useQuietThreadShells();
   const { sync, syncing } = useSyncBranches();
-  const [overview, setOverview] = useState<BranchOverview | null>(null);
-  const [error, setError] = useState<string | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [overviews, setOverviews] = useState<ReadonlyMap<string, BranchOverview>>(new Map());
+  const [readErrors, setReadErrors] = useState<ReadonlyMap<string, string>>(new Map());
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [pending, setPending] = useState(1);
   const [busy, setBusy] = useState(false);
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [confirmingCleanup, setConfirmingCleanup] = useState(false);
-  const latest = useRef(0);
+  const latest = useRef(new Map<string, number>());
+  const closed = useRef(false);
 
-  const load = async (fetch: boolean) => {
-    const request = ++latest.current;
-    setLoading(true);
+  const loadProject = async (project: EnvironmentProject, fetch: boolean) => {
+    const key = folderKeyOf(project);
+    const request = (latest.current.get(key) ?? 0) + 1;
+    latest.current.set(key, request);
     const result = await read({
       environmentId: project.environmentId,
-      input: { cwd: project.workspaceRoot, fetch },
+      input: { cwd: project.workspaceRoot, fetch, localOnly },
     });
-    if (request !== latest.current) return;
-    setLoading(false);
+    if (request !== latest.current.get(key)) return;
     if (result._tag === "Failure") {
       const failure = squashAtomCommandFailure(result);
-      setError(failure instanceof Error ? failure.message : gt`Could not read the branches.`);
+      const message = failure instanceof Error ? failure.message : gt`Could not read the branches.`;
+      setReadErrors((current) => new Map(current).set(key, message));
       return;
     }
-    setError(null);
-    setOverview(result.value);
+    setReadErrors((current) => {
+      const next = new Map(current);
+      next.delete(key);
+      return next;
+    });
+    setOverviews((current) => new Map(current).set(key, result.value));
   };
 
-  // Local state shows at once, then the remote is fetched behind it.
+  // Each machine reads a few repositories at a time, so one that is slow or offline holds up no other.
+  const load = async (targets: ReadonlyArray<EnvironmentProject>, fetch: boolean) => {
+    setPending((current) => current + 1);
+    const byEnvironment = new Map<string, EnvironmentProject[]>();
+    for (const project of targets) {
+      const queue = byEnvironment.get(project.environmentId);
+      if (queue) queue.push(project);
+      else byEnvironment.set(project.environmentId, [project]);
+    }
+    await Promise.all(
+      [...byEnvironment.values()].flatMap((queue) =>
+        Array.from({ length: PARALLEL_READS }, async () => {
+          while (!closed.current) {
+            const project = queue.shift();
+            if (project === undefined) return;
+            await loadProject(project, fetch);
+          }
+        }),
+      ),
+    );
+    setPending((current) => current - 1);
+  };
+
+  // Local state shows at once. One project is then fetched behind it; fetching all of them is left to the button.
   const readOnOpen = useEffectEvent(async () => {
-    await load(false);
-    await load(true);
+    await load(uniqueByFolder(scope), false);
+    if (!localOnly) await load(scope, true);
+    setPending((current) => current - 1);
   });
-  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- reads the repository on disk, through a timer, once per mounted view
+  // oxlint-disable-next-line t3code/no-unreasoned-state-sync -- reads the repositories on disk, through a timer, once per mounted view
   useEffect(() => {
+    closed.current = false;
     const timer = window.setTimeout(() => void readOnOpen(), 0);
     return () => {
+      closed.current = true;
       window.clearTimeout(timer);
     };
   }, []);
 
-  const run = async (branches: ReadonlyArray<string>, action: "push" | "delete") => {
+  const run = async (targets: ReadonlyArray<BranchEntry>, action: "push" | "delete") => {
     setBusy(true);
-    let failed: string | null = null;
-    for (const branch of branches) {
+    setActionError(null);
+    const failed: string[] = [];
+    for (const { project, branch } of targets) {
       const result = await act({
         environmentId: project.environmentId,
-        input: { cwd: project.workspaceRoot, action, branch },
+        input: { cwd: project.workspaceRoot, action, branch: branch.name },
       });
       if (result._tag === "Failure") {
         const failure = squashAtomCommandFailure(result);
-        failed = `${branch}: ${failure instanceof Error ? failure.message : ""}`;
+        failed.push(`${branch.name}: ${failure instanceof Error ? failure.message : ""}`);
       } else if (action === "delete") {
         // Removing a worktree can take seconds, so each branch leaves the list as it goes.
-        setOverview((current) => current && withoutLocalBranch(current, branch));
+        setOverviews((current) => {
+          const next = new Map(current);
+          for (const [key, overview] of current) {
+            if (sharesRepository(overview, current.get(folderKeyOf(project)))) {
+              next.set(key, withoutLocalBranch(overview, branch.name));
+            }
+          }
+          return next;
+        });
       }
     }
     setBusy(false);
-    await load(false);
-    if (failed !== null) setError(failed);
+    if (failed.length > 0) setActionError(failed.join("\n"));
+    const touched = targets.map(({ project }) => overviews.get(folderKeyOf(project)));
+    await load(
+      uniqueByFolder(scope).filter((project) => {
+        const overview = overviews.get(folderKeyOf(project));
+        return touched.some((other) => overview && sharesRepository(overview, other));
+      }),
+      false,
+    );
   };
 
-  const linked = threadsByBranch(project, projects, threads);
-  const threadsOf = (branch: BranchInfo) => linked.get(branch.name) ?? NO_THREADS;
-  const branches = overview?.branches ?? [];
-  const safe = branches.filter((branch) => isSafeToDelete(branch, threadsOf(branch)));
-  const matches: Record<Filter, (branch: BranchInfo) => boolean> = {
+  const entries = branchEntries(scope, projects, overviews, threads, localOnly);
+  const isSafe = (entry: BranchEntry) => isSafeToDelete(entry.branch, entry.threads);
+  const safe = entries.filter(isSafe);
+  const matches: Record<Filter, (entry: BranchEntry) => boolean> = {
     all: () => true,
-    threads: (branch) => threadsOf(branch).length > 0,
-    attention: needsAttention,
-    safe: (branch) => isSafeToDelete(branch, threadsOf(branch)),
+    threads: (entry) => entry.threads.length > 0,
+    attention: (entry) => needsAttention(entry.branch),
+    safe: isSafe,
   };
   const needle = query.trim().toLowerCase();
-  const visible = branches
+  const visible = entries
     .filter(matches[filter])
     .filter(
-      (branch) =>
+      (entry) =>
         needle === "" ||
-        branch.name.toLowerCase().includes(needle) ||
-        threadsOf(branch).some((entry) => entry.thread.title.toLowerCase().includes(needle)),
-    )
-    .toSorted((a, b) => Number(b.isProtected) - Number(a.isProtected));
+        entry.branch.name.toLowerCase().includes(needle) ||
+        (localOnly && entry.project.title.toLowerCase().includes(needle)) ||
+        entry.threads.some((linked) => linked.thread.title.toLowerCase().includes(needle)),
+    );
+  const loading = pending > 0;
+  const loaded = [...overviews.values()];
+  const hasRemote = loaded.some((overview) => overview.hasRemote);
+  const searchLabel = localOnly
+    ? gt`Search branches, threads or projects`
+    : gt`Search branches or threads`;
+  const errors = [
+    ...scope.flatMap((project) => {
+      const message = readErrors.get(folderKeyOf(project));
+      if (message === undefined) return [];
+      return [localOnly ? `${project.title}: ${message}` : message];
+    }),
+    ...(actionError === null ? [] : [actionError]),
+  ];
   const tiles: ReadonlyArray<{ value: Filter; label: string }> = [
     { value: "all", label: gt`All branches` },
     { value: "threads", label: gt`With threads` },
@@ -150,7 +284,7 @@ function RepositoryBranches({
             )}
           >
             <span className="text-2xl font-semibold tabular-nums">
-              {branches.filter(matches[tile.value]).length}
+              {entries.filter(matches[tile.value]).length}
             </span>
             <span className="text-xs text-muted-foreground">{tile.label}</span>
           </button>
@@ -162,47 +296,61 @@ function RepositoryBranches({
           <Input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder={gt`Search branches or threads`}
-            aria-label={gt`Search branches or threads`}
+            placeholder={searchLabel}
+            aria-label={searchLabel}
           />
         </div>
-        <Button size="sm" variant="outline" disabled={loading} onClick={() => void load(true)}>
+        <Button
+          size="sm"
+          variant="outline"
+          disabled={loading}
+          onClick={() => void load(uniqueByFolder(scope), true)}
+        >
           <RefreshCwIcon aria-hidden className={cn("size-3.5", loading && "animate-spin")} />
           {gt`Fetch`}
         </Button>
         <Button
           size="sm"
-          disabled={syncing || overview?.hasRemote !== true}
-          onClick={() => void sync([project]).then(() => load(false))}
+          disabled={syncing || !hasRemote}
+          onClick={() => void sync(scope).then(() => load(uniqueByFolder(scope), false))}
         >
-          {syncing ? gt`Syncing…` : gt`Sync development and main`}
+          {syncing
+            ? gt`Syncing…`
+            : localOnly
+              ? gt`Sync all repositories`
+              : gt`Sync development and main`}
         </Button>
       </div>
 
-      {error ? <p className="text-xs text-destructive-foreground">{error}</p> : null}
-      {overview?.fetchError ? (
+      {errors.length > 0 ? (
+        <p className="text-xs whitespace-pre-line text-destructive-foreground">
+          {errors.join("\n")}
+        </p>
+      ) : null}
+      {loaded.some((overview) => overview.fetchError !== null) ? (
         <p className="text-xs text-warning-foreground">
           {gt`The remote could not be reached, so this shows what was last fetched.`}
         </p>
       ) : null}
 
       <ul className="flex flex-col gap-2">
-        {visible.map((branch) => (
+        {visible.map((entry) => (
           <BranchCard
-            key={branch.name}
-            branch={branch}
-            threads={threadsOf(branch)}
-            hasRemote={overview?.hasRemote === true}
+            key={entry.key}
+            branch={entry.branch}
+            project={localOnly ? entry.project : null}
+            threads={entry.threads}
+            hasRemote={entry.hasRemote}
             busy={busy}
-            onPush={() => void run([branch.name], "push")}
-            onDelete={() => void run([branch.name], "delete")}
+            onPush={() => void run([entry], "push")}
+            onDelete={() => void run([entry], "delete")}
           />
         ))}
         {visible.length === 0 ? (
           <li className="list-none py-10 text-center text-sm text-muted-foreground">
-            {overview === null
+            {loading && entries.length === 0
               ? gt`Reading branches…`
-              : overview.isRepo
+              : localOnly || loaded.some((overview) => overview.isRepo)
                 ? gt`No branches match.`
                 : gt`This project is not a Git repository.`}
           </li>
@@ -225,10 +373,7 @@ function RepositoryBranches({
                 disabled={busy}
                 onClick={() => {
                   setConfirmingCleanup(false);
-                  void run(
-                    safe.map((branch) => branch.name),
-                    "delete",
-                  );
+                  void run(safe, "delete");
                 }}
               >
                 {gt`Delete ${{ count: String(safe.length) }} local branches`}
@@ -256,6 +401,7 @@ function BranchManagerBody() {
     (project) => project.isScratch !== true && project.archivedAt == null,
   );
   const [selected, setSelected] = useState<EnvironmentProject | null>(null);
+  const [view, setView] = useState<View>("project");
   const initialKey = useBranchManagerStore((state) => state.projectKey);
   const project =
     selected ??
@@ -269,21 +415,35 @@ function BranchManagerBody() {
           <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
             <GitBranchIcon aria-hidden className="size-5" />
           </span>
-          <div className="min-w-0 flex-1">
+          <div className="min-w-48 flex-1">
             <DialogTitle>{gt`Branches`}</DialogTitle>
             <p className="text-xs text-muted-foreground">
               {gt`What each branch holds, where it already is and which threads use it.`}
             </p>
           </div>
-          <ProjectPicker projects={projects} selected={project} onSelect={setSelected} />
+          {view === "project" ? (
+            <ProjectPicker projects={projects} selected={project} onSelect={setSelected} />
+          ) : null}
+          <ToggleGroup
+            aria-label={gt`Branches to show`}
+            value={[view]}
+            onValueChange={(next) => {
+              const value = next[0];
+              if (value === "project" || value === "local") setView(value);
+            }}
+          >
+            <Toggle value="project">{gt`By project`}</Toggle>
+            <Toggle value="local">{gt`All local`}</Toggle>
+          </ToggleGroup>
         </div>
       </DialogHeader>
       <DialogPanel>
         {project ? (
-          <RepositoryBranches
-            key={`${project.environmentId}:${project.id}`}
-            project={project}
+          <BranchList
+            key={view === "local" ? view : folderKeyOf(project)}
+            scope={view === "local" ? projects.flatMap(foldersOf) : [project]}
             projects={projects}
+            localOnly={view === "local"}
           />
         ) : (
           <p className="py-10 text-center text-sm text-muted-foreground">{gt`No projects yet.`}</p>
