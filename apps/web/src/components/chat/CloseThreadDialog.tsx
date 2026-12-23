@@ -50,7 +50,7 @@ export function CloseThreadDialog(props: CloseThreadDialogProps) {
   const [attempt, setAttempt] = useState(0);
   return (
     <AlertDialog open={open} onOpenChange={setOpen}>
-      <AlertDialogPopup>
+      <AlertDialogPopup className="sm:max-w-2xl">
         {open ? (
           <CloseThreadContent
             {...props}
@@ -250,6 +250,7 @@ function CloseThreadContent(
         {canDiscard ? (
           <Button
             variant="destructive-outline"
+            className="sm:mr-auto"
             disabled={props.running}
             onClick={() => setDiscarding(true)}
           >

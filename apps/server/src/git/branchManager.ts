@@ -261,7 +261,7 @@ export const readCheckoutState = Effect.fn("BranchManager.checkoutState")(functi
       isSeparateBranch: branch !== null && !isProtected(branch),
       uncommitted,
       unpushed,
-      base: base?.replace(/^refs\/(heads|remotes)\//, "") ?? null,
+      base: base?.replace(/^refs\/(heads|remotes\/origin)\//, "") ?? null,
       integrated,
       mainPath,
       isWorktree: mainPath.toLowerCase() !== root.toLowerCase(),
