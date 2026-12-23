@@ -54,7 +54,6 @@ import {
   CircleDotDashedIcon,
   ClockIcon,
   FolderGit2Icon,
-  GripVerticalIcon,
   GitBranchIcon,
   PinIcon,
   PinOffIcon,
@@ -99,12 +98,7 @@ import type { EnvironmentProject } from "@t3tools/client-runtime/state/shell";
 import { cn } from "~/lib/utils";
 import { useClientSettings } from "~/hooks/useSettings";
 import { resolveThreadWorkState } from "./threadWorkState";
-import {
-  endManualDrag,
-  manualDragOver,
-  manualDraggedKey,
-  startManualDrag,
-} from "./threadManualOrder";
+import { MANUAL_DROP_CLASS_NAME } from "./threadManualOrder";
 import { SidebarThreadSummaryCard } from "./SidebarThreadSummaryCard";
 import { useThreadWorkStateDecor } from "./threadWorkStateDecor";
 import { textDirection } from "~/textDirection";
@@ -932,19 +926,8 @@ type SidebarThreadRowProps = {
   isRouteThread: boolean;
   /** Shows the project's icon and name before the title, for rows of the flat list. */
   projectColumn?: boolean | undefined;
-  /** The hand-ordered list this row belongs to; the row then shows a handle to reorder it. */
+  /** The hand-ordered list this row belongs to; dragging the row reorders it there. */
   manualOrderScope?: string | undefined;
-  /** That list's thread keys in display order, one per line. */
-  manualOrderKeys?: string | undefined;
-  onManualReorder?:
-    | ((
-        scope: string,
-        visibleKeys: readonly string[],
-        movedKey: string,
-        targetKey: string,
-        placeAfter: boolean,
-      ) => void)
-    | undefined;
   // Read at click time; a prop would re-render every row on entering or leaving a thread route.
   readOpensPullRequestsInRightPanel: () => boolean;
   jumpLabel: string | null;
@@ -1339,9 +1322,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
   const settleHint =
     useClientSettings((settings) => settings.sidebarPrWaitedThreads.includes(threadKey)) &&
     resolveThreadWorkState(thread) === "standby";
-  const [manualDropEdge, setManualDropEdge] = useState<"before" | "after" | null>(null);
   const manualScope = props.manualOrderScope;
-  const [manualDragging, setManualDragging] = useState(false);
   const workState = resolveThreadWorkState(thread);
   const workStateDecor = useThreadWorkStateDecor(thread, {
     tintBackground: !props.isActive && !isSelected && props.sweepAction === null,
@@ -1368,11 +1349,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       (status === "preparing" || status === "working") &&
       "opacity-70 transition-opacity hover:opacity-100 focus-within:opacity-100 motion-reduce:transition-none",
     workStateDecor.surfaceClassName,
-    manualDragging && "opacity-40",
-    manualDropEdge === "before" &&
-      "before:absolute before:inset-x-0 before:top-0 before:z-10 before:h-0.5 before:bg-primary",
-    manualDropEdge === "after" &&
-      "after:absolute after:inset-x-0 after:bottom-0 after:z-10 after:h-0.5 after:bg-primary",
     isFileDragOver && "ring-1 ring-inset ring-primary/70",
     isFileDragOver && !props.isActive && !isSelected && "bg-sidebar-row-hover",
     props.sortable?.isDragging &&
@@ -1395,6 +1371,9 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               : undefined,
         },
         ...sortable.listeners,
+        ...(manualScope === undefined
+          ? {}
+          : { "data-manual-scope": manualScope, "data-manual-key": threadKey }),
       }
     : { style: undefined };
   const destinationVerb = sortable?.isDragging
@@ -1960,6 +1939,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
         {...(fileDropHandlers ?? {})}
         className={cn(
           "list-none",
+          manualScope !== undefined && MANUAL_DROP_CLASS_NAME,
           !outline && skipOffscreenClassName,
           sortable?.isDragging && "relative z-20",
           props.followsGroupDrag && "z-20 bg-sidebar",
@@ -2029,33 +2009,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
               onPointerLeave={intentPrefetch.onPointerLeave}
               onPointerDown={intentPrefetch.onPointerDown}
               onDoubleClick={handleDoubleClick}
-              onDragOver={(event) => {
-                if (manualScope === undefined || !manualDragOver(manualScope, threadKey)) return;
-                event.preventDefault();
-                const rect = event.currentTarget.getBoundingClientRect();
-                setManualDropEdge(event.clientY > rect.top + rect.height / 2 ? "after" : "before");
-              }}
-              onDragLeave={() => setManualDropEdge(null)}
-              onDrop={(event) => {
-                const movedKey = manualDraggedKey();
-                if (
-                  manualScope === undefined ||
-                  movedKey === null ||
-                  !manualDragOver(manualScope, threadKey)
-                )
-                  return;
-                event.preventDefault();
-                event.stopPropagation();
-                props.onManualReorder?.(
-                  manualScope,
-                  (props.manualOrderKeys ?? "").split("\n"),
-                  movedKey,
-                  threadKey,
-                  manualDropEdge === "after",
-                );
-                setManualDropEdge(null);
-                endManualDrag();
-              }}
               onKeyDown={handleKeyDown}
               onContextMenu={handleContextMenu}
             />
@@ -2126,41 +2079,6 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
             ) : null}
             {workStateDecor.staleBadge}
             {workStateDecor.summaryIcon}
-            {manualScope === undefined ? null : (
-              <span
-                draggable
-                role="presentation"
-                data-testid="sidebar-thread-order-handle"
-                className="flex shrink-0 cursor-grab items-center text-sidebar-muted-foreground opacity-0 group-hover/sidebar-row:opacity-70 group-focus-within/sidebar-row:opacity-70 hover:opacity-100 active:cursor-grabbing"
-                onPointerDown={(event) => event.stopPropagation()}
-                onClick={(event) => event.stopPropagation()}
-                onDragStart={(event) => {
-                  event.stopPropagation();
-                  event.dataTransfer.effectAllowed = "move";
-                  event.dataTransfer.setData("text/plain", "");
-                  startManualDrag(manualScope, threadKey);
-                  // The handle alone is too small to follow, so the whole row travels with the pointer.
-                  const row =
-                    event.currentTarget.closest("li") ?? event.currentTarget.parentElement;
-                  if (row) {
-                    const rect = row.getBoundingClientRect();
-                    event.dataTransfer.setDragImage(
-                      row,
-                      event.clientX - rect.left,
-                      event.clientY - rect.top,
-                    );
-                  }
-                  // Faded a frame later, after the browser has taken its picture of the row.
-                  requestAnimationFrame(() => setManualDragging(true));
-                }}
-                onDragEnd={() => {
-                  setManualDragging(false);
-                  endManualDrag();
-                }}
-              >
-                <GripVerticalIcon aria-hidden className="size-3" />
-              </span>
-            )}
             {outline ? (
               // The title keeps most of the line: a long machine name truncates first.
               <span className="flex max-w-[40%] min-w-0 items-center gap-1.5">
@@ -2361,6 +2279,7 @@ export const SidebarThreadRow = memo(function SidebarThreadRow(props: SidebarThr
       // that have not rendered yet, so a hint off by a pixel lands it a pixel short per row above.
       className={cn(
         "list-none py-0.5 [content-visibility:auto]",
+        manualScope !== undefined && MANUAL_DROP_CLASS_NAME,
         sortable?.isDragging && "relative z-20",
         props.dragInGroup && "ps-5",
       )}

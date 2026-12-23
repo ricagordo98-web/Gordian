@@ -4679,7 +4679,9 @@ const layerWsRpc = (
               Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
             ),
           [WS_METHODS.branchesCheckoutState]: (input) =>
-            readCheckoutState(input).pipe(Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs)),
+            readCheckoutState(input.cwd).pipe(
+              Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
+            ),
           [WS_METHODS.branchesAction]: (input) =>
             runBranchAction(input).pipe(
               Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),

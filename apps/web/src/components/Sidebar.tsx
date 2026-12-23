@@ -309,7 +309,14 @@ import {
   sortByUrgency,
   type ThreadWorkState,
 } from "./sidebar/threadWorkState";
-import { moveInOrder, sortByManualOrder } from "./sidebar/threadManualOrder";
+import {
+  clearManualDrag,
+  manualScopeKeys,
+  moveInOrder,
+  resolveManualDrop,
+  showManualDrag,
+  sortByManualOrder,
+} from "./sidebar/threadManualOrder";
 import { useNeedsYouSound } from "./sidebar/useNeedsYouSound";
 import { usePrWaitMemory } from "./sidebar/usePrWaitMemory";
 import {
@@ -2106,6 +2113,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     dragScrollRef.current = null;
     endThreadContextDrag();
     showFolderMoveTarget(null);
+    clearManualDrag();
     if (started) {
       listMotionRef.current?.release(scroll && !scroll.outside ? scroll.labelHeight : 0);
       setDragState(null);
@@ -2187,6 +2195,9 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     scroll.outside = true;
     if (scroll.viewport.scrollTop !== scroll.top) scroll.viewport.scrollTop = scroll.top;
   };
+  // A lone thread dragged over its own hand-ordered list moves within it.
+  const manualDragKey = () =>
+    contextDragThreads().length === 1 ? contextDragKeyRef.current : null;
   const moveThreadContextDrag = (point: { x: number; y: number }) => {
     // Search results cannot reorder, so their context preview starts inside the list.
     const contextDrag = searchResultsListRef.current !== null || pointerOutsideThreadList(point);
@@ -2202,6 +2213,12 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
     else updateDragState();
     const folderMove = contextDrag ? null : resolveFolderMove(point);
     showFolderMoveTarget(folderMove?.row ?? null);
+    const movedKey = contextDrag || folderMove ? null : manualDragKey();
+    if (movedKey === null) clearManualDrag();
+    else if (showManualDrag(movedKey, point, resolveManualDrop(movedKey, point))) {
+      endThreadContextDrag();
+      return true;
+    }
     if (!contextDrag) {
       if (scroll?.outside) {
         scroll.outside = false;
@@ -2239,7 +2256,19 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
       );
       return true;
     }
-    if (!pointerOutsideThreadList(point)) return false;
+    if (!pointerOutsideThreadList(point)) {
+      const movedKey = manualDragKey();
+      const drop = movedKey === null ? null : resolveManualDrop(movedKey, point);
+      if (drop === null) return false;
+      reorderManualThreads(
+        drop.scope,
+        manualScopeKeys(drop.scope),
+        drop.movedKey,
+        drop.targetKey,
+        drop.placeAfter,
+      );
+      return true;
+    }
     restoreDragScroll();
     dropThreadContext(point, contextDragThreads());
     return true;
@@ -4194,8 +4223,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                       section: SidebarSection,
                       // The tree row of the project folder this row sits in.
                       folderRow?: string,
-                      // The hand-ordered list the row belongs to, and its keys in display order.
-                      manual?: { readonly scope: string; readonly keys: readonly string[] },
+                      // The hand-ordered list the row belongs to.
+                      manualScope?: string,
                       // A row of the flat Gordian list: compact, with its project on the same line.
                       flat?: boolean,
                     ) => {
@@ -4219,9 +4248,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                           key={threadKey}
                           sortableId={threadKey}
                           projectColumn={flat === true}
-                          manualOrderScope={manual?.scope}
-                          manualOrderKeys={manual?.keys.join("\n")}
-                          onManualReorder={reorderManualThreads}
+                          manualOrderScope={manualScope}
                           contextDrag={isContextDrag}
                           sortableDisabled={
                             renamingThreadKey === threadKey ||
@@ -4439,7 +4466,7 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               item.section,
                               undefined,
                               projectFolders !== null && item.section === "pinned"
-                                ? { scope: "pinned", keys: pinnedKeys }
+                                ? "pinned"
                                 : undefined,
                               flatWorkStateGroups !== null && item.section === "pinned",
                             ),
@@ -4472,12 +4499,16 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               count={workState.threads.length}
                             />,
                           );
-                          const manual = {
-                            scope: `${FLAT_LIST_SCOPE}:${workState.state}`,
-                            keys: workState.threads.map(threadShellKey),
-                          };
                           for (const thread of workState.threads) {
-                            items.push(renderThreadRow(thread, "active", undefined, manual, true));
+                            items.push(
+                              renderThreadRow(
+                                thread,
+                                "active",
+                                undefined,
+                                `${FLAT_LIST_SCOPE}:${workState.state}`,
+                                true,
+                              ),
+                            );
                           }
                         }
                         continue;
@@ -4536,12 +4567,8 @@ export default function Sidebar({ routeReveal }: { routeReveal: SidebarRouteReve
                               manualThreadOrder[manualScope],
                               threadShellKey,
                             );
-                            const manual = {
-                              scope: manualScope,
-                              keys: ordered.map(threadShellKey),
-                            };
                             for (const thread of ordered) {
-                              items.push(renderThreadRow(thread, "active", folderRow, manual));
+                              items.push(renderThreadRow(thread, "active", folderRow, manualScope));
                             }
                           }
                           if (showMore || folder.canShowLess) {

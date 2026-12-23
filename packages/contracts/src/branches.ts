@@ -1,7 +1,7 @@
 import * as Schema from "effect/Schema";
 
 /** Branch names that are never deleted and that other branches are compared against. */
-export const PROTECTED_BRANCHES = ["development", "develop", "main", "master"] as const;
+export const PROTECTED_BRANCHES = ["development", "develop", "dev", "main", "master"] as const;
 
 export const BranchInfo = Schema.Struct({
   name: Schema.String,
@@ -37,23 +37,42 @@ export const BranchOverview = Schema.Struct({
 });
 export type BranchOverview = typeof BranchOverview.Type;
 
-export const CheckoutStateInput = Schema.Struct({ cwd: Schema.NonEmptyString });
+export const CheckoutStateInput = Schema.Struct({
+  /** The thread's own checkout; no other repository is looked at. */
+  cwd: Schema.NonEmptyString,
+});
 
-export const CheckoutState = Schema.Struct({
-  isRepo: Schema.Boolean,
-  hasRemote: Schema.Boolean,
+export type CheckoutStateInput = typeof CheckoutStateInput.Type;
+
+export const RepositoryState = Schema.Struct({
+  name: Schema.String,
   branch: Schema.NullOr(Schema.String),
   /** The checkout is on a branch of its own, which could be deleted. */
   isSeparateBranch: Schema.Boolean,
   uncommitted: Schema.Number,
   unpushed: Schema.Number,
+  /** The development (or main) branch looked into; null when there is none. */
+  base: Schema.NullOr(Schema.String),
+  /** Everything committed here is already part of the base branch. */
+  integrated: Schema.Boolean,
+  /** The repository's main folder, from which the thread's worktree can be removed. */
+  mainPath: Schema.String,
+  isWorktree: Schema.Boolean,
+  /** The remote is a TFS or Azure DevOps repository. */
+  usesTfs: Schema.Boolean,
 });
+export type RepositoryState = typeof RepositoryState.Type;
+
+/** Null when the thread's folder is not a repository. */
+export const CheckoutState = Schema.Struct({ repository: Schema.NullOr(RepositoryState) });
 export type CheckoutState = typeof CheckoutState.Type;
 
 export const BranchActionInput = Schema.Struct({
   cwd: Schema.NonEmptyString,
-  action: Schema.Literals(["sync", "push", "delete"]),
-  /** The branch to push or delete; ignored when syncing. */
+  /** "close" also leaves the branch first, when it is the one checked out in this folder.
+   * "discard" removes a worktree and its branch, losing whatever was not pushed. */
+  action: Schema.Literals(["sync", "push", "delete", "close", "discard"]),
+  /** The branch to push, delete, close or discard; ignored when syncing. */
   branch: Schema.optional(Schema.NonEmptyString),
 });
 

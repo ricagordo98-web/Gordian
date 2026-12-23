@@ -1,4 +1,5 @@
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import {
   type BranchActionResult,
   type BranchInfo,
@@ -69,7 +70,7 @@ const findRef = Effect.fn("BranchManager.findRef")(function* (
 /** The refs branches are compared against, preferring the remote's copy. */
 const baseRefs = Effect.fn("BranchManager.baseRefs")(function* (cwd: string) {
   return {
-    development: yield* findRef(cwd, ["development", "develop"]),
+    development: yield* findRef(cwd, ["development", "develop", "dev"]),
     main: yield* findRef(cwd, ["main", "master"]),
   };
 });
@@ -166,6 +167,7 @@ const describeBranch = Effect.fn("BranchManager.describeBranch")(function* (
     readonly trees: ReadonlyMap<string, string>;
   },
 ) {
+  const fileSystem = yield* FileSystem.FileSystem;
   const fullRef = ref.local ? `refs/heads/${ref.name}` : `refs/remotes/origin/${ref.name}`;
   const contained = (base: string | null) =>
     base === null ? Effect.succeed(null) : isContained(cwd, fullRef, base);
@@ -180,7 +182,18 @@ const describeBranch = Effect.fn("BranchManager.describeBranch")(function* (
       ? yield* count(cwd, ["rev-list", "--count", `${fullRef}..refs/remotes/origin/${ref.name}`])
       : 0;
   const worktreePath = context.trees.get(ref.name) ?? null;
-  const uncommitted = worktreePath === null ? 0 : yield* uncommittedCount(worktreePath);
+  const uncommitted =
+    worktreePath === null
+      ? 0
+      : yield* uncommittedCount(worktreePath).pipe(
+          // Git still lists a worktree whose folder is being deleted, or already is.
+          Effect.catch((error) =>
+            fileSystem.exists(worktreePath).pipe(
+              Effect.orElseSucceed(() => true),
+              Effect.flatMap((exists) => (exists ? Effect.fail(error) : Effect.succeed(0))),
+            ),
+          ),
+        );
   return {
     name: ref.name,
     isCurrent: ref.name === context.current,
@@ -219,44 +232,41 @@ export const readBranchOverview = Effect.fn("BranchManager.overview")(function* 
   return { isRepo, hasRemote, fetchError, branches } satisfies BranchOverview;
 });
 
-/** What would be lost by closing a thread that works in `cwd`. */
-export const readCheckoutState = Effect.fn("BranchManager.checkoutState")(function* (input: {
-  readonly cwd: string;
-}) {
-  const { isRepo, hasRemote } = yield* repository(input.cwd);
-  if (!isRepo) {
-    return {
-      isRepo,
-      hasRemote,
-      branch: null,
-      isSeparateBranch: false,
-      uncommitted: 0,
-      unpushed: 0,
-    } satisfies CheckoutState;
-  }
-  const branch = (yield* read(input.cwd, ["branch", "--show-current"])) || null;
-  const uncommitted = yield* uncommittedCount(input.cwd);
-  let unpushed = 0;
-  if (hasRemote) {
-    yield* fetchRemote(input.cwd);
-    unpushed = yield* count(input.cwd, ["rev-list", "--count", "HEAD", "--not", "--remotes"]);
-    if (unpushed > 0) {
-      const bases = yield* baseRefs(input.cwd);
-      for (const base of [bases.development, bases.main]) {
-        if (base?.startsWith("refs/remotes/") && (yield* isContained(input.cwd, "HEAD", base))) {
-          unpushed = 0;
-          break;
-        }
-      }
-    }
-  }
+/** What closing a thread that works in this folder would leave behind. */
+export const readCheckoutState = Effect.fn("BranchManager.checkoutState")(function* (cwd: string) {
+  const { isRepo, hasRemote } = yield* repository(cwd);
+  if (!isRepo) return { repository: null } satisfies CheckoutState;
+  if (hasRemote) yield* fetchRemote(cwd);
+  const remoteUrl = hasRemote ? yield* read(cwd, ["remote", "get-url", "origin"]) : null;
+  const root = (yield* read(cwd, ["rev-parse", "--show-toplevel"])) ?? cwd;
+  const listed = yield* read(cwd, ["worktree", "list", "--porcelain"]);
+  const mainPath =
+    lines(listed ?? "")[0]
+      ?.replace(/^worktree /, "")
+      .trim() ?? root;
+  const branch = (yield* read(cwd, ["branch", "--show-current"])) || null;
+  const uncommitted = yield* uncommittedCount(cwd);
+  const bases = yield* baseRefs(cwd);
+  const base = bases.development ?? bases.main;
+  const integrated = base !== null && (yield* isContained(cwd, "HEAD", base));
+  // A merged branch is often deleted on the remote, which leaves its commits looking unpushed.
+  const unpushed =
+    hasRemote && !integrated
+      ? yield* count(cwd, ["rev-list", "--count", "HEAD", "--not", "--remotes"])
+      : 0;
   return {
-    isRepo,
-    hasRemote,
-    branch,
-    isSeparateBranch: branch !== null && !isProtected(branch),
-    uncommitted,
-    unpushed,
+    repository: {
+      name: root.split("/").at(-1) ?? root,
+      branch,
+      isSeparateBranch: branch !== null && !isProtected(branch),
+      uncommitted,
+      unpushed,
+      base: base?.replace(/^refs\/(heads|remotes)\//, "") ?? null,
+      integrated,
+      mainPath,
+      isWorktree: mainPath.toLowerCase() !== root.toLowerCase(),
+      usesTfs: remoteUrl?.includes("/_git/") ?? false,
+    },
   } satisfies CheckoutState;
 });
 
@@ -310,6 +320,23 @@ const push = Effect.fn("BranchManager.push")(function* (cwd: string, branch: str
   return [result(branch, "pushed")];
 });
 
+/** Switches the folder to the development (or main) branch so a finished branch can be deleted. */
+const leave = Effect.fn("BranchManager.leave")(function* (cwd: string, branch: string) {
+  if ((yield* read(cwd, ["branch", "--show-current"])) !== branch) return;
+  const bases = yield* baseRefs(cwd);
+  const base = bases.development ?? bases.main;
+  const refuse = (message: string) => Effect.fail(new BranchManagerError({ message }));
+  if (base === null || !(yield* isContained(cwd, "HEAD", base))) {
+    return yield* refuse("This branch is not integrated yet.");
+  }
+  if ((yield* uncommittedCount(cwd)) > 0) return yield* refuse("There are uncommitted changes.");
+  const switched = yield* run(cwd, [
+    "switch",
+    base.replace(/^refs\/(heads|remotes\/origin)\//, ""),
+  ]);
+  if (switched.exitCode !== 0) return yield* refuse(switched.stderr.trim().slice(0, 300));
+});
+
 /** Deletes a local branch and its worktree, only when nothing would be lost. */
 const remove = Effect.fn("BranchManager.delete")(function* (cwd: string, branch: string) {
   const overview = yield* readBranchOverview({ cwd, fetch: false });
@@ -333,9 +360,24 @@ const remove = Effect.fn("BranchManager.delete")(function* (cwd: string, branch:
   return [result(branch, "deleted")];
 });
 
+/** Removes a worktree and its branch without saving; never the main folder or a main branch. */
+const discard = Effect.fn("BranchManager.discard")(function* (cwd: string, branch: string) {
+  const refuse = (message: string) => Effect.fail(new BranchManagerError({ message }));
+  const path = (yield* worktrees(cwd)).get(branch);
+  const current = yield* read(cwd, ["branch", "--show-current"]);
+  if (isProtected(branch) || current === branch || path === undefined) {
+    return yield* refuse("Only a branch in its own worktree can be discarded.");
+  }
+  const removed = yield* run(cwd, ["worktree", "remove", "--force", path]);
+  if (removed.exitCode !== 0) return yield* refuse(removed.stderr.trim().slice(0, 300));
+  const deleted = yield* run(cwd, ["branch", "-D", branch]);
+  if (deleted.exitCode !== 0) return yield* refuse(deleted.stderr.trim().slice(0, 300));
+  return [result(branch, "deleted")];
+});
+
 export const runBranchAction = Effect.fn("BranchManager.action")(function* (input: {
   readonly cwd: string;
-  readonly action: "sync" | "push" | "delete";
+  readonly action: "sync" | "push" | "delete" | "close" | "discard";
   readonly branch?: string | undefined;
 }) {
   const { hasRemote } = yield* repository(input.cwd);
@@ -347,6 +389,10 @@ export const runBranchAction = Effect.fn("BranchManager.action")(function* (inpu
   if (branch === undefined || branch.startsWith("-")) {
     return yield* new BranchManagerError({ message: "No branch was given." });
   }
+  if (input.action === "discard") {
+    return { results: yield* discard(input.cwd, branch) } satisfies BranchActionResult;
+  }
+  if (input.action === "close") yield* leave(input.cwd, branch);
   const results =
     input.action === "push" ? yield* push(input.cwd, branch) : yield* remove(input.cwd, branch);
   return { results } satisfies BranchActionResult;
