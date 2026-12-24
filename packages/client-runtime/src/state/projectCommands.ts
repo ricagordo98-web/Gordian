@@ -250,6 +250,19 @@ export function createProjectEnvironmentAtoms<R, E>(
       scheduler: projectScheduler,
       concurrency: { mode: "serial", key: ({ environmentId }) => environmentId },
     }),
+    agenderState: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:agender:state",
+      tag: WS_METHODS.agenderState,
+    }),
+    updateAgender: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:agender:update",
+      tag: WS_METHODS.agenderUpdate,
+      concurrency: { mode: "serial", key: ({ environmentId }) => environmentId },
+    }),
+    testAgender: createEnvironmentRpcCommand(runtime, {
+      label: "environment-data:agender:test",
+      tag: WS_METHODS.agenderTest,
+    }),
     branchOverview: createEnvironmentRpcCommand(runtime, {
       label: "environment-data:branches:overview",
       tag: WS_METHODS.branchesOverview,

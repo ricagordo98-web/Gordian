@@ -352,6 +352,13 @@ import {
   ProjectWriteSkillResult,
 } from "./project.ts";
 import {
+  AgenderError,
+  AgenderState,
+  AgenderStateInput,
+  AgenderTestResult,
+  AgenderUpdateInput,
+} from "./agender.ts";
+import {
   BranchActionInput,
   BranchActionResult,
   BranchManagerError,
@@ -562,6 +569,9 @@ export const WS_METHODS = {
   projectsWriteFile: "projects.writeFile",
   projectsWriteSkill: "projects.writeSkill",
   tasksExtract: "tasks.extract",
+  agenderState: "agender.state",
+  agenderUpdate: "agender.update",
+  agenderTest: "agender.test",
   branchesOverview: "branches.overview",
   branchesCheckoutState: "branches.checkoutState",
   branchesAction: "branches.action",
@@ -1875,6 +1885,24 @@ const WsProjectsWriteSkillRpc = Rpc.make(WS_METHODS.projectsWriteSkill, {
   error: Schema.Union([ProjectWriteSkillError, EnvironmentAuthorizationError]),
 });
 
+const WsAgenderStateRpc = Rpc.make(WS_METHODS.agenderState, {
+  payload: AgenderStateInput,
+  success: AgenderState,
+  error: Schema.Union([AgenderError, EnvironmentAuthorizationError]),
+});
+
+const WsAgenderUpdateRpc = Rpc.make(WS_METHODS.agenderUpdate, {
+  payload: AgenderUpdateInput,
+  success: AgenderState,
+  error: Schema.Union([AgenderError, EnvironmentAuthorizationError]),
+});
+
+const WsAgenderTestRpc = Rpc.make(WS_METHODS.agenderTest, {
+  payload: AgenderStateInput,
+  success: AgenderTestResult,
+  error: Schema.Union([AgenderError, EnvironmentAuthorizationError]),
+});
+
 const WsBranchesOverviewRpc = Rpc.make(WS_METHODS.branchesOverview, {
   payload: BranchOverviewInput,
   success: BranchOverview,
@@ -2999,6 +3027,9 @@ export const WsRpcGroup = RpcGroup.make(
   WsProjectsWriteFileRpc,
   WsProjectsWriteSkillRpc,
   WsTasksExtractRpc,
+  WsAgenderStateRpc,
+  WsAgenderUpdateRpc,
+  WsAgenderTestRpc,
   WsBranchesOverviewRpc,
   WsBranchesCheckoutStateRpc,
   WsBranchesActionRpc,

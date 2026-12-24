@@ -6,9 +6,10 @@ import { useProjects } from "../../state/entities";
 import { ProjectFavicon } from "../ProjectFavicon";
 import { Input } from "../ui/input";
 import { Switch } from "../ui/switch";
+import type { AgenderConnection } from "./useAgender";
 
-/** Per project: whether its threads offer the pull request close-out, and a Publish button. */
-export function ProjectOptionsRows() {
+/** Per project: the pull request close-out, a Publish button, and logging its threads in Agender. */
+export function ProjectOptionsRows({ agender }: { readonly agender: AgenderConnection | null }) {
   const gt = useGT();
   const saved = useClientSettings((settings) => settings.sidebarProjectOptions);
   const projects = useProjects()
@@ -51,6 +52,21 @@ export function ProjectOptionsRows() {
                   aria-label={gt`Publish button for ${{ project: project.title }}`}
                 />
               </label>
+              {agender?.environmentId === project.environmentId ? (
+                <label className="flex items-center gap-2 text-xs text-muted-foreground">
+                  {gt`Log in Agender`}
+                  <Switch
+                    checked={agender.state.projectIds.includes(project.id)}
+                    disabled={!agender.canEdit}
+                    onCheckedChange={(checked) =>
+                      void agender.update({
+                        project: { id: project.id, enabled: Boolean(checked) },
+                      })
+                    }
+                    aria-label={gt`Log closed threads of ${{ project: project.title }} in Agender`}
+                  />
+                </label>
+              ) : null}
             </div>
             {options.publish ? (
               <Input
