@@ -18,6 +18,7 @@ import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as AgentMcpServers from "./mcp/AgentMcpServers.ts";
 import { listAgentTools } from "./mcp/resolveAgentTools.ts";
 import * as Orchestrator from "./orchestration-v2/Orchestrator.ts";
+import * as Agender from "./agender/Agender.ts";
 import { readBranchOverview, readCheckoutState, runBranchAction } from "./git/branchManager.ts";
 import { writeUserSkillFile } from "./skills/writeUserSkillFile.ts";
 import { CanRememberProjectApproval } from "./orchestration-v2/CommandPolicy.ts";
@@ -3438,6 +3439,7 @@ const layerWsRpc = (
         const serverSelfUpdate = yield* ServerSelfUpdate.ServerSelfUpdate;
         const npmRelease = yield* NpmRelease.NpmRelease;
         const config = yield* ServerConfig.ServerConfig;
+        const agender = yield* Agender.Agender;
         const storageCleanup = yield* StorageCleanup.StorageCleanup;
         const databaseStorage = yield* DatabaseStorage.DatabaseStorage;
         const serverSettings = yield* ServerSettings.ServerSettingsService;
@@ -4674,6 +4676,9 @@ const layerWsRpc = (
               ),
             ),
           [WS_METHODS.projectsWriteSkill]: (input) => writeUserSkillFile(input),
+          [WS_METHODS.agenderState]: () => agender.state,
+          [WS_METHODS.agenderUpdate]: (input) => agender.update(input),
+          [WS_METHODS.agenderTest]: () => agender.test,
           [WS_METHODS.branchesOverview]: (input) =>
             readBranchOverview(input).pipe(
               Effect.provideService(GitVcsDriver.GitVcsDriver, gitVcs),
